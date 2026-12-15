@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Джами — коллекция маршрутов по Дагестану</title>
+<meta name="description" content="Агентство путешествий «Джами», Махачкала. Коллекция маршрутов по Дагестану на три, пять и семь дней. Стоимость по запросу.">
+<script>
+(function () {
+  var d = document.documentElement, p = new URLSearchParams(location.search), t = p.get('theme');
+  if (t !== 'dark' && t !== 'light') {
+    try { t = localStorage.getItem('djami-theme'); } catch (e) { t = null; }
+  }
+  if (t !== 'dark' && t !== 'light') {
+    t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  d.setAttribute('data-theme', t);
+  var still = p.has('shot') || p.has('full') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (!still) {
+    d.classList.add('lights-off');
+    setTimeout(function () { d.classList.remove('lights-off'); }, 2500);
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="/b/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="masthead">
+  <a class="masthead__logo" href="#hall" aria-label="Джами, агентство путешествий — в начало">
+    <img src="/img/logo.svg" width="788" height="600" alt="Джами">
+  </a>
+  <nav class="masthead__nav" aria-label="Разделы">
+    <a href="#hall">Коллекция</a>
+    <a href="#collections">Собрания</a>
+    <a href="#private">Для команд</a>
+    <a href="#guide">Путеводитель</a>
+    <a href="#visit">Связь</a>
+  </nav>
+  <div class="theme-switch" role="group" aria-label="Освещение зала">
+    <button type="button" data-set-theme="dark">Вечерний<span class="long"> зал</span></button>
+    <button type="button" data-set-theme="light">Белый<span class="long"> зал</span></button>
+  </div>
+  <a class="masthead__phone" href="tel:+79654873535">+7 (965) 487-35-35</a>
+</header>
+
+<main id="main">
+
+  <!-- Зал: горизонтальный на компьютере, вертикальная лента на телефоне -->
+  <section class="hall" id="hall" aria-labelledby="hall-title">
+    <div class="hall__runway">
+      <div class="hall__stage">
+        <div class="hall__track">
+
+          <div class="hall__intro">
+            <p class="hall__kicker">Агентство путешествий «Джами», Махачкала</p>
+            <h1 id="hall-title">Коллекция маршрутов по&nbsp;Дагестану</h1>
+            <p class="hall__lede">Семь мест, из которых мы составляем путешествия на три, пять и семь дней. Они развешаны так, как их застал свет: от рассвета до заката.</p>
+            <p class="hall__hint" aria-hidden="true"><span class="hall__hint-line"></span>Прокручивайте, зал движется вправо</p>
+          </div>
+
+          <figure class="exhibit exhibit--h" id="ex-01" data-no="01" data-time="05:53" style="--ar: 2400 / 1351; --i: 0">
+            <div class="exhibit__frame">
+              <img src="/img/20250427_055324.jpg" width="2400" height="1351" alt="Каменная сторожевая башня на краю склона, за ней долина в утренней дымке и солнце над хребтом" fetchpriority="high">
+            </div>
+            <figcaption class="plate">
+              <span class="plate__no">№&#8239;01</span>
+              <h2 class="plate__title">Сторожевая башня на рассвете</h2>
+              <p class="plate__text">Старая кладка, долина под дымкой и первое солнце из-за хребта.</p>
+              <p class="plate__meta">Кадр снят в 05:53<br>Входит в маршруты на 3, 5 и 7 дней</p>
+            </figcaption>
+          </figure>
+
+          <figure class="exhibit exhibit--v is-right" id="ex-02" data-no="02" data-time="11:04" style="--ar: 1351 / 2400; --i: 1">
+            <div class="exhibit__frame">
+              <img src="/img/20251005_110415.jpg" width="1351" height="2400" alt="Узкий каменный коридор, на розовую стену сверху падает полоса света">
+            </div>
+            <figcaption class="plate">
+              <span class="plate__no">№&#8239;02</span>
+              <h2 class="plate__title">Узкая теснина</h2>
+              <p class="plate__text">Каменный коридор, куда свет заходит сверху и ложится на розовую стену.</p>
+              <p class="plate__meta">Кадр снят в 11:04<br>Входит в маршруты на 5 и 7 дней</p>
+            </figcaption>
+          </figure>
+
+          <figure class="exhibit exhibit--w" id="ex-03" data-no="03" data-time="11:16" style="--ar: 2400 / 1080; --i: 2">
+            <div class="exhibit__frame">
+              <img src="/img/20230929_111652.jpg" width="2400" height="1080" alt="Бирюзовое озеро в чаше среди выгоревших горных склонов, вдали хребет и облака" loading="lazy">
+            </div>
+            <figcaption class="plate">
+              <span class="plate__no">№&#8239;03</span>
+              <h2 class="plate__title">Бирюзовое горное озеро</h2>
+              <p class="plate__text">Чаша среди выгоревших склонов; над ней облака и дальний хребет.</p>
+              <p class="plate__meta">Кадр снят в 11:16<br>Входит в маршруты на 5 и 7 дней</p>
+            </figcaption>
+          </figure>
+
+          <figure class="exhibit exhibit--v" id="ex-04" data-no="04" data-time="11:21" style="--ar: 1351 / 2400; --i: 3">
+            <div class="exhibit__frame">
+              <img src="/img/20251027_112154.jpg" width="1351" height="2400" alt="Водопад падает сквозь каменный свод в тёмный грот" loading="lazy">
+            </div>
+            <figcaption class="plate">
+              <span class="plate__no">№&#8239;04</span>
+              <h2 class="plate__title">Водопад в пещере</h2>
+              <p class="plate__text">Вода уходит сквозь каменный свод в полумрак грота.</p>
+              <p class="plate__meta">Кадр снят в 11:21<br>Входит в маршрут на 7 дней</p>
+            </figcaption>
+          </figure>
+
+          <figure class="exhibit exhibit--w" id="ex-05" data-no="05" data-time="17:24" style="--ar: 2400 / 1081; --i: 4">
+            <div class="exhibit__frame">
+              <img src="/img/20230718_172449.jpg" width="2400" height="1081" alt="Песчаные гребни бархана Сарыкум под низким солнцем" loading="lazy">
+            </div>
+            <figcaption class="plate">
+              <span class="plate__no">№&#8239;05</span>
+              <h2 class="plate__title">Бархан Сарыкум</h2>
+              <p class="plate__text">Песчаная гряда среди предгорий. К вечеру тени на склонах становятся резкими.</p>
+              <p class="plate__meta">Кадр снят в 17:24<br>Входит в маршруты на 3, 5 и 7 дней</p>
+            </figcaption>
+          </figure>
+
+          <figure class="exhibit exhibit--v is-right" id="ex-06" data-no="06" data-time="17:31" style="--ar: 1351 / 2400; --i: 5">
+            <div class="exhibit__frame">
+              <img src="/img/20260613_173148.jpg" width="1351" height="2400" alt="Белая деревянная дверь в раме без стен стоит на склоне, сквозь неё видно небо и горы" loading="lazy">
+            </div>
+            <figcaption class="plate">
+              <span class="plate__no">№&#8239;06</span>
+              <h2 class="plate__title">Белая дверь посреди гор</h2>
+              <p class="plate__text">Дверной проём без стен на краю склона. За ним только небо.</p>
+              <p class="plate__meta">Кадр снят в 17:31<br>Входит в маршрут на 7 дней</p>
+            </figcaption>
+          </figure>
+
+          <figure class="exhibit exhibit--h" id="ex-07" data-no="07" data-time="18:25" style="--ar: 2400 / 1351; --i: 6">
+            <div class="exhibit__frame">
+              <img src="/img/20250814_182526.jpg" width="2400" height="1351" alt="Сулакский каньон на закате: изгиб бирюзовой реки между слоистыми стенами" loading="lazy">
+            </div>
+            <figcaption class="plate">
+              <span class="plate__no">№&#8239;07</span>
+              <h2 class="plate__title">Сулакский каньон на закате</h2>
+              <p class="plate__text">Река внизу, слоистые стены каньона и солнце у самой кромки.</p>
+              <p class="plate__meta">Кадр снят в 18:25<br>Входит в маршруты на 3, 5 и 7 дней</p>
+            </figcaption>
+          </figure>
+
+          <div class="hall__exit">
+            <p class="hall__kicker">Конец зала</p>
+            <h2 class="hall__exit-title">Из семи мест мы составили три собрания</h2>
+            <p>Короткое на три дня, среднее на пять, полное на семь. Состав каждого указан номерами экспонатов.</p>
+            <a class="link" href="#collections">Смотреть собрания</a>
+          </div>
+
+        </div>
+
+        <div class="hall__floor">
+          <span class="hall__progress" aria-hidden="true"></span>
+          <p class="floor__place">Дагестан. От рассвета до заката</p>
+          <nav class="floor__index" aria-label="Экспонаты зала">
+            <span class="floor__sign" aria-hidden="true">№</span>
+            <button type="button" data-go="0" aria-label="Экспонат 01">01</button>
+            <button type="button" data-go="1" aria-label="Экспонат 02">02</button>
+            <button type="button" data-go="2" aria-label="Экспонат 03">03</button>
+            <button type="button" data-go="3" aria-label="Экспонат 04">04</button>
+            <button type="button" data-go="4" aria-label="Экспонат 05">05</button>
+            <button type="button" data-go="5" aria-label="Экспонат 06">06</button>
+            <button type="button" data-go="6" aria-label="Экспонат 07">07</button>
+          </nav>
+          <p class="floor__time">Время съёмки <span data-floor-time>05:53</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Три собрания -->
+  <section class="block collections" id="collections" aria-labelledby="collections-title">
+    <div class="wrap">
+      <div class="block__head">
+        <h2 id="collections-title" class="block__title">Три собрания</h2>
+        <p class="block__lede">Маршруты составлены из мест этого зала. Программу по дням и расчёт менеджер готовит под ваши даты и число гостей.</p>
+      </div>
+
+      <ol class="coll-list">
+        <li class="coll">
+          <p class="coll__num" aria-hidden="true">III</p>
+          <div class="coll__body">
+            <h3 class="coll__title">Три дня</h3>
+            <p class="coll__text">Рассвет у сторожевой башни, бархан Сарыкум и Сулакский каньон на закате.</p>
+          </div>
+          <div class="coll__nos">
+            <p class="coll__label">Экспонаты №</p>
+            <ul class="nos">
+              <li><a href="#ex-01" aria-label="Экспонат 01">01</a></li>
+              <li><a href="#ex-05" aria-label="Экспонат 05">05</a></li>
+              <li><a href="#ex-07" aria-label="Экспонат 07">07</a></li>
+            </ul>
+          </div>
+          <div class="coll__price">
+            <p>Стоимость по запросу</p>
+            <a class="link" href="#request" data-interest="III">Запросить расчёт</a>
+          </div>
+        </li>
+        <li class="coll">
+          <p class="coll__num" aria-hidden="true">V</p>
+          <div class="coll__body">
+            <h3 class="coll__title">Пять дней</h3>
+            <p class="coll__text">К трём местам короткого собрания добавляются теснина и бирюзовое озеро.</p>
+          </div>
+          <div class="coll__nos">
+            <p class="coll__label">Экспонаты №</p>
+            <ul class="nos">
+              <li><a href="#ex-01" aria-label="Экспонат 01">01</a></li>
+              <li><a href="#ex-02" aria-label="Экспонат 02">02</a></li>
+              <li><a href="#ex-03" aria-label="Экспонат 03">03</a></li>
+              <li><a href="#ex-05" aria-label="Экспонат 05">05</a></li>
+              <li><a href="#ex-07" aria-label="Экспонат 07">07</a></li>
+            </ul>
+          </div>
+          <div class="coll__price">
+            <p>Стоимость по запросу</p>
+            <a class="link" href="#request" data-interest="V">Запросить расчёт</a>
+          </div>
+        </li>
+        <li class="coll">
+          <p class="coll__num" aria-hidden="true">VII</p>
+          <div class="coll__body">
+            <h3 class="coll__title">Семь дней</h3>
+            <p class="coll__text">Весь зал, от рассвета у башни до заката над каньоном.</p>
+          </div>
+          <div class="coll__nos">
+            <p class="coll__label">Экспонаты №</p>
+            <ul class="nos">
+              <li><a href="#ex-01" aria-label="Экспонат 01">01</a></li>
+              <li><a href="#ex-02" aria-label="Экспонат 02">02</a></li>
+              <li><a href="#ex-03" aria-label="Экспонат 03">03</a></li>
+              <li><a href="#ex-04" aria-label="Экспонат 04">04</a></li>
+              <li><a href="#ex-05" aria-label="Экспонат 05">05</a></li>
+              <li><a href="#ex-06" aria-label="Экспонат 06">06</a></li>
+              <li><a href="#ex-07" aria-label="Экспонат 07">07</a></li>
+            </ul>
+          </div>
+          <div class="coll__price">
+            <p>Стоимость по запросу</p>
+            <a class="link" href="#request" data-interest="VII">Запросить расчёт</a>
+          </div>
+        </li>
+      </ol>
+
+      <p class="others">
+        <span>Другие собрания: Турция, ОАЭ, Египет, Куба, Мальдивы — по&nbsp;запросу</span>
+        <a class="link" href="#request" data-interest="other">Запросить</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Запросить каталог и расчёт (форма «Узнать цену») -->
+  <section class="block request" id="request" aria-labelledby="request-title">
+    <div class="wrap split">
+      <div class="split__side">
+        <h2 id="request-title" class="block__title">Запросить каталог и&nbsp;расчёт</h2>
+        <p class="block__lede">Пришлём описание собрания и расчёт под ваши даты. Менеджер позвонит или напишет в WhatsApp, как вам удобнее.</p>
+        <p class="request__direct">Можно сразу: <a href="tel:+79654873535">+7 (965) 487-35-35</a>,<br>WhatsApp по тому же номеру.</p>
+      </div>
+
+      <form class="slip" data-form="price" aria-labelledby="request-title">
+        <div class="slip__fields">
+          <div class="slip__row">
+            <div class="field">
+              <label for="r-name">Имя</label>
+              <input id="r-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="r-phone">Телефон</label>
+              <input id="r-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="r-interest">Что интересует</label>
+            <div class="select">
+              <select id="r-interest" name="interest" required>
+                <option value="" selected disabled>Выберите</option>
+                <option value="III">Собрание на три дня</option>
+                <option value="V">Собрание на пять дней</option>
+                <option value="VII">Собрание на семь дней</option>
+                <option value="team">Закрытый показ для команды</option>
+                <option value="other">Другие собрания: Турция, ОАЭ, Египет, Куба, Мальдивы</option>
+                <option value="unsure">Пока не решили, нужна консультация</option>
+              </select>
+            </div>
+          </div>
+          <fieldset class="field field--choice">
+            <legend>Как удобнее связаться</legend>
+            <div class="choice">
+              <label><input type="radio" name="channel" value="call" checked><span>Звонок</span></label>
+              <label><input type="radio" name="channel" value="whatsapp"><span>WhatsApp</span></label>
+            </div>
+          </fieldset>
+          <div class="consents">
+            <label class="check"><input type="checkbox" name="pd" required><span>Даю согласие на обработку персональных данных. <a href="#policy">Политика</a></span></label>
+            <label class="check"><input type="checkbox" name="news"><span>Получать письма о новых маршрутах</span></label>
+          </div>
+          <button class="btn" type="submit">Запросить каталог и расчёт</button>
+        </div>
+        <div class="slip__done" hidden>
+          <p class="slip__done-title" tabindex="-1">Заявка принята.</p>
+          <p>Мы свяжемся с вами в рабочее время.</p>
+          <a class="btn" href="https://wa.me/79654873535" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Закрытый показ: корпоративные туры -->
+  <section class="block private" id="private" aria-labelledby="private-title">
+    <div class="wrap split split--wide">
+      <figure class="private__figure">
+        <div class="exhibit__frame">
+          <img src="/img/20230721_190318.jpg" width="2400" height="1081" alt="Каменные стены и башни заброшенного села на скале в последнем свете заката" loading="lazy">
+        </div>
+        <figcaption class="plate plate--static">
+          <span class="plate__no">Вне экспозиции</span>
+          <p class="plate__title">Село-призрак на закате</p>
+          <p class="plate__meta">Кадр снят в 19:03, после закрытия зала</p>
+        </figcaption>
+      </figure>
+
+      <div class="private__side">
+        <h2 id="private-title" class="block__title">Закрытый показ для вашей команды</h2>
+        <p class="block__lede">Для компаний мы открываем зал отдельно: собираем маршрут на три, пять или семь дней под число людей, даты и задачу поездки.</p>
+
+        <form class="slip" data-form="corporate" aria-labelledby="corp-title">
+          <h3 id="corp-title" class="slip__title">Рассчитать корпоративный тур</h3>
+          <div class="slip__fields">
+            <div class="slip__row">
+              <div class="field">
+                <label for="c-name">Имя</label>
+                <input id="c-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="c-phone">Телефон</label>
+                <input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required>
+              </div>
+            </div>
+            <div class="slip__row">
+              <div class="field">
+                <label for="c-company">Компания</label>
+                <input id="c-company" name="company" type="text" autocomplete="organization" required>
+              </div>
+              <div class="field">
+                <label for="c-people">Число людей</label>
+                <input id="c-people" name="people" type="number" min="1" inputmode="numeric" required>
+              </div>
+            </div>
+            <fieldset class="field field--choice">
+              <legend>Длительность</legend>
+              <div class="choice choice--roman">
+                <label><input type="radio" name="days" value="3" required><span><b>III</b> дня</span></label>
+                <label><input type="radio" name="days" value="5"><span><b>V</b> дней</span></label>
+                <label><input type="radio" name="days" value="7"><span><b>VII</b> дней</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="c-dates">Желаемые даты</label>
+              <input id="c-dates" name="dates" type="text" placeholder="Например, вторая половина мая">
+            </div>
+            <div class="field">
+              <label for="c-comment">Комментарий</label>
+              <textarea id="c-comment" name="comment" rows="3" placeholder="Задача поездки, пожелания по проживанию"></textarea>
+            </div>
+            <div class="consents">
+              <label class="check"><input type="checkbox" name="pd" required><span>Даю согласие на обработку персональных данных. <a href="#policy">Политика</a></span></label>
+              <label class="check"><input type="checkbox" name="news"><span>Получать письма о новых маршрутах</span></label>
+            </div>
+            <button class="btn" type="submit">Рассчитать корпоративный тур</button>
+          </div>
+          <div class="slip__done" hidden>
+            <p class="slip__done-title" tabindex="-1">Заявка принята.</p>
+            <p>Мы свяжемся с вами в рабочее время.</p>
+            <a class="btn" href="https://wa.me/79654873535" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Путеводитель по коллекции: гайд в обмен на контакт -->
+  <section class="block guide" id="guide" aria-labelledby="guide-title">
+    <div class="wrap split">
+      <div class="guide__object" aria-hidden="true">
+        <div class="cover">
+          <img class="cover__logo" src="/img/logo.svg" width="788" height="600" alt="">
+          <p class="cover__series">Путеводитель по коллекции</p>
+          <div class="cover__plate">
+            <img src="/img/20250816_144809.jpg" width="2400" height="1351" alt="" loading="lazy">
+          </div>
+          <p class="cover__title">Гайд по Дагестану</p>
+          <p class="cover__foot">Махачкала</p>
+        </div>
+      </div>
+
+      <div class="guide__side">
+        <h2 id="guide-title" class="block__title">Путеводитель по коллекции</h2>
+        <p class="block__lede">Гайд по Дагестану, собранный как путеводитель по нашему залу. Оставьте имя и телефон, пришлём его в WhatsApp.</p>
+
+        <form class="slip" data-form="guide" aria-labelledby="guide-title">
+          <div class="slip__fields">
+            <div class="field">
+              <label for="g-name">Имя</label>
+              <input id="g-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="slip__row">
+              <div class="field">
+                <label for="g-phone">Телефон</label>
+                <input id="g-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required>
+              </div>
+              <div class="field">
+                <label for="g-city">Город</label>
+                <input id="g-city" name="city" type="text" autocomplete="address-level2" required>
+              </div>
+            </div>
+            <div class="consents">
+              <label class="check"><input type="checkbox" name="pd" required><span>Даю согласие на обработку персональных данных. <a href="#policy">Политика</a></span></label>
+              <label class="check"><input type="checkbox" name="news"><span>Получать письма о новых маршрутах</span></label>
+            </div>
+            <button class="btn" type="submit">Получить гайд</button>
+          </div>
+          <div class="slip__done" hidden>
+            <p class="slip__done-title" tabindex="-1">Заявка принята.</p>
+            <p>Мы свяжемся с вами в рабочее время.</p>
+            <a class="btn" href="https://wa.me/79654873535" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="visit" id="visit" aria-labelledby="visit-title">
+  <div class="wrap">
+    <h2 id="visit-title" class="block__title">Информация для посетителей</h2>
+    <dl class="visit__list">
+      <div><dt>Адрес</dt><dd>Махачкала,<br>пр. Расула Гамзатова, 4</dd></div>
+      <div><dt>Телефон и WhatsApp</dt><dd><a href="tel:+79654873535">+7 (965) 487-35-35</a></dd></div>
+      <div><dt>Почта</dt><dd><a href="mailto:hello@djami.ru">hello@djami.ru</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://instagram.com/djami_travel" target="_blank" rel="noopener">@djami_travel</a></dd></div>
+    </dl>
+    <div class="visit__base">
+      <img class="visit__logo" src="/img/logo.svg" width="788" height="600" alt="Джами">
+      <div class="visit__legal">
+        <p>ООО «Агентство путешествий Джами», ИНН 0562033325, ОГРН 1020502625220, номер в реестре 023107</p>
+        <p><a id="policy" href="#policy">Политика обработки персональных данных</a></p>
+        <p class="visit__draft">Прототип. Тексты черновые.</p>
+      </div>
+    </div>
+  </div>
+<p class="all-variants" style="margin:14px 0 0;font-size:12px;opacity:.7"><a href="/" style="color:inherit">Все варианты</a></p>
+</footer>
+
+<nav class="dock" aria-label="Быстрая связь">
+  <a href="tel:+79654873535">Позвонить</a>
+  <a href="https://wa.me/79654873535" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<script src="/b/app.js"></script>
+</body>
+</html>

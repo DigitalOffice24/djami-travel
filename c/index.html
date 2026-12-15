@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Джами — агентство путешествий, Махачкала</title>
+<meta name="description" content="Агентство путешествий «Джами», Махачкала. Поездки по Дагестану на 3, 5 и 7 дней, корпоративные туры и путешествия за границу. Стоимость по запросу.">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var d = document.documentElement, t = null;
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      if (q === 'dark' || q === 'light') t = q; else t = localStorage.getItem('djami-theme');
+    } catch (e) {}
+    if (t !== 'dark' && t !== 'light') {
+      t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    d.setAttribute('data-theme', t);
+    try { if (new URLSearchParams(location.search).has('still')) d.classList.add('still'); } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/c/styles.css">
+</head>
+<body>
+<a class="skip" href="#ask">К разговору</a>
+
+<header class="top">
+  <a class="brand" href="#ask" aria-label="Джами, агентство путешествий">
+    <img class="brand-mark" src="/img/logo.svg" width="788" height="600" alt="">
+    <span class="brand-name">Джами</span>
+    <span class="brand-desc">агентство путешествий</span>
+  </a>
+  <div class="top-right">
+    <a class="top-phone" href="tel:+79654873535">+7 (965) 487-35-35</a>
+    <button class="theme-toggle" type="button" aria-label="Включить тёмную тему">
+      <span class="tt-dot" aria-hidden="true"></span><span class="tt-label">Тёмная тема</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- Первый экран: дверь и разговор -->
+  <section class="threshold axis" aria-labelledby="ask">
+    <figure class="door">
+      <div class="door-frame">
+        <img src="/img/20260613_173148.jpg"
+             onerror="this.onerror=null;this.src=this.src.replace('/web/','/preview/')"
+             width="1350" height="2400" fetchpriority="high"
+             alt="Белая распахнутая дверь посреди зелёных гор">
+      </div>
+      <figcaption>Горы Дагестана, июнь</figcaption>
+    </figure>
+
+    <div class="talk">
+      <p class="greet">Проходите.</p>
+      <h1 class="ask" id="ask" tabindex="-1">Куда вас <br class="br-d">отвезти?</h1>
+
+      <div class="answers" role="group" aria-labelledby="ask">
+        <button type="button" class="answer" data-path="mountains" aria-pressed="false">В горы Дагестана</button>
+        <button type="button" class="answer" data-path="team" aria-pressed="false">С командой</button>
+        <button type="button" class="answer" data-path="abroad" aria-pressed="false">За границу</button>
+      </div>
+
+      <p class="hint">Ответьте, и разговор продолжит личный менеджер.</p>
+
+      <div class="flow" id="flow" hidden>
+        <p class="summary" id="summary" aria-live="polite"></p>
+
+        <div class="step" id="step"></div>
+
+        <form class="contact" id="contact" data-kind="price" hidden novalidate>
+          <h2 class="step-q" id="contact-q" tabindex="-1">Как с вами связаться?</h2>
+          <div class="choices" role="group" aria-labelledby="contact-q">
+            <button type="button" class="opt" data-k="method" data-v="звонок" aria-pressed="false">Позвонить</button>
+            <button type="button" class="opt" data-k="method" data-v="WhatsApp" aria-pressed="false">Написать в WhatsApp</button>
+          </div>
+          <p class="step-sub" id="time-q">Когда вам удобно</p>
+          <div class="choices" role="group" aria-labelledby="time-q">
+            <button type="button" class="opt" data-k="time" data-v="утром" aria-pressed="false">утром</button>
+            <button type="button" class="opt" data-k="time" data-v="днём" aria-pressed="false">днём</button>
+            <button type="button" class="opt" data-k="time" data-v="вечером" aria-pressed="false">вечером</button>
+          </div>
+
+          <div class="fields">
+            <label class="field"><span>Имя</span><input name="name" autocomplete="name" required></label>
+            <label class="field"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></label>
+            <label class="field field-team field-wide"><span>Компания</span><input name="company" autocomplete="organization"></label>
+            <label class="field field-price field-wide"><span>Что интересует</span><textarea name="interest" rows="2" placeholder="Например: поедем с детьми, без долгих переездов"></textarea></label>
+            <label class="field field-team field-wide"><span>Комментарий</span><textarea name="comment" rows="2" placeholder="Например: нужен трансфер из аэропорта"></textarea></label>
+          </div>
+          <input type="hidden" name="request">
+          <input type="hidden" name="method">
+          <input type="hidden" name="time">
+
+          <label class="check"><input type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных. <a href="#politika">Политика</a></span></label>
+          <label class="check"><input type="checkbox" name="news"><span>Присылать новости о поездках</span></label>
+
+          <p class="err" role="alert"></p>
+          <button class="send" type="submit">Передать запрос личному менеджеру</button>
+          <p class="price-note">Стоимость по запросу. Менеджер назовёт её лично, когда поймёт, какой будет поездка.</p>
+        </form>
+
+        <div class="accepted" id="accepted" hidden tabindex="-1">
+          <p class="accepted-h">Заявка принята.</p>
+          <p class="accepted-p">Мы свяжемся с вами в рабочее время.</p>
+          <a class="btn" href="https://wa.me/79654873535">Написать в WhatsApp</a>
+          <button type="button" class="link-btn" id="restart">Начать разговор заново</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Что за дверью -->
+  <section class="beyond" aria-labelledby="beyond-h">
+    <div class="beyond-head">
+      <h2 id="beyond-h">Что за дверью</h2>
+      <p>Несколько мест, куда приводит этот разговор.</p>
+    </div>
+    <ul class="ribbon">
+      <li style="--s:1; --pos:60%">
+        <figure>
+          <div class="portal"><img src="/img/20250814_182353.jpg" onerror="this.onerror=null;this.src=this.src.replace('/web/','/preview/')" width="2400" height="1353" loading="lazy" decoding="async" alt="Сулакский каньон на закате, бирюзовая река между скал"></div>
+          <figcaption>Сулакский каньон на закате</figcaption>
+        </figure>
+      </li>
+      <li style="--s:.92; --pos:4%">
+        <figure>
+          <div class="portal"><img src="/img/20250427_055324.jpg" onerror="this.onerror=null;this.src=this.src.replace('/web/','/preview/')" width="2400" height="1353" loading="lazy" decoding="async" alt="Каменная сторожевая башня над селом на рассвете"></div>
+          <figcaption>Сторожевая башня</figcaption>
+        </figure>
+      </li>
+      <li style="--s:.8; --pos:38%">
+        <figure>
+          <div class="portal"><img src="/img/20230929_111652.jpg" onerror="this.onerror=null;this.src=this.src.replace('/web/','/preview/')" width="2400" height="1080" loading="lazy" decoding="async" alt="Бирюзовое горное озеро среди осенних склонов"></div>
+          <figcaption>Горное озеро</figcaption>
+        </figure>
+      </li>
+      <li style="--s:.88; --pos:60%">
+        <figure>
+          <div class="portal"><img src="/img/20230718_172449.jpg" onerror="this.onerror=null;this.src=this.src.replace('/web/','/preview/')" width="2400" height="1083" loading="lazy" decoding="async" alt="Песчаный бархан Сарыкум под вечерним солнцем"></div>
+          <figcaption>Бархан Сарыкум</figcaption>
+        </figure>
+      </li>
+      <li style="--s:.76; --pos:50%">
+        <figure>
+          <div class="portal"><img src="/img/20251005_110415.jpg" onerror="this.onerror=null;this.src=this.src.replace('/web/','/preview/')" width="1350" height="2400" loading="lazy" decoding="async" alt="Узкая теснина, солнечный свет на розовой каменной стене"></div>
+          <figcaption>Узкая теснина</figcaption>
+        </figure>
+      </li>
+      <li style="--s:.95; --pos:2%">
+        <figure>
+          <div class="portal"><img src="/img/20230721_190142.jpg" onerror="this.onerror=null;this.src=this.src.replace('/web/','/preview/')" width="2400" height="1083" loading="lazy" decoding="async" alt="Заброшенное горное село и закатное солнце"></div>
+          <figcaption>Село-призрак на закате</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Агентство -->
+  <section class="about axis" aria-labelledby="about-h">
+    <h2 id="about-h" class="vh">Об агентстве</h2>
+    <p class="about-text">«Джами» — агентство путешествий из Махачкалы. Мы собираем поездки по Дагестану на три, пять и семь дней, корпоративные туры для команд и путешествия за границу: в Турцию, ОАЭ, Египет, на Кубу и Мальдивы. Программу и стоимость с вами обсуждает личный менеджер — по телефону или в WhatsApp, в удобное вам время.</p>
+  </section>
+
+  <!-- Путеводитель -->
+  <section class="guide axis" aria-labelledby="guide-h">
+    <h2 id="guide-h" class="guide-h">Путеводитель по Дагестану — пришлём в WhatsApp</h2>
+    <div class="guide-body">
+      <form class="guide-form" id="guide-form" novalidate>
+        <div class="fields fields-3">
+          <label class="field"><span>Имя</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span>Телефон</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></label>
+          <label class="field"><span>Город</span><input name="city" autocomplete="address-level2"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных. <a href="#politika">Политика</a></span></label>
+        <label class="check"><input type="checkbox" name="news"><span>Присылать новости о поездках</span></label>
+        <p class="err" role="alert"></p>
+        <button class="send" type="submit">Прислать путеводитель</button>
+      </form>
+      <div class="accepted" id="guide-accepted" hidden tabindex="-1">
+        <p class="accepted-h">Заявка принята.</p>
+        <p class="accepted-p">Мы свяжемся с вами в рабочее время.</p>
+        <a class="btn" href="https://wa.me/79654873535">Написать в WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Связь -->
+  <section class="reach axis" aria-labelledby="reach-h">
+    <h2 id="reach-h" class="vh">Связь</h2>
+    <p class="reach-addr">Махачкала,<br>пр. Расула Гамзатова, 4</p>
+    <div class="reach-main">
+      <a class="reach-phone" href="tel:+79654873535">+7 (965) 487-35-35</a>
+      <ul class="reach-list">
+        <li><a href="https://wa.me/79654873535">WhatsApp</a></li>
+        <li><a href="mailto:hello@djami.ru">hello@djami.ru</a></li>
+        <li><a href="https://instagram.com/djami_travel">@djami_travel</a></li>
+      </ul>
+      <a class="back" href="#ask">Вернуться к двери</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-legal">
+    <span>ООО «Агентство путешествий Джами»</span>
+    <span>ИНН 0562033325</span>
+    <span>ОГРН 1020502625220</span>
+    <span>Номер в реестре 023107</span>
+  </div>
+  <div class="foot-side">
+    <a id="politika" href="#politika">Политика обработки персональных данных</a>
+    <span>Прототип. Тексты черновые.</span>
+  </div>
+<p class="all-variants" style="margin:14px 0 0;font-size:12px;opacity:.7"><a href="/" style="color:inherit">Все варианты</a></p>
+</footer>
+
+<nav class="dock" aria-label="Быстрая связь">
+  <a href="tel:+79654873535">Позвонить</a>
+  <a href="https://wa.me/79654873535">WhatsApp</a>
+</nav>
+
+<script src="/c/app.js"></script>
+</body>
+</html>

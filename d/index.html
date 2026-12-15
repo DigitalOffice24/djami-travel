@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>«Джами» — гостей принимают в горах Дагестана</title>
+<meta name="description" content="Агентство путешествий «Джами» из Махачкалы: четыре маршрута по Дагестану на 3, 4, 5 и 7 дней, поездки для команд и зарубежные туры.">
+<script>
+  /* тема и «тихий» режим — до первой отрисовки, чтобы не мигало */
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');            /* без скрипта места и маршруты показаны целиком (см. styles.css) */
+    try { if (localStorage.getItem('djami-theme') === 'day') d.setAttribute('data-theme', 'day'); } catch (e) {}
+    var still = /[?&]still=1(&|$)/.test(location.search) ||
+      (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (still) d.classList.add('is-still');
+  })();
+</script>
+<link rel="preload" href="/d/assets/fonts/source-serif-4-var-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="/d/assets/photos/sunset-peaks-2400.webp"
+      imagesrcset="/d/assets/photos/sunset-peaks-1200.webp 1200w, /d/assets/photos/sunset-peaks-2400.webp 2400w"
+      imagesizes="(orientation: portrait) 178vh, 100vw" fetchpriority="high">
+<link rel="icon" href="/d/assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/d/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="site-header" data-od-id="site-header">
+  <button class="site-header__menu t-ui" type="button" aria-expanded="false" aria-controls="menu" data-od-id="menu-toggle">Меню</button>
+  <a class="site-header__logo" href="#top" aria-label="«Джами» — в начало страницы" data-od-id="logo">
+    <img src="/d/assets/logo-header.svg" alt="" width="56" height="38">
+  </a>
+  <div class="site-header__right">
+    <a class="site-header__phone t-ui" href="tel:+79654873535" data-od-id="header-phone">+7&nbsp;965&nbsp;487&#8209;35&#8209;35</a>
+    <a class="btn btn--sm site-header__write" href="https://wa.me/79654873535" target="_blank" rel="noopener" data-od-id="header-write">Написать</a>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-label="Меню" data-od-id="menu" inert>
+  <nav class="menu__nav" aria-label="Разделы">
+    <ul class="menu__list">
+      <li><a href="#places" data-od-id="menu-places">Места</a></li>
+      <li><a href="#routes" data-od-id="menu-routes">Маршруты</a></li>
+      <li><a href="#teams" data-od-id="menu-teams">Командам</a></li>
+      <li><a href="#abroad" data-od-id="menu-abroad">За границу</a></li>
+      <li><a href="#zayavka" data-od-id="menu-zayavka">Когда вас ждать?</a></li>
+    </ul>
+  </nav>
+  <div class="menu__contacts t-ui">
+    <a class="link" href="tel:+79654873535">+7&nbsp;965&nbsp;487&#8209;35&#8209;35</a>
+    <a class="link" href="mailto:hello@djami.ru">hello@djami.ru</a>
+  </div>
+  <div class="menu__theme t-ui" role="radiogroup" aria-label="Тема" data-od-id="theme-switch">
+    <button class="theme-opt" type="button" role="radio" aria-checked="true" data-theme-value="dusk">Сумерки</button>
+    <span class="menu__slash" aria-hidden="true">/</span>
+    <button class="theme-opt" type="button" role="radio" aria-checked="false" data-theme-value="day">День</button>
+  </div>
+  <img class="menu__logo" src="/d/assets/logo.svg" alt="«Джами», Djami Travel" width="105" height="80">
+</div>
+
+<main id="main">
+
+  <!-- 1. Первый экран -->
+  <section class="hero theme-dusk" id="top" aria-labelledby="hero-title" data-od-id="hero">
+    <h1 class="visually-hidden" id="hero-title">В&nbsp;Дагестане не&nbsp;бывает туристов. Только гости. «Джами» принимает гостей в&nbsp;горах: три, четыре, пять и&nbsp;семь дней.</h1>
+    <button class="hero__pause t-small" type="button" data-od-id="hero-pause">Остановить смену кадров</button>
+
+    <div class="hero__frames">
+      <figure class="hero__frame is-on" data-ready="1" style="--pos-d:50% 50%; --pos-m:60% 50%; --origin-m:60% 62%">
+        <img src="/d/assets/photos/sunset-peaks-1200.webp"
+             srcset="/d/assets/photos/sunset-peaks-1200.webp 1200w, /d/assets/photos/sunset-peaks-2400.webp 2400w"
+             sizes="(orientation: portrait) 178vh, 100vw" width="2400" height="1351"
+             alt="Закат, красные облака над снежными вершинами, долина в тени" fetchpriority="high">
+      </figure>
+      <figure class="hero__frame" style="--pos-d:50% 50%; --pos-m:70% 50%; --origin-m:70% 62%">
+        <img data-src="/d/assets/photos/ghost-aul-sunset-2-1200.webp"
+             data-srcset="/d/assets/photos/ghost-aul-sunset-2-1200.webp 1200w, /d/assets/photos/ghost-aul-sunset-2-2400.webp 2400w"
+             sizes="(orientation: portrait) 222vh, 100vw" width="2400" height="1081"
+             alt="Село-призрак с башнями на скале на закате">
+      </figure>
+      <figure class="hero__frame" style="--pos-d:50% 50%; --pos-m:70% 50%; --origin-m:70% 62%">
+        <img data-src="/d/assets/photos/sulak-sunset-1-1200.webp"
+             data-srcset="/d/assets/photos/sulak-sunset-1-1200.webp 1200w, /d/assets/photos/sulak-sunset-1-2400.webp 2400w"
+             sizes="(orientation: portrait) 178vh, 100vw" width="2400" height="1351"
+             alt="Сулакский каньон на закате">
+      </figure>
+    </div>
+    <div class="hero__veil" aria-hidden="true"></div>
+
+    <div class="hero__phrase" data-od-id="hero-phrase">
+      <p class="hero__part is-on" aria-hidden="true">В&nbsp;Дагестане не&nbsp;бывает туристов.</p>
+      <p class="hero__part" aria-hidden="true" inert>Только гости.</p>
+      <div class="hero__part" inert>
+        <span class="hero__text" aria-hidden="true">«Джами» принимает гостей в&nbsp;горах: три, четыре, пять и&nbsp;семь дней.</span>
+        <a class="hero__link link" href="#routes" data-od-id="hero-routes-link">Посмотреть маршруты</a>
+      </div>
+    </div>
+
+    <div class="hero__still" data-od-id="hero-still">
+      <p class="hero__still-lead" aria-hidden="true">В&nbsp;Дагестане не&nbsp;бывает туристов. Только гости.</p>
+      <p class="hero__still-sub"><span aria-hidden="true">«Джами» принимает гостей в&nbsp;горах: три, четыре, пять и&nbsp;семь дней.</span>
+        <a class="hero__link link" href="#routes">Посмотреть маршруты</a></p>
+    </div>
+
+    <p class="hero__proof t-small" data-od-id="hero-proof">Все кадры сняты гидом в&nbsp;поездках по&nbsp;Дагестану</p>
+  </section>
+
+  <!-- 2. Кто принимает -->
+  <section class="host wrap grid" aria-labelledby="host-title" data-od-id="host">
+    <h2 class="visually-hidden" id="host-title">Кто принимает</h2>
+    <div class="host__text">
+      <p class="host__lead t-lead" data-od-id="host-lead">Мы&nbsp;— агентство «Джами» из&nbsp;Махачкалы. Встречаем в&nbsp;аэропорту и&nbsp;не&nbsp;оставляем до&nbsp;вылета. Машина, проводник, ночлег в&nbsp;горах, катер по&nbsp;каньону, билеты и&nbsp;сборы&nbsp;— уже в&nbsp;программе. Вам остаётся смотреть.</p>
+      <ul class="host__list" data-od-id="host-list">
+        <li data-od-id="host-item-airport">Встреча в&nbsp;аэропорту и&nbsp;дорога обратно</li>
+        <li data-od-id="host-item-guide">Гид-проводник на&nbsp;весь маршрут</li>
+        <li data-od-id="host-item-car">Внедорожник, минивэн или уазик&nbsp;— по&nbsp;дороге и&nbsp;числу гостей</li>
+      </ul>
+    </div>
+    <figure class="host__frame frame" data-od-id="host-frame">
+      <img src="/d/assets/photos/horses-1200.webp"
+           srcset="/d/assets/photos/horses-1200.webp 676w, /d/assets/photos/horses-2400.webp 1351w"
+           sizes="(min-width: 768px) 46vw, 100vw" width="1351" height="2400" loading="lazy" decoding="async"
+           alt="Две чёрные лошади над облачной долиной" style="object-position:50% 80%">
+    </figure>
+  </section>
+
+  <!-- 3. Места -->
+  <section class="places wrap" id="places" aria-labelledby="places-title" data-od-id="places">
+    <h2 class="places__title t-h2" id="places-title">Места</h2>
+    <div class="places__list" data-places>
+      <!-- Кадр и подпись каждого места меняются здесь, в одной разметке. Соответствие кадров Кахибу, Гоору и Курушу
+           подтверждает клиент (data-confirmed="false"). -->
+      <article class="place" data-od-id="place-1">
+      <h3 class="place__word">Сулак</h3>
+      <div class="place__reveal">
+      <figure class="place__frame frame">
+      <img src="/d/assets/photos/sulak-sunset-2-1200.webp" srcset="/d/assets/photos/sulak-sunset-2-1200.webp 1200w, /d/assets/photos/sulak-sunset-2-2400.webp 2400w" sizes="100vw" width="2400" height="1351" loading="lazy" decoding="async" alt="Сулакский каньон на закате" style="--pos-d: 50% 40%; --pos-m: 75% 50%;"></figure>
+      <p class="place__caption">Каньон и&nbsp;бирюзовая вода. По&nbsp;нему идут на&nbsp;катере.</p></div></article>
+      <article class="place" data-od-id="place-2">
+      <h3 class="place__word">Кахиб</h3>
+      <div class="place__reveal">
+      <figure class="place__frame frame">
+      <img src="/d/assets/photos/ghost-aul-sunset-1-1200.webp" srcset="/d/assets/photos/ghost-aul-sunset-1-1200.webp 1200w, /d/assets/photos/ghost-aul-sunset-1-2400.webp 2400w" sizes="100vw" width="2400" height="1081" loading="lazy" decoding="async" alt="Село-призрак с башнями на скале на закате" data-confirmed="false" style="--pos-d: 50% 60%; --pos-m: 80% 50%;"></figure>
+      <p class="place__caption">Старый Кахиб: башни на&nbsp;скале, к&nbsp;ним ведёт канатная дорога.</p></div></article>
+      <article class="place" data-od-id="place-3">
+      <h3 class="place__word">Гоор</h3>
+      <div class="place__reveal">
+      <figure class="place__frame frame">
+      <img src="/d/assets/photos/watchtower-dawn-2-1200.webp" srcset="/d/assets/photos/watchtower-dawn-2-1200.webp 1200w, /d/assets/photos/watchtower-dawn-2-2400.webp 2400w" sizes="100vw" width="2400" height="1351" loading="lazy" decoding="async" alt="Руины и сторожевая башня на рассвете" data-confirmed="false" style="--pos-d: 50% 25%; --pos-m: 5% 50%;"></figure>
+      <p class="place__caption">Страна башен и&nbsp;уступ Язык тролля над ущельем.</p></div></article>
+      <article class="place" data-od-id="place-4">
+      <h3 class="place__word">Куруш</h3>
+      <div class="place__reveal">
+      <figure class="place__frame frame">
+      <img src="/d/assets/photos/snow-village-1200.webp" srcset="/d/assets/photos/snow-village-1200.webp 1200w, /d/assets/photos/snow-village-2400.webp 2400w" sizes="100vw" width="2400" height="1351" loading="lazy" decoding="async" alt="Снежные вершины, село с мечетью" data-confirmed="false" style="--pos-d: 50% 52%; --pos-m: 41% 50%;"></figure>
+      <p class="place__caption">2 560&nbsp;метров. Самый высокий посёлок Европы, вид на&nbsp;Базардюзю, кони.</p></div></article>
+    </div>
+  </section>
+
+  <!-- 4. Маршруты -->
+  <section class="routes wrap" id="routes" aria-labelledby="routes-title" data-od-id="routes">
+    <h2 class="routes__title t-h2" id="routes-title">Маршруты</h2>
+    <div class="routes__list" data-routes>
+      <!-- Данные маршрутов — только из facts.md. Кадры с data-confirmed="false" подтверждает клиент:
+           reservoir-boats («Горный тур», кадрирован к воде, мягкая обработка data-grade="soft"), haystacks («Южный ветер»),
+           canyon-bridge («Семь дней»: подвесной мост — пещера Нохъо, первый день маршрута). -->
+      <article class="route is-open" data-od-id="route-gorny">
+      <h3 class="route__h">
+      <button class="route__head" type="button" id="route-gorny-head" aria-controls="route-gorny-panel" aria-expanded="true"><span class="route__name">Горный тур</span><span class="route__days t-ui">3&nbsp;дня</span><span class="route__chain">Ирганай&nbsp;— гора Маяк&nbsp;— Хунзах</span><span class="route__toggle t-ui link">Свернуть</span></button></h3>
+      <div class="route__panel" id="route-gorny-panel" role="region" aria-labelledby="route-gorny-head">
+      <div class="route__inner">
+      <div class="route__content">
+      <div class="route__ribbon">
+      <div class="days" tabindex="0" role="region" aria-label="Программа по дням: Горный тур" data-od-id="days-gorny">
+      <div class="day">
+      <h4 class="day__title">День 1. Ирганайское водохранилище</h4>
+      <p class="day__text">Встреча в&nbsp;аэропорту, дорога в&nbsp;горный Дагестан, обед. Местечко Харачи, небольшой пеший подъём, ночёвка в&nbsp;домиках.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 2. Гора Маяк</h4>
+      <p class="day__text">SUP на&nbsp;Ирганайском водохранилище, Гунибский район, трекинг на&nbsp;гору Маяк: 2–2,5&nbsp;часа, 2350&nbsp;м. Кофе по-дагестански.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 3. Хунзахский район</h4>
+      <p class="day__text">Цолотлинский каньон и&nbsp;водопады Тобот и&nbsp;Итлятляр, гора Акаро с&nbsp;видом с&nbsp;высоты более 2000&nbsp;м, обед, дорога в&nbsp;аэропорт.</p></div></div>
+      <div class="days-bar" aria-hidden="true"><span class="days-bar__thumb"></span></div></div>
+      <figure class="route__frame frame">
+      <img src="/d/assets/photos/reservoir-boats-1200.webp" srcset="/d/assets/photos/reservoir-boats-1200.webp 676w, /d/assets/photos/reservoir-boats-2400.webp 1351w" sizes="(min-width: 768px) 30vw, 100vw" width="1351" height="2400" loading="lazy" decoding="async" alt="Водохранилище с двумя лодками" data-grade="soft" data-confirmed="false" style="object-position: 50% 100%;"></figure>
+      <div class="route__incl">
+      <h4 class="route__incl-title">Входит</h4>
+      <ul class="route__incl-list">
+      <li>транспорт</li>
+      <li>размещение в&nbsp;домиках</li>
+      <li>гид-проводник</li>
+      <li>полное питание в&nbsp;течение тура</li>
+      <li>SUP-доски</li>
+      <li>экологические сборы</li></ul></div>
+      <div class="route__ask">
+      <p>Стоимость и&nbsp;даты&nbsp;— у&nbsp;менеджера.</p><a class="btn btn--line" href="#zayavka" data-program="Горный тур" data-days="3 дня" data-od-id="route-gorny-cta">Получить программу</a></div></div></div></div></article>
+      <article class="route" data-od-id="route-yug">
+      <h3 class="route__h">
+      <button class="route__head" type="button" id="route-yug-head" aria-controls="route-yug-panel" aria-expanded="false"><span class="route__name">Южный ветер</span><span class="route__days t-ui">4&nbsp;дня</span><span class="route__chain">Дербент&nbsp;— Верхнее Филя&nbsp;— Ахты&nbsp;— Куруш</span><span class="route__toggle t-ui link">Программа</span></button></h3>
+      <div class="route__panel" id="route-yug-panel" role="region" aria-labelledby="route-yug-head">
+      <div class="route__inner">
+      <div class="route__content">
+      <div class="route__ribbon">
+      <div class="days" tabindex="0" role="region" aria-label="Программа по дням: Южный ветер" data-od-id="days-yug">
+      <div class="day">
+      <h4 class="day__title">День 1. Вечерний Дербент и&nbsp;экраноплан «Лунь»</h4>
+      <p class="day__text">Встреча в&nbsp;аэропорту (прилёт до&nbsp;обеда), выезд на&nbsp;юг, обед, экраноплан «Лунь», вечерняя прогулка по&nbsp;Дербенту.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 2. Нарын-Кала и&nbsp;Верхнее Филя</h4>
+      <p class="day__text">Крепость Нарын-Кала с&nbsp;гидом, около 3&nbsp;часов. Верхнее Филя&nbsp;— почти покинутый аул, где остался один житель. Ночёвка в&nbsp;Ахты.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 3. Ахты и&nbsp;дорога в&nbsp;Куруш</h4>
+      <p class="day__text">Пешая экскурсия по&nbsp;Ахты с&nbsp;местным гидом, 2–3&nbsp;часа. Серпантин в&nbsp;Куруш, домики с&nbsp;видом на&nbsp;Базардюзю, свободное время.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 4. Куруш и&nbsp;дорога в&nbsp;аэропорт</h4>
+      <p class="day__text">Конная прогулка, выезд в&nbsp;аэропорт. Вылет не&nbsp;ранее 20:00.</p></div></div>
+      <div class="days-bar" aria-hidden="true"><span class="days-bar__thumb"></span></div></div>
+      <figure class="route__frame frame">
+      <img src="/d/assets/photos/haystacks-1200.webp" srcset="/d/assets/photos/haystacks-1200.webp 676w, /d/assets/photos/haystacks-2400.webp 1351w" sizes="(min-width: 768px) 30vw, 100vw" width="1351" height="2400" loading="lazy" decoding="async" alt="Стога под облаками" data-confirmed="false" style="object-position: 50% 70%;"></figure>
+      <div class="route__incl">
+      <h4 class="route__incl-title">Входит</h4>
+      <ul class="route__incl-list">
+      <li>транспорт</li>
+      <li>размещение 2-местное</li>
+      <li>гид-проводник</li>
+      <li>все завтраки и&nbsp;обеды</li>
+      <li>уазики при необходимости</li>
+      <li>гид в&nbsp;Дербенте</li>
+      <li>гид по&nbsp;Ахты</li>
+      <li>конная прогулка в&nbsp;Куруше</li>
+      <li>билеты и&nbsp;сборы</li></ul></div>
+      <div class="route__ask">
+      <p>Стоимость и&nbsp;даты&nbsp;— у&nbsp;менеджера.</p><a class="btn btn--line" href="#zayavka" data-program="Южный ветер" data-days="4 дня" data-od-id="route-yug-cta">Получить программу</a></div></div></div></div></article>
+      <article class="route" data-od-id="route-osen">
+      <h3 class="route__h">
+      <button class="route__head" type="button" id="route-osen-head" aria-controls="route-osen-panel" aria-expanded="false"><span class="route__name">Осенний трип</span><span class="route__days t-ui">5&nbsp;дней</span><span class="route__chain">Махачкала&nbsp;— Сулак&nbsp;— гора Маяк&nbsp;— Салта&nbsp;— Дербент</span><span class="route__toggle t-ui link">Программа</span></button></h3>
+      <div class="route__panel" id="route-osen-panel" role="region" aria-labelledby="route-osen-head">
+      <div class="route__inner">
+      <div class="route__content">
+      <div class="route__ribbon">
+      <div class="days" tabindex="0" role="region" aria-label="Программа по дням: Осенний трип" data-od-id="days-osen">
+      <div class="day">
+      <h4 class="day__title">День 1. Махачкала</h4>
+      <p class="day__text">Встреча в&nbsp;аэропорту, заселение, вечерняя прогулка: смотровая на&nbsp;город, набережная.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 2. Сулакский каньон</h4>
+      <p class="day__text">Катер по&nbsp;каньону, пещера Нохъо: зиплайн, тарзанка, подвесной мост. Обед в&nbsp;ресторане Аварал, ночёвка в&nbsp;домиках у&nbsp;Ирганайского водохранилища.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 3. Гора Маяк</h4>
+      <p class="day__text">Утром по&nbsp;желанию SUP. Гунибский район, уазик до&nbsp;конца дороги, пеший подъём на&nbsp;2350&nbsp;м&nbsp;— около 2&nbsp;часов, пикник, ночёвка в&nbsp;горной турбазе.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 4. Южный Дагестан</h4>
+      <p class="day__text">Салтинская теснина, дорога на&nbsp;юг, обед южной кухни. Вечерний Дербент: улица счастливых людей, променад вдоль крепостной стены.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 5. Дербент</h4>
+      <p class="day__text">Нарын-Кала с&nbsp;местным гидом, около 3&nbsp;часов. При наличии времени&nbsp;— винодельня с&nbsp;экскурсией и&nbsp;дегустацией, дорога в&nbsp;аэропорт.</p></div></div>
+      <div class="days-bar" aria-hidden="true"><span class="days-bar__thumb"></span></div></div>
+      <figure class="route__frame frame">
+      <img src="/d/assets/photos/sulak-water-1200.webp" srcset="/d/assets/photos/sulak-water-1200.webp 541w, /d/assets/photos/sulak-water-2400.webp 1081w" sizes="(min-width: 768px) 30vw, 100vw" width="1081" height="2400" loading="lazy" decoding="async" alt="Вода Сулака с лодки" style="object-position: 50% 50%;"></figure>
+      <div class="route__incl">
+      <h4 class="route__incl-title">Входит</h4>
+      <ul class="route__incl-list">
+      <li>транспорт</li>
+      <li>размещение 2-местное</li>
+      <li>гид-проводник</li>
+      <li>все завтраки</li>
+      <li>все уазики по&nbsp;маршруту</li>
+      <li>катер по&nbsp;Сулакскому каньону</li>
+      <li>гид-экскурсовод в&nbsp;Дербенте</li>
+      <li>экскурсия по&nbsp;винодельне</li>
+      <li>билеты и&nbsp;сборы</li></ul></div>
+      <div class="route__ask">
+      <p>Стоимость и&nbsp;даты&nbsp;— у&nbsp;менеджера.</p><a class="btn btn--line" href="#zayavka" data-program="Осенний трип" data-days="5 дней" data-od-id="route-osen-cta">Получить программу</a></div></div></div></div></article>
+      <article class="route" data-od-id="route-sem">
+      <h3 class="route__h">
+      <button class="route__head" type="button" id="route-sem-head" aria-controls="route-sem-panel" aria-expanded="false"><span class="route__name">Семь дней</span><span class="route__days t-ui">7&nbsp;дней</span><span class="route__chain">Сулак&nbsp;— Хунзах&nbsp;— Кахиб&nbsp;— Гоор&nbsp;— Куруш&nbsp;— Дербент</span><span class="route__toggle t-ui link">Программа</span></button></h3>
+      <div class="route__panel" id="route-sem-panel" role="region" aria-labelledby="route-sem-head">
+      <div class="route__inner">
+      <div class="route__content">
+      <div class="route__ribbon">
+      <div class="days" tabindex="0" role="region" aria-label="Программа по дням: Семь дней" data-od-id="days-sem">
+      <div class="day">
+      <h4 class="day__title">День 1. Сулакский каньон</h4>
+      <p class="day__text">Бархан Сарыкум, если прилёт не&nbsp;в&nbsp;этот день. Обед в&nbsp;ресторане «Главрыба», катер по&nbsp;каньону, пещера Нохъо, смотровая.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 2. Горный Дагестан</h4>
+      <p class="day__text">Гимринский тоннель, смотровая Харачи над Ирганайским водохранилищем, водопады Итляртляр и&nbsp;Тобот, гостевой дом в&nbsp;Хунзахе.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 3. Матлас и&nbsp;Кахиб</h4>
+      <p class="day__text">Мельница урбеча с&nbsp;дегустацией. Матлас: Ханский водопад, тарзанка, зиплайн, квадроциклы. Старый Кахиб: канатная дорога, прогулка.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 4. Язык тролля и&nbsp;дорога в&nbsp;Дербент</h4>
+      <p class="day__text">Старый Гоор&nbsp;— «Страна башен», Язык тролля, переезд в&nbsp;Южный Дагестан, вечерний Дербент.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 5. Южный ветер</h4>
+      <p class="day__text">Южный Дагестан, Верхнее Филя, ночёвка в&nbsp;Куруше.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 6. Куруш</h4>
+      <p class="day__text">Самый высокогорный населённый пункт Европы, 2560&nbsp;м. Виды на&nbsp;Базардюзю, Ерыдаг и&nbsp;Шалбуздаг, конная прогулка.</p></div>
+      <div class="day">
+      <h4 class="day__title">День 7. Крепость Нарын-Кала</h4>
+      <p class="day__text">Дербент: экскурсия с&nbsp;гидом по&nbsp;крепости и&nbsp;Магалам, национальный обед. Аэропорт или Махачкала, вылет не&nbsp;ранее 21:00.</p></div></div>
+      <div class="days-bar" aria-hidden="true"><span class="days-bar__thumb"></span></div></div>
+      <figure class="route__frame frame">
+      <img src="/d/assets/photos/canyon-bridge-1200.webp" srcset="/d/assets/photos/canyon-bridge-1200.webp 676w, /d/assets/photos/canyon-bridge-2400.webp 1351w" sizes="(min-width: 768px) 30vw, 100vw" width="1351" height="2400" loading="lazy" decoding="async" alt="Каньон с подвесным мостом" data-confirmed="false" style="object-position: 50% 70%;"></figure>
+      <div class="route__incl">
+      <h4 class="route__incl-title">Входит</h4>
+      <ul class="route__incl-list">
+      <li>транспорт</li>
+      <li>размещение</li>
+      <li>гид-проводник по&nbsp;всему маршруту</li>
+      <li>полное питание</li>
+      <li>уазики</li>
+      <li>катер по&nbsp;Сулакскому каньону</li>
+      <li>конная прогулка в&nbsp;Куруше</li>
+      <li>гид в&nbsp;Дербенте</li>
+      <li>билеты и&nbsp;сборы</li></ul></div>
+      <div class="route__ask">
+      <p>Стоимость и&nbsp;даты&nbsp;— у&nbsp;менеджера.</p><a class="btn btn--line" href="#zayavka" data-program="Семь дней" data-days="7 дней" data-od-id="route-sem-cta">Получить программу</a></div></div></div></div></article>
+    </div>
+  </section>
+
+  <!-- 5. С командой и за границу -->
+  <section class="offers wrap" aria-label="С командой и за границу" data-od-id="offers">
+    <div class="offer" id="teams" data-od-id="offer-teams">
+      <h3 class="offer__name">С&nbsp;командой</h3>
+      <p class="offer__desc">Выездные программы на&nbsp;три, пять и&nbsp;семь дней</p>
+      <a class="offer__link link t-ui" href="#zayavka" data-program="С командой" data-od-id="offer-teams-link">Запросить программу</a>
+    </div>
+    <div class="offer" id="abroad" data-od-id="offer-abroad">
+      <h3 class="offer__name">За&nbsp;границу</h3>
+      <p class="offer__desc">Турция, ОАЭ, Египет, Куба, Мальдивы</p>
+      <a class="offer__link link t-ui" href="#zayavka" data-program="За границу" data-od-id="offer-abroad-link">Подобрать поездку</a>
+    </div>
+  </section>
+
+  <!-- 6. Когда вас ждать? — зеркало первого экрана -->
+  <section class="ask" id="zayavka" aria-labelledby="ask-title" data-od-id="ask">
+    <div class="ask__stage theme-dusk" data-od-id="ask-stage">
+      <figure class="ask__frame" data-od-id="ask-frame">
+        <img src="/d/assets/photos/aul-in-clouds-1200.webp"
+             srcset="/d/assets/photos/aul-in-clouds-1200.webp 1200w, /d/assets/photos/aul-in-clouds-2400.webp 2400w"
+             sizes="(orientation: portrait) 178vh, 100vw" width="2400" height="1351" loading="lazy" decoding="async"
+             alt="Село на гребне в облаках, пасмурно">
+      </figure>
+      <div class="ask__veil" aria-hidden="true"></div>
+      <h2 class="ask__title" id="ask-title" data-od-id="ask-title">Когда вас ждать?</h2>
+    </div>
+    <div class="ask__body wrap grid">
+      <div class="ask__col">
+        <form class="form" novalidate data-od-id="form">
+          <p class="form__program t-ui" hidden data-program-line>Программа: <span class="form__program-name" data-program-name></span>. <button class="link form__program-clear" type="button" data-program-clear>Убрать</button></p>
+          <input type="hidden" name="program" value="" data-program-input>
+
+          <!-- поле и знак после него — одна неразрывная группа, чтобы точка не уходила в начало строки -->
+          <p class="form__sentence" data-od-id="form-sentence">Приедем
+            <span class="nw"><label class="visually-hidden" for="f-month">Месяц поездки</label><select class="fld fld--select is-empty" id="f-month" name="month" data-od-id="field-month">
+              <option value="" selected disabled hidden>месяц</option>
+            </select>,</span> нас
+            <span class="nw"><label class="visually-hidden" for="f-group">Сколько вас</label><select class="fld fld--select is-empty" id="f-group" name="group" data-od-id="field-group">
+              <option value="" selected disabled hidden>сколько</option>
+              <option>один</option><option>двое</option><option>трое-четверо</option><option>пятеро и больше</option>
+            </select>.</span> Важно:
+            <span class="nw nw--wide"><label class="visually-hidden" for="f-wish">Что любите и чего не хотите</label><input class="fld fld--text fld--wish" id="f-wish" name="wish" type="text" placeholder="что любим и чего не хотим" autocomplete="off" data-od-id="field-wish">.</span> Меня зовут
+            <span class="nw"><label class="visually-hidden" for="f-name">Имя</label><input class="fld fld--text fld--name" id="f-name" name="name" type="text" placeholder="имя" autocomplete="name" data-od-id="field-name">,</span> телефон
+            <span class="nw"><label class="visually-hidden" for="f-phone">Телефон</label><input class="fld fld--text fld--phone" id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="+7 ___ ___-__-__" autocomplete="tel" aria-describedby="err-phone" data-od-id="field-phone">.</span> Позвоните
+            <span class="nw"><label class="visually-hidden" for="f-call">Когда позвонить</label><select class="fld fld--select is-empty" id="f-call" name="call" data-od-id="field-call">
+              <option value="" selected disabled hidden>когда</option>
+              <option>утром</option><option>днём</option><option>вечером</option><option>лучше написать</option>
+            </select>.</span></p>
+
+          <ul class="form__errors" aria-live="polite" data-errors>
+            <li id="err-phone" hidden></li>
+            <li id="err-consent" hidden></li>
+          </ul>
+
+          <label class="consent t-small" data-od-id="field-consent">
+            <input class="consent__input" type="checkbox" name="consent" aria-describedby="err-consent">
+            <span class="consent__box" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke-width="1.8"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span>
+            <span>Даю согласие на&nbsp;обработку персональных данных</span>
+          </label>
+
+          <div class="form__actions">
+            <button class="btn btn--fill" type="submit" data-od-id="form-submit">Отправить заявку</button>
+            <a class="link t-ui form__wa" href="https://wa.me/79654873535" target="_blank" rel="noopener" data-od-id="form-whatsapp">Написать в&nbsp;WhatsApp</a>
+          </div>
+        </form>
+
+        <p class="form__done" tabindex="-1" hidden data-done data-od-id="form-done">Заявка у&nbsp;нас. Менеджер свяжется с&nbsp;вами сегодня.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 7. Подвал -->
+<footer class="site-footer wrap" data-od-id="site-footer">
+  <div class="site-footer__inner grid">
+    <a class="site-footer__logo" href="#top" aria-label="«Джами» — в начало страницы" data-od-id="footer-logo">
+      <img src="/d/assets/logo.svg" alt="" width="105" height="80">
+    </a>
+    <p class="site-footer__contacts" data-od-id="footer-contacts">
+      <a class="link" href="tel:+79654873535">+7&nbsp;965&nbsp;487&#8209;35&#8209;35</a><br>
+      <a class="link" href="mailto:hello@djami.ru">hello@djami.ru</a><br>
+      <a class="link site-footer__ig t-ui" href="https://instagram.com/djami_travel" target="_blank" rel="noopener">Instagram @djami_travel</a></p>
+    <div class="site-footer__legal t-small" data-od-id="footer-legal">
+      <p>ООО «Агентство путешествий Джами»<br>
+        ИНН&nbsp;0562033325, ОГРН&nbsp;1020502625220<br>
+        Номер в&nbsp;реестре турагентов РТО&nbsp;023107<br>
+        367010, г.&nbsp;Махачкала, пр-т Расула Гамзатова, д.&nbsp;4, кв.&nbsp;1</p>
+      <p class="site-footer__note">Прототип. Тексты черновые, заявки не&nbsp;отправляются.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Полоса на телефоне -->
+<div class="mbar" inert data-od-id="mobile-bar">
+  <a class="mbar__cta t-ui" href="#zayavka" data-od-id="mobile-bar-cta">Когда вас ждать?</a>
+  <a class="mbar__wa" href="https://wa.me/79654873535" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" data-od-id="mobile-bar-wa">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4.2 19.8l1.2-3.7a8.2 8.2 0 1 1 3 2.8z"/>
+      <path d="M9.3 8.3c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.7l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.5c.2-.2.5-.2.7-.1l1.5.6c.3.1.4.3.4.5v.4c0 .3 0 .7-.5 1-.7.4-1.9.5-3.6-.4a9.3 9.3 0 0 1-3.6-3.6c-.9-1.7-.8-2.9-.4-3.6z"/>
+    </svg>
+  </a>
+</div>
+
+<script src="/d/app.js"></script>
+</body>
+</html>
