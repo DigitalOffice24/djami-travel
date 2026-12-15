@@ -47,6 +47,9 @@ export function nativeParams(selection = {}) {
 }
 
 const active = new WeakMap();
+// Retry after a short delay or a reload if the agency's domain is still being changed.
+let nextNativeAttempt = 0;
+const nativeDomain = 'djami-travel.itechhub.ru';
 function element(tag, className, text) {
   const node = document.createElement(tag);
   node.className = className;
@@ -76,9 +79,10 @@ export function mountTourvisor(host, selection = {}) {
   box.append(message, viewport);
   host.append(box);
 
-  let stopped = false, timeout, observer;
+  let stopped = false, timeout, settled, observer;
   function cancelNative() {
     clearTimeout(timeout);
+    clearTimeout(settled);
     observer?.disconnect();
   }
   function cleanup() {
@@ -104,8 +108,9 @@ export function mountTourvisor(host, selection = {}) {
     return frame;
   }
 
-  function showAgency() {
-    if (stopped) return;
+  function showAgency(afterFailure=false) {
+    if (stopped || box.dataset.mode==='tourpage') return;
+    if (afterFailure) nextNativeAttempt=Date.now()+120000;
     cancelNative();
     const frame = frameFor(agencyPage, 'Поиск туров на странице агентства «Джами» в Tourvisor');
     // TourPage switches layouts on touch capability, not on viewport width alone.
@@ -138,10 +143,9 @@ export function mountTourvisor(host, selection = {}) {
       : 'Выберите город вылета, направление и даты. Заявку на выбранный тур получит «Джами».');
   }
 
-  // Agency-wide domain restriction. Only a confirmed matching domain may use native initialization.
-  // Keep the module dormant until the agency approves its domain and the form is verified there.
-  const nativeDomain = '';
-  if (!nativeDomain || location.hostname !== nativeDomain) {
+  // Only the requested iTechHub address may attempt native initialization. Tourvisor
+  // enforces the binding. No credentials, alternate origins or proxying of the widget.
+  if (location.protocol!=='https:' || location.hostname !== nativeDomain || Date.now()<nextNativeAttempt) {
     showAgency();
     return cleanup;
   }
@@ -158,10 +162,17 @@ export function mountTourvisor(host, selection = {}) {
     if (stopped || frame.parentNode !== viewport) return;
     const doc = frame.contentDocument;
     const form = doc?.querySelector('.tv-search-form');
-    if (!form || form.dataset.loadFailed) return showAgency();
-    const text = normalize(form.innerText);
+    if (!form || form.dataset.loadFailed) return showAgency(true);
+    const fields = [...form.querySelectorAll('input:not([type=hidden])')].filter(i=>i.getClientRects().length);
+    const text = normalize([form.innerText, ...fields.map(i=>i.value)].join(' '));
     // tv-loaded alone is also set after a rejected settings request.
-    if (!text || !/вылет|турист|найти|взросл|ночей/.test(text)) return;
+    if (!text || !/вылет|турист|найти|взросл|ночей/.test(text)) {
+      if (!settled && form.classList.contains('tv-loaded') && !text && !form.childElementCount) {
+        settled=setTimeout(()=>{if(!stopped && !form.childElementCount)showAgency(true)},1200);
+      }
+      return;
+    }
+    nextNativeAttempt=0;
     const matched = Boolean(params.get('country') && text.includes(normalize(countryName)));
     cancelNative();
     frame.style.opacity = '';
@@ -175,13 +186,13 @@ export function mountTourvisor(host, selection = {}) {
   frame.addEventListener('load', () => {
     if (stopped || frame.parentNode !== viewport) return;
     const doc = frame.contentDocument;
-    if (!doc?.body) return showAgency();
+    if (!doc?.body) return showAgency(true);
     observer = new MutationObserver(inspect);
     observer.observe(doc.body, { childList: true, subtree: true, characterData: true, attributes: true });
     inspect();
   }, { once: true });
   status('loading', 'native', 'Открываем поиск Tourvisor…');
   viewport.replaceChildren(frame);
-  timeout = setTimeout(showAgency, 9000);
+  timeout = setTimeout(()=>showAgency(true), 9000);
   return cleanup;
 }

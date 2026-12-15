@@ -228,6 +228,7 @@ Object.assign(actions,{
 });
 date?.addEventListener('input',dateText);
 document.addEventListener('click',e=>{
+  if(e.target.closest('#mob-menu a'))$('#mob-menu').close();
   if(!e.target.closest('.pick'))closeLists();
   if(!e.target.closest('.timing'))setCalendar(false);
   const b=e.target.closest('[data-act]');
