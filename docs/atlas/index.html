@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>/* тема и «тихий» режим — до первой отрисовки, чтобы не мигало */
 (function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('djami-theme')}catch(e){}
-if(!t){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'day':'dusk'}
+if(!t)t='day';
 if(t==='day'||t==='brand')d.setAttribute('data-theme',t);
 if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('is-still');})();</script>
 <link rel="preload" href="/assets/fonts/source-serif-4-var-cyr.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,6 +22,8 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/inner.css">
 <link rel="stylesheet" href="/assets/home-atlas.css">
+
+<link rel="stylesheet" href="/assets/coast.css">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"Джами","legalName":"ООО «Агентство путешествий Джами»","url":"https://djami-travel.itechhub.ru/","telephone":"+79654873535","email":"hello@djami.ru","taxID":"0562033325","address":{"@type":"PostalAddress","streetAddress":"пр-т Расула Гамзатова, д. 4, кв. 1","addressLocality":"Махачкала","postalCode":"367010","addressCountry":"RU"},"sameAs":["https://www.instagram.com/djami_travel/"]}</script>
 </head>
@@ -77,29 +79,56 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
     
     
     <section class="rail portfolio" id="directions" aria-label="Направления"><div class="pair"><a class="cover" href="/tury-po-dagestanu/">
-    <img loading="lazy" src="/assets/photos/watchtower-dawn-2-1200.webp" alt="Горы у Старого Гоора на рассвете">
+    <img src="/assets/photos/watchtower-dawn-2-1200.webp" srcset="/assets/photos/watchtower-dawn-2-1200.webp 1200w, /assets/photos/watchtower-dawn-2-2400.webp 2400w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Горы у Старого Гоора на рассвете">
     
     <div><h2>Дагестан <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2><p>Маршруты «Джами» на 3, 4, 5 и 7 дней</p></div>
   </a><a class="cover" href="/tury-za-granicu/kitay/">
-    <img loading="lazy" src="/assets/illustrations/china.webp" alt="Китайский пейзаж, иллюстрация">
+    <img src="/assets/illustrations/china.webp" srcset="/assets/illustrations/china-800.webp 800w, /assets/illustrations/china.webp 1536w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Павильон на склоне над рекой, иллюстрация">
     <span class="credit">Иллюстрация</span>
     <div><h2>Китай <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h2><p>Хайнань, Пекин и Шанхай</p></div>
-  </a></div><div class="index">
-    <div class="index-title"><h2>Другие направления</h2><a class="plain" href="/tury-za-granicu/">Все направления <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20m-7-7 7 7-7 7"/></svg></a></div>
-    <nav aria-label="Направления за рубежом"><a href="/tury-za-granicu/turciya/stambul/">Стамбул <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/tury-za-granicu/oae/dubay/">Дубай <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/tury-za-granicu/turciya/antalya/">Анталья <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/tury-za-granicu/egipet/sharm-el-sheyh/">Шарм-эль-Шейх <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="/tury-za-granicu/maldivy/">Мальдивы <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
-  </div></section>
-    <section class="rail services"><div>
-      <h2>Подобрать поездку с&nbsp;менеджером</h2>
-      <p>Расскажите, откуда хотите вылететь, когда и с кем. Можно начать с примерных дат.</p>
-      <button class="plain" data-act="request" type="button">Оставить заявку <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20m-7-7 7 7-7 7"/></svg></button>
-    </div><a href="/korporativnye-tury/"><h2>Для компаний</h2><p>Поездки по Дагестану для команд. Поможем совместить деловую программу и отдых в горах.</p><span class="plain">Корпоративные туры <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20m-7-7 7 7-7 7"/></svg></span></a></section>
+  </a></div><section class="coast-book">
+    <div class="book-top"><h2>Ещё пять идей для поездки</h2><a class="plain" href="/tury-za-granicu/">Все направления <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20m-7-7 7 7-7 7"/></svg></a></div>
+    <div class="postcards" data-count="5"><a class="postcard" href="/tury-za-granicu/turciya/stambul/">
+    <div class="postcard-art"><img src="/assets/illustrations/istanbul.webp" srcset="/assets/illustrations/istanbul-800.webp 800w, /assets/illustrations/istanbul.webp 1774w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Паром и силуэт старого Стамбула, иллюстрация"></div>
+    <div class="postcard-info"><h3>Стамбул</h3><span class="postcard-arrow" aria-hidden="true">↗</span></div>
+    <p>На пароме из Европы в Азию</p>
+  </a><a class="postcard" href="/tury-za-granicu/turciya/antalya/">
+    <div class="postcard-art"><img src="/assets/illustrations/antalya.webp" srcset="/assets/illustrations/antalya-800.webp 800w, /assets/illustrations/antalya.webp 1774w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Лодки у каменных стен старой гавани, иллюстрация"></div>
+    <div class="postcard-info"><h3>Анталья</h3><span class="postcard-arrow" aria-hidden="true">↗</span></div>
+    <p>Улицы Калеичи и бухты у подножия гор</p>
+  </a><a class="postcard" href="/tury-za-granicu/oae/dubay/">
+    <div class="postcard-art"><img src="/assets/illustrations/dubai.webp" srcset="/assets/illustrations/dubai-800.webp 800w, /assets/illustrations/dubai.webp 1774w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Лодка абра в заливе Крик, иллюстрация"></div>
+    <div class="postcard-info"><h3>Дубай</h3><span class="postcard-arrow" aria-hidden="true">↗</span></div>
+    <p>Старые рынки у воды и вечер в Марине</p>
+  </a><a class="postcard" href="/tury-za-granicu/egipet/sharm-el-sheyh/">
+    <div class="postcard-art"><img src="/assets/illustrations/sharm.webp" srcset="/assets/illustrations/sharm-800.webp 800w, /assets/illustrations/sharm.webp 1774w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Коралловый сад у берегов Синая, иллюстрация"></div>
+    <div class="postcard-info"><h3>Шарм-эль-Шейх</h3><span class="postcard-arrow" aria-hidden="true">↗</span></div>
+    <p>Мелководные бухты и рифы Красного моря</p>
+  </a><a class="postcard" href="/tury-za-granicu/maldivy/">
+    <div class="postcard-art"><img src="/assets/illustrations/maldives.webp" srcset="/assets/illustrations/maldives-800.webp 800w, /assets/illustrations/maldives.webp 1774w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Белая коса и виллы над водой в лагуне, иллюстрация"></div>
+    <div class="postcard-info"><h3>Мальдивы</h3><span class="postcard-arrow" aria-hidden="true">↗</span></div>
+    <p>Лагуна, домашний риф и виллы над водой</p>
+  </a></div>
+    <p class="art-note">Иллюстрации направлений</p>
+  </section></section>
+    <section class="rail coast-team">
+      <a class="team-scene" href="/korporativnye-tury/"><img src="/assets/photos/horses-1200.webp" srcset="/assets/photos/horses-1200.webp 1200w, /assets/photos/horses-2400.webp 2400w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Лошади над горной долиной в Дагестане">
+        <div><h2>В горы всей командой</h2><p>От деловой встречи с выездом на природу до недели в Дагестане с гидом.</p><span class="plain">Корпоративные туры <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20m-7-7 7 7-7 7"/></svg></span></div>
+      </a>
+      <div class="personal"><h2>Подбор с&nbsp;менеджером</h2>
+        <p>Расскажите, как любите отдыхать. Подберём рейсы из вашего города, сравним отели и уточним, что входит в стоимость.</p>
+        <button type="button" class="action" data-act="request">Обсудить поездку <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20m-7-7 7 7-7 7"/></svg></button>
+        <a href="tel:+79654873535">+7 965 487-35-35</a>
+      </div>
+    </section>
   </main>
   <footer class="end"><div class="rail">
     <div class="contacts"><a class="brand" href="/" aria-label="Джами — главная"><img src="/assets/logo.svg" width="94" height="72" alt="Джами"></a><a href="tel:+79654873535">+7 965 487-35-35</a><a href="mailto:hello@djami.ru">hello@djami.ru</a><a href="/politika/">Политика обработки данных</a></div>
     <p>ООО «Агентство путешествий Джами» · ИНН 0562033325 · ОГРН 1020502625220 · 367010, г. Махачкала, пр-т Расула Гамзатова, д. 4, кв. 1</p>
     <p>Туры по Дагестану организует «Джами» (РТО 023107). За границей «Джами» работает как турагент. Туроператор указан в договоре.</p>
     <p>Данные карты и адаптированный каталог городов — <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> и <a href="https://www.geonames.org/export/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
-    <nav class="options" aria-label="Выбор главной"><a  href="/">Побережье</a><a aria-current="page" href="/atlas/">Атлас</a><a  href="/collection/">Коллекция</a></nav><p><a href="/variants/">Сравнить варианты главной ↗</a></p>
+    <nav class="options" aria-label="Полезные разделы"><a href="/tury-po-dagestanu/">Туры по Дагестану</a><a href="/tury-za-granicu/">Туры за границу</a><a href="/tury-za-granicu/premium/">Особые поездки</a><a href="/dagestan/galereya/">Фотографии Дагестана</a><a href="/blog/">Журнал</a><a href="/sertifikat/">Подарочный сертификат</a><a href="/partneram/">Партнёрам</a><a href="/kontakty/">Контакты</a></nav>
+    
   </div></footer>
   <dialog id="results" class="sheet">
     <div class="results-top"><h2 id="tour-heading">Поиск туров</h2><button type="button" data-act="dismiss" aria-label="Закрыть" title="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>

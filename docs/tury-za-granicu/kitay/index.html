@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>/* тема и «тихий» режим — до первой отрисовки, чтобы не мигало */
 (function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('djami-theme')}catch(e){}
-if(!t){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'day':'dusk'}
+if(!t)t='day';
 if(t==='day'||t==='brand')d.setAttribute('data-theme',t);
 if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('is-still');})();</script>
 <link rel="preload" href="/assets/fonts/source-serif-4-var-cyr.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,6 +23,8 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
 <link rel="stylesheet" href="/assets/inner.css">
 
 <link rel="stylesheet" href="/assets/directions.css"><script defer src="/assets/directions.js"></script>
+<link rel="stylesheet" href="/assets/coast.css">
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://djami-travel.itechhub.ru/"},{"@type":"ListItem","position":2,"name":"За границу","item":"https://djami-travel.itechhub.ru/tury-za-granicu/"},{"@type":"ListItem","position":3,"name":"Китай","item":"https://djami-travel.itechhub.ru/tury-za-granicu/kitay/"}]}</script>
 </head>
 <body class="page-inner">
@@ -31,11 +33,11 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
 <header class="site-header">
   <button class="site-header__menu t-ui" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
   <nav class="site-header__nav t-ui" aria-label="Основное меню"><a href="/tury-po-dagestanu/">Дагестан</a><a href="/tury-za-granicu/" aria-current="true">За границу</a><a href="/korporativnye-tury/">Компаниям</a><a href="/podbor-tura/">Найти туры</a><a href="/o-kompanii/">О компании</a><a href="/kontakty/">Контакты</a></nav>
-  <a class="site-header__logo" href="/" aria-label="«Джами» — на главную"><img src="/assets/logo-header.svg" alt="" width="56" height="38"></a>
+  <a class="site-header__logo" href="/" aria-label="«Джами» — на главную"><img src="/assets/logo.svg" alt="" width="78" height="60"></a>
   <div class="site-header__right">
     <a class="site-header__phone t-ui" href="tel:+79654873535" data-goal="cta_phone">+7&nbsp;965&nbsp;487&#8209;35&#8209;35</a>
     <a class="site-header__tel" href="tel:+79654873535" data-goal="cta_phone" aria-label="Позвонить"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4-2 1.5a11 11 0 0 0 5 5L15 12.5l4 1.5v4a2 2 0 0 1-2 2A14 14 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
-    <a class="btn btn--sm site-header__write" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20(%2F)" target="_blank" rel="noopener" data-goal="cta_whatsapp">Написать</a>
+    <a class="btn btn--sm site-header__write" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%C2%BB%20(%2Ftury-za-granicu%2Fkitay%2F)" target="_blank" rel="noopener" data-goal="cta_whatsapp">Написать</a>
   </div>
 </header>
 
@@ -51,7 +53,7 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
 <article class="dr">
         
     <header class="dr-cover">
-      <div class="dr-media"><img class="dr-china" src="/assets/illustrations/china.webp" alt="Павильон над рекой в горах" fetchpriority="high"></div>
+      <div class="dr-media"><img src="/assets/illustrations/china.webp" srcset="/assets/illustrations/china-800.webp 800w, /assets/illustrations/china.webp 1536w" sizes="100vw" decoding="async" fetchpriority="high" alt="Павильон на склоне над рекой, иллюстрация"></div>
       <div class="dr-cover-copy wrap">
         <h1>Китай</h1>
         <p>Неделя у моря на Хайнане, дворцы Пекина или вечер на набережной Бунд в Шанхае.</p>
@@ -97,9 +99,44 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
             <a class="dr-action" href="/podbor-tura/?to=china">Посмотреть туры <span aria-hidden="true">→</span></a>
           </div>
         </section>
+        <section class="dr-space plan wrap">
+          <div class="plan-intro"><span>Идея для путешествия</span>
+            <h2>Пекин и Шанхай за неделю</h2>
+            <p>Порядок дней можно менять. Попросите менеджера подобрать отели и переезды для вашего маршрута.</p>
+            <a class="dr-link" href="#request" data-dr-offer="Китай — Пекин и Шанхай за неделю">Обсудить маршрут →</a>
+          </div>
+          <ol class="dr-days"><li><span>Дни 1–3</span><div>
+            <h3>Золотые крыши Пекина</h3><p>Первый вечер оставьте для прогулки у озёр Шичахай. На следующий день пройдите через Запретный город и поднимитесь в парк Цзиншань. Для поездки к Великой стене выделите отдельный день.</p>
+            <a class="dr-link" href="/tury-za-granicu/kitay/pekin/">Пекин ↗</a>
+          </div></li><li><span>День 4</span><div>
+            <h3>На поезде к югу</h3><p>Выберите дневной поезд до Шанхая. Заложите время на дорогу до вокзала, а после заселения выйдите на Бунд к зажжённым огням Пудуна.</p>
+            <a class="dr-link" href="/tury-za-granicu/kitay/shanhay/">Шанхай ↗</a>
+          </div></li><li><span>Дни 5–7</span><div>
+            <h3>От старого сада к небоскрёбам</h3><p>Проведите утро в саду Юйюань, а в другой день переправьтесь через Хуанпу и посмотрите на Бунд с противоположного берега. Последнее утро оставьте свободным.</p>
+            <a class="dr-link" href="/tury-za-granicu/kitay/shanhay/">Шанхай ↗</a>
+          </div></li></ol>
+        </section>
         <section class="dr-space dr-tip wrap">
           <h2>Как соединить города</h2><p>Если планируете Пекин и Шанхай за одну поездку, попросите рассчитать прилёт в один город и вылет из другого. Так не придётся возвращаться в начальную точку.</p>
         </section>
+        <section class="wrap dr-space travel-faq"><h2>Перед поездкой</h2><details><summary>Как добавить к поездке море?</summary><p>Выделите на Хайнань несколько отдельных дней. Менеджер проверит перелёты между городами, стыковки и доступные отели у выбранной бухты.</p></details><details><summary>Можно сразу попросить расчёт двух городов?</summary><p>Да. Укажите, из какого города вылетаете, сколько дней у вас есть и какой город хотите увидеть первым. Для сложного маршрута удобнее индивидуальный подбор.</p></details></section>
+        <div class="wrap dr-space"><section class="coast-book">
+    <div class="book-top"><h2>Куда поехать в Китае</h2><a href="/tury-za-granicu/" class="more">Все направления ↗</a></div>
+    <div class="postcards" data-count="3"><a class="postcard" href="/tury-za-granicu/kitay/haynan/">
+    <div class="postcard-art"><img src="/assets/illustrations/hainan.webp" srcset="/assets/illustrations/hainan-800.webp 800w, /assets/illustrations/hainan.webp 1774w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Пальмовый берег в бухте Саньи, иллюстрация"></div>
+    <div class="postcard-info"><h3>Хайнань</h3><span class="postcard-arrow" aria-hidden="true">↗</span></div>
+    <p>Тропические сады и песчаные бухты Саньи</p>
+  </a><a class="postcard" href="/tury-za-granicu/kitay/pekin/">
+    <div class="postcard-art"><img src="/assets/illustrations/beijing.webp" srcset="/assets/illustrations/beijing-800.webp 800w, /assets/illustrations/beijing.webp 1774w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Золотые крыши Запретного города, иллюстрация"></div>
+    <div class="postcard-info"><h3>Пекин</h3><span class="postcard-arrow" aria-hidden="true">↗</span></div>
+    <p>Императорские дворцы и переулки хутунов</p>
+  </a><a class="postcard" href="/tury-za-granicu/kitay/shanhay/">
+    <div class="postcard-art"><img src="/assets/illustrations/shanghai.webp" srcset="/assets/illustrations/shanghai-800.webp 800w, /assets/illustrations/shanghai.webp 1774w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Вечерний Пудун с набережной Бунд, иллюстрация"></div>
+    <div class="postcard-info"><h3>Шанхай</h3><span class="postcard-arrow" aria-hidden="true">↗</span></div>
+    <p>Сады старого города и огни Пудуна</p>
+  </a></div>
+    <p class="art-note">Иллюстрации направлений</p>
+  </section></div>
         
     <section class="dr-request dr-space wrap" id="request" aria-labelledby="dr-request-title">
       <div class="dr-request-text">
@@ -137,13 +174,13 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
       <p class="site-footer__note">Для поездок за границу «Джами» подбирает туры как турагент. Туроператор указан в договоре.</p>
     </div>
   </div>
-  <nav class="site-footer__nav t-small" aria-label="Разделы"><a class="link" href="/tury-po-dagestanu/">Туры по Дагестану</a><a class="link" href="/tury-za-granicu/">Туры за границу</a><a class="link" href="/podbor-tura/">Поиск туров</a><a class="link" href="/korporativnye-tury/">Компаниям</a><a class="link" href="/partneram/">Партнёрам</a><a class="link" href="/sertifikat/">Сертификат</a><a class="link" href="/politika/">Политика обработки данных</a></nav>
+  <nav class="site-footer__nav t-small" aria-label="Разделы"><a class="link" href="/tury-po-dagestanu/">Туры по Дагестану</a><a class="link" href="/dagestan/galereya/">Фотографии Дагестана</a><a class="link" href="/blog/">Журнал</a><a class="link" href="/tury-za-granicu/">Туры за границу</a><a class="link" href="/podbor-tura/">Поиск туров</a><a class="link" href="/korporativnye-tury/">Компаниям</a><a class="link" href="/partneram/">Партнёрам</a><a class="link" href="/sertifikat/">Сертификат</a><a class="link" href="/politika/">Политика обработки данных</a></nav>
   <div class="menu__theme menu__theme--foot t-ui" role="radiogroup" aria-label="Тема"><button class="theme-opt" type="button" role="radio" aria-checked="true" data-theme-value="dusk">Сумерки</button><span class="menu__slash" aria-hidden="true">/</span><button class="theme-opt" type="button" role="radio" aria-checked="false" data-theme-value="day">День</button><span class="menu__slash" aria-hidden="true">/</span><button class="theme-opt" type="button" role="radio" aria-checked="false" data-theme-value="brand">Фирменная</button></div>
 </footer>
 
 <div class="mbar mbar--static">
   <a class="mbar__cta t-ui" href="tel:+79654873535" data-goal="cta_phone">Позвонить&nbsp;+7&nbsp;965&nbsp;487&#8209;35&#8209;35</a>
-  <a class="mbar__wa" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20(%2F)" target="_blank" rel="noopener" data-goal="cta_whatsapp" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 19.8l1.2-3.7a8.2 8.2 0 1 1 3 2.8z"/><path d="M9.3 8.3c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.7l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.5c.2-.2.5-.2.7-.1l1.5.6c.3.1.4.3.4.5v.4c0 .3 0 .7-.5 1-.7.4-1.9.5-3.6-.4a9.3 9.3 0 0 1-3.6-3.6c-.9-1.7-.8-2.9-.4-3.6z"/></svg></a>
+  <a class="mbar__wa" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%C2%BB%20(%2Ftury-za-granicu%2Fkitay%2F)" target="_blank" rel="noopener" data-goal="cta_whatsapp" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 19.8l1.2-3.7a8.2 8.2 0 1 1 3 2.8z"/><path d="M9.3 8.3c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.7l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.5c.2-.2.5-.2.7-.1l1.5.6c.3.1.4.3.4.5v.4c0 .3 0 .7-.5 1-.7.4-1.9.5-3.6-.4a9.3 9.3 0 0 1-3.6-3.6c-.9-1.7-.8-2.9-.4-3.6z"/></svg></a>
 </div>
 <script>window.DJAMI={endpoint:"",metrika:"",base:""};</script>
 <script src="/assets/site.js" defer></script>

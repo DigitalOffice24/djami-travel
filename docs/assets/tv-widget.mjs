@@ -139,8 +139,8 @@ export function mountTourvisor(host, selection = {}) {
     box.append(link);
     // Cross-origin iframe load never proves a rendered form or selected country.
     status('manual', 'tourpage', selection.name
-      ? 'Выберите город вылета и направление в форме Tourvisor. Выбор с карты не переносится.'
-      : 'Выберите город вылета, направление и даты. Заявку на выбранный тур получит «Джами».');
+      ? 'Выберите город вылета и страну в форме Tourvisor. Направление с сайта сюда не переносится.'
+      : 'Выберите город вылета, направление и даты в форме Tourvisor.');
   }
 
   // Only the requested iTechHub address may attempt native initialization. Tourvisor

@@ -1,0 +1,91 @@
+.page-inner .mbar{display:none}
+html:has(.zoom[open],.view-full){overflow:hidden}
+.album{margin-top:clamp(32px,5vw,78px);--gap:clamp(16px,1.8vw,32px)}
+.album-title{align-items:end}
+.albums{display:flex;flex-wrap:wrap;gap:7px 28px;align-items:center;border-block:1px solid var(--line);margin-block:36px 24px}
+.albums button,.albums>span{display:inline-flex;align-items:center;color:var(--fg-2);font:500 18px/1.35 var(--sans);min-height:52px;padding:0;border-bottom:2px solid transparent}
+.albums button[aria-pressed=true]{border-color:currentColor;color:var(--fg)}
+.albums>span{margin-left:auto;font-size:15px}
+.album-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px var(--gap)}
+.album-grid figure{grid-column:span 4;margin:0;min-width:0}
+.album-grid figure:nth-child(5n+1),.album-grid figure:nth-child(5n+4){grid-column:span 7}
+.album-grid figure:nth-child(5n+2),.album-grid figure:nth-child(5n+5){grid-column:span 5}
+.album-grid figure:nth-child(5n+3){grid-column:span 12}
+.album-grid figure[data-large]{grid-column:span 5}
+.album-grid figure[data-large=true]{grid-column:span 7}
+.album-grid figure:nth-child(5n+3 of :not([hidden])){grid-column:span 12}
+.album-grid .frame{display:block;position:relative;background:#c7c3b9;height:clamp(260px,34vw,550px);overflow:hidden;cursor:zoom-in}
+.album-grid img,.poster img{width:100%;height:100%;object-fit:cover}
+.album-grid .frame span{position:absolute;bottom:15px;right:15px;border-radius:50%;display:grid;place-items:center;color:white;font:420 24px/1 var(--sans);width:44px;height:44px;background:#122421a1;transition:background .2s}
+.album-grid .frame:hover span{background:#153c3c}
+.album-grid figcaption,.view-meta{display:flex;align-items:baseline;justify-content:space-between;gap:3px 18px;flex-wrap:wrap;margin-top:14px}
+.album-grid figcaption span{font:400 clamp(20px,1.9vw,30px)/1.2 var(--serif);letter-spacing:-.025em}
+.album-grid figcaption a,.view-meta{font:500 16px/1.3 var(--sans);text-underline-offset:5px;color:var(--fg-2)}
+.album-grid figcaption a{padding:8px 0}
+.album-grid #door img,.album-grid #waterfall-grotto img{object-position:center 68%}
+.zoom,.zoom[open],.view-full{background:#0c1e20;color:white;border:0;position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-height:none;max-width:none;margin:0;z-index:1100}
+.zoom[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0 max(18px,env(safe-area-inset-right)) env(safe-area-inset-bottom)}
+.zoom::backdrop{background:#0c1e20}
+.zoom-head,.zoom-foot{display:flex;justify-content:space-between;min-height:66px;align-items:center;font:500 18px/1.32 var(--sans);padding:8px 2vw}
+.zoom-foot{min-height:88px;gap:5px 28px;flex-wrap:wrap}
+.zoom-foot strong{font:400 clamp(21px,2vw,32px)/1.1 var(--serif)}
+.zoom-foot a{color:white;text-underline-offset:5px;display:flex;align-items:center;min-height:44px}
+.zoom-body{position:relative;min-height:0}
+.zoom-body img{display:block;width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom;user-select:none}
+.zoom button,.view-tools button,.view-tools output{height:48px;min-width:48px;display:inline-grid;place-items:center;background:#102729db;border:1px solid #ffffff75;color:white;border-radius:50%;font:380 26px/1 var(--sans)}
+.zoom button:hover,.view-tools button:hover{background:#245455}
+.zoom :focus-visible,.relief :focus-visible{outline:3px solid #efc771;outline-offset:2px}
+.zoom-body button{position:absolute;inset:50% auto auto 1vw;transform:translateY(-50%)}
+.zoom-body button:last-child{right:1vw;left:auto}
+.viewpoint{padding-top:42px;margin-top:52px;border-top:1px solid var(--line);scroll-margin-top:30px}
+.view-head{align-items:center;margin-bottom:24px}
+.view-head p{margin:0;max-width:50ch;font-size:18px}
+.relief:not(.view-full){position:relative;width:100%;aspect-ratio:2;min-height:min(357px,80svh);max-height:77svh;background:#163a3b}
+.poster,.relief canvas,.view-tools{position:absolute;inset:0;width:100%;height:100%}
+.poster{display:grid;place-items:center}
+.poster img{position:absolute;inset:0}
+.poster button,.poster span{position:relative;background:#fff8ea;color:#133335;padding:16px 24px;font:550 18px/1.3 var(--sans)}
+.poster span{position:absolute;bottom:5%;font-size:16px}
+.poster span:empty{display:none}
+.relief canvas{touch-action:none;cursor:grab}
+.relief canvas:active{cursor:grabbing}
+.view-tools{pointer-events:none;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.view-tools button{pointer-events:auto}
+.view-top,.view-bottom{display:flex;gap:10px}
+.view-bottom{justify-content:center}
+.view-tools output,.view-tools button:is([data-do=high],[data-do=compare]){font-size:17px;font-weight:530;border-radius:26px;padding-inline:19px}
+.view-tools output{margin-right:auto}
+.view-meta{margin-top:20px;gap:18px}
+.view-meta details{max-width:68ch}
+.view-meta p{margin-block:15px;font-weight:400}
+.view-meta summary{cursor:pointer}
+.view-meta p[lang]{font-size:14px}
+.view-full .view-tools{padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}
+@media(max-width:750px){
+ .albums{gap:0 21px;margin-top:22px}
+ .albums button{font-size:16px;min-height:46px}
+ .albums>span{display:none}
+ .album-grid{display:flex;flex-direction:column;gap:22px}
+ .album-grid .frame{height:auto;aspect-ratio:1.3}
+ .album-grid :is(#sulak-water,#door,#gorge,#waterfall-grotto,#horses,#haystacks,#reservoir-boats,#canyon-bridge) .frame{aspect-ratio:.88}
+ .album-grid figcaption{display:block;margin-top:12px}
+ .album-grid figcaption a{display:flex;align-items:center;min-height:44px}
+ .album-title{display:block}
+ .album-title a{margin-top:20px}
+ .view-tools{padding:10px}
+ .view-bottom{gap:5px}
+ .view-tools button,.view-tools output{height:44px;min-width:44px}
+ .view-tools button:is([data-do=high],[data-do=compare]){font-size:15px;padding-inline:9px}
+ .view-tools output{padding-inline:12px}
+ .zoom[open]{padding-inline:0}
+ .zoom-foot,.zoom-head{padding-inline:16px}
+ .zoom-body button{height:44px;min-width:44px;bottom:8px;top:auto;transform:none}
+ .zoom-foot{display:block}
+ .relief:not(.view-full){aspect-ratio:.9}
+}
+@media(max-width:370px){
+ .albums{gap:0 11px}.albums button{font-size:15px}
+ .view-tools{padding:10px 3px}
+ .view-bottom{gap:2px}
+ .view-tools button:is([data-do=high],[data-do=compare]){padding-inline:6px}
+}

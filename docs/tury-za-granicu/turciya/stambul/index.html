@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>/* тема и «тихий» режим — до первой отрисовки, чтобы не мигало */
 (function(){var d=document.documentElement,t=null;d.classList.add('js');try{t=localStorage.getItem('djami-theme')}catch(e){}
-if(!t){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'day':'dusk'}
+if(!t)t='day';
 if(t==='day'||t==='brand')d.setAttribute('data-theme',t);
 if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('is-still');})();</script>
 <link rel="preload" href="/assets/fonts/source-serif-4-var-cyr.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,6 +23,8 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
 <link rel="stylesheet" href="/assets/inner.css">
 
 <link rel="stylesheet" href="/assets/directions.css"><script defer src="/assets/directions.js"></script>
+<link rel="stylesheet" href="/assets/coast.css">
+
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://djami-travel.itechhub.ru/"},{"@type":"ListItem","position":2,"name":"За границу","item":"https://djami-travel.itechhub.ru/tury-za-granicu/"},{"@type":"ListItem","position":3,"name":"Турция","item":"https://djami-travel.itechhub.ru/tury-za-granicu/turciya/"},{"@type":"ListItem","position":4,"name":"Стамбул","item":"https://djami-travel.itechhub.ru/tury-za-granicu/turciya/stambul/"}]}</script>
 </head>
 <body class="page-inner">
@@ -31,11 +33,11 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
 <header class="site-header">
   <button class="site-header__menu t-ui" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
   <nav class="site-header__nav t-ui" aria-label="Основное меню"><a href="/tury-po-dagestanu/">Дагестан</a><a href="/tury-za-granicu/" aria-current="true">За границу</a><a href="/korporativnye-tury/">Компаниям</a><a href="/podbor-tura/">Найти туры</a><a href="/o-kompanii/">О компании</a><a href="/kontakty/">Контакты</a></nav>
-  <a class="site-header__logo" href="/" aria-label="«Джами» — на главную"><img src="/assets/logo-header.svg" alt="" width="56" height="38"></a>
+  <a class="site-header__logo" href="/" aria-label="«Джами» — на главную"><img src="/assets/logo.svg" alt="" width="78" height="60"></a>
   <div class="site-header__right">
     <a class="site-header__phone t-ui" href="tel:+79654873535" data-goal="cta_phone">+7&nbsp;965&nbsp;487&#8209;35&#8209;35</a>
     <a class="site-header__tel" href="tel:+79654873535" data-goal="cta_phone" aria-label="Позвонить"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4-2 1.5a11 11 0 0 0 5 5L15 12.5l4 1.5v4a2 2 0 0 1-2 2A14 14 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
-    <a class="btn btn--sm site-header__write" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20(%2F)" target="_blank" rel="noopener" data-goal="cta_whatsapp">Написать</a>
+    <a class="btn btn--sm site-header__write" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB%D0%A1%D1%82%D0%B0%D0%BC%D0%B1%D1%83%D0%BB%C2%BB%20(%2Ftury-za-granicu%2Fturciya%2Fstambul%2F)" target="_blank" rel="noopener" data-goal="cta_whatsapp">Написать</a>
   </div>
 </header>
 
@@ -51,26 +53,7 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
 <article class="dr">
         
     <header class="dr-cover">
-      <div class="dr-media"><svg viewBox="0 0 1440 720" class="dr-poster" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="air" x2="0" y2="1"><stop stop-color="#405476"/><stop offset=".62" stop-color="#f6c19b"/><stop offset="1" stop-color="#dc7964"/></linearGradient>
-      <linearGradient id="coast" x2="0" y2="1"><stop stop-color="#405476"/><stop offset="1" stop-color="#20243d"/></linearGradient>
-      <filter id="paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" stitchTiles="stitch"/></filter>
-    </defs>
-    <path fill="url(#air)" d="M0 0H1440V720H0Z"/>
-    <circle cx="1090" cy="229" r="104" fill="#dc7964"/><circle cx="1090" cy="229" r="98" fill="#ffe6ab" opacity=".77"/>
-    <g fill="#fff3cd" opacity=".28"><path d="M669 193Q828 172 925 186T1345 192Q1144 202 1002 196T669 193ZM823 278Q986 251 1132 274T1431 268Q1297 295 1138 282T823 278Z"/></g>
-    <g fill="#20243d"><path d="M-100 380 Q30 320 95 340 T285 295 Q336 218 410 286 T522 341 Q570 280 602 319 T704 352 Q798 347 854 278 Q920 197 950 237 T1009 294 Q1035 300 1080 270 T1140 252 Q1200 303 1260 202 Q1314 115 1375 170 L1510 290 V710 H-100Z" transform="translate(0 -52)" opacity="0.11"/><path d="M-100 380 Q30 320 95 340 T285 295 Q336 218 410 286 T522 341 Q570 280 602 319 T704 352 Q798 347 854 278 Q920 197 950 237 T1009 294 Q1035 300 1080 270 T1140 252 Q1200 303 1260 202 Q1314 115 1375 170 L1510 290 V710 H-100Z" transform="translate(31 7)" opacity="0.22999999999999998"/><path d="M-100 380 Q30 320 95 340 T285 295 Q336 218 410 286 T522 341 Q570 280 602 319 T704 352 Q798 347 854 278 Q920 197 950 237 T1009 294 Q1035 300 1080 270 T1140 252 Q1200 303 1260 202 Q1314 115 1375 170 L1510 290 V710 H-100Z" transform="translate(62 66)" opacity="0.35"/><path d="M0 457Q320 412 619 436Q733 364 938 389Q1119 440 1440 415V480H0Z"/>
-      <g transform="translate(858 394)"><g transform="translate(-110 0) scale(1 1.15)"><path d="M-7 0L-4-116H-8L-10-124H-4V-156L0-189L4-156V-124H10L8-116H4L7 0Z"/></g><g transform="translate(-81 0) scale(1 0.91)"><path d="M-7 0L-4-116H-8L-10-124H-4V-156L0-189L4-156V-124H10L8-116H4L7 0Z"/></g><g transform="translate(81 0) scale(1 0.91)"><path d="M-7 0L-4-116H-8L-10-124H-4V-156L0-189L4-156V-124H10L8-116H4L7 0Z"/></g><g transform="translate(110 0) scale(1 1.15)"><path d="M-7 0L-4-116H-8L-10-124H-4V-156L0-189L4-156V-124H10L8-116H4L7 0Z"/></g>
-        <path d="M-80 3V-39A28 28 0 0 1-50-67A50 50 0 0 1 50-67A28 28 0 0 1 80-39V3Z M-2-116L0-143L2-116Z"/></g><path d="M0 457H1440V720H0Z" fill="url(#coast)"/>
-    <g fill="none" stroke="#fff1bd" stroke-linecap="round">
-      <path d="M1038 457h8" opacity="0.55" stroke-width="0.7"/><path d="M1099 462h37" opacity="0.5407407407407407" stroke-width="1.7"/><path d="M1074 467h23" opacity="0.5314814814814816" stroke-width="2.7"/><path d="M1049 472h9" opacity="0.5222222222222223" stroke-width="0.7"/><path d="M1110 477h38" opacity="0.5129629629629631" stroke-width="1.7"/><path d="M1085 482h24" opacity="0.5037037037037038" stroke-width="2.7"/><path d="M1060 487h10" opacity="0.49444444444444446" stroke-width="0.7"/><path d="M1121 492h39" opacity="0.4851851851851852" stroke-width="1.7"/><path d="M1096 497h25" opacity="0.475925925925926" stroke-width="2.7"/><path d="M1071 502h11" opacity="0.46666666666666673" stroke-width="0.7"/><path d="M1046 507h40" opacity="0.4574074074074075" stroke-width="1.7"/><path d="M1107 512h26" opacity="0.4481481481481482" stroke-width="2.7"/><path d="M1082 517h12" opacity="0.43888888888888894" stroke-width="0.7"/><path d="M1057 522h41" opacity="0.4296296296296297" stroke-width="1.7"/><path d="M1118 527h27" opacity="0.4203703703703704" stroke-width="2.7"/><path d="M1093 532h13" opacity="0.41111111111111115" stroke-width="0.7"/><path d="M1068 537h42" opacity="0.4018518518518519" stroke-width="1.7"/><path d="M1043 542h28" opacity="0.3925925925925926" stroke-width="2.7"/><path d="M1104 547h14" opacity="0.3833333333333334" stroke-width="0.7"/><path d="M1079 552h43" opacity="0.3740740740740741" stroke-width="1.7"/><path d="M1054 557h29" opacity="0.36481481481481487" stroke-width="2.7"/><path d="M1115 562h15" opacity="0.3555555555555556" stroke-width="0.7"/><path d="M1090 567h44" opacity="0.3462962962962963" stroke-width="1.7"/><path d="M1065 572h30" opacity="0.3370370370370371" stroke-width="2.7"/><path d="M1040 577h16" opacity="0.32777777777777783" stroke-width="0.7"/><path d="M1101 582h45" opacity="0.31851851851851853" stroke-width="1.7"/><path d="M1076 587h31" opacity="0.30925925925925934" stroke-width="2.7"/><path d="M1051 592h17" opacity="0.30000000000000004" stroke-width="0.7"/><path d="M1112 597h46" opacity="0.2907407407407408" stroke-width="1.7"/><path d="M1087 602h32" opacity="0.2814814814814815" stroke-width="2.7"/><path d="M1062 607h18" opacity="0.27222222222222225" stroke-width="0.7"/><path d="M1123 612h47" opacity="0.262962962962963" stroke-width="1.7"/><path d="M1098 617h33" opacity="0.25370370370370376" stroke-width="2.7"/><path d="M1073 622h19" opacity="0.24444444444444446" stroke-width="0.7"/><path d="M1048 627h48" opacity="0.23518518518518522" stroke-width="1.7"/><path d="M1109 632h34" opacity="0.22592592592592597" stroke-width="2.7"/><path d="M1084 637h20" opacity="0.21666666666666673" stroke-width="0.7"/><path d="M1059 642h49" opacity="0.20740740740740743" stroke-width="1.7"/><path d="M1120 647h35" opacity="0.19814814814814818" stroke-width="2.7"/><path d="M1095 652h21" opacity="0.18888888888888894" stroke-width="0.7"/><path d="M1070 657h50" opacity="0.1796296296296297" stroke-width="1.7"/><path d="M1045 662h36" opacity="0.1703703703703704" stroke-width="2.7"/><path d="M1106 667h22" opacity="0.16111111111111115" stroke-width="0.7"/><path d="M1081 672h8" opacity="0.1518518518518519" stroke-width="1.7"/><path d="M1056 677h37" opacity="0.14259259259259266" stroke-width="2.7"/><path d="M1117 682h23" opacity="0.13333333333333336" stroke-width="0.7"/><path d="M1092 687h9" opacity="0.12407407407407411" stroke-width="1.7"/><path d="M1067 692h38" opacity="0.11481481481481487" stroke-width="2.7"/><path d="M1042 697h24" opacity="0.10555555555555562" stroke-width="0.7"/><path d="M1103 702h10" opacity="0.09629629629629632" stroke-width="1.7"/><path d="M1078 707h39" opacity="0.08703703703703708" stroke-width="2.7"/><path d="M1053 712h25" opacity="0.07777777777777783" stroke-width="0.7"/>
-      <path d="M0 459h12" opacity=".19" stroke-width="1.5"/><path d="M271 476h41" opacity=".19" stroke-width="1.5"/><path d="M542 493h70" opacity=".19" stroke-width="1.5"/><path d="M813 510h15" opacity=".19" stroke-width="1.5"/><path d="M1084 527h44" opacity=".19" stroke-width="1.5"/><path d="M1355 544h73" opacity=".19" stroke-width="1.5"/><path d="M216 561h18" opacity=".19" stroke-width="1.5"/><path d="M487 578h47" opacity=".19" stroke-width="1.5"/><path d="M758 595h76" opacity=".19" stroke-width="1.5"/><path d="M1029 612h21" opacity=".19" stroke-width="1.5"/><path d="M1300 629h50" opacity=".19" stroke-width="1.5"/><path d="M161 646h79" opacity=".19" stroke-width="1.5"/><path d="M432 663h24" opacity=".19" stroke-width="1.5"/><path d="M703 680h53" opacity=".19" stroke-width="1.5"/><path d="M974 462h82" opacity=".19" stroke-width="1.5"/><path d="M1245 479h27" opacity=".19" stroke-width="1.5"/><path d="M106 496h56" opacity=".19" stroke-width="1.5"/><path d="M377 513h85" opacity=".19" stroke-width="1.5"/><path d="M648 530h30" opacity=".19" stroke-width="1.5"/><path d="M919 547h59" opacity=".19" stroke-width="1.5"/><path d="M1190 564h88" opacity=".19" stroke-width="1.5"/><path d="M51 581h33" opacity=".19" stroke-width="1.5"/><path d="M322 598h62" opacity=".19" stroke-width="1.5"/><path d="M593 615h91" opacity=".19" stroke-width="1.5"/><path d="M864 632h36" opacity=".19" stroke-width="1.5"/><path d="M1135 649h65" opacity=".19" stroke-width="1.5"/><path d="M1406 666h94" opacity=".19" stroke-width="1.5"/><path d="M267 683h39" opacity=".19" stroke-width="1.5"/><path d="M538 465h68" opacity=".19" stroke-width="1.5"/><path d="M809 482h13" opacity=".19" stroke-width="1.5"/><path d="M1080 499h42" opacity=".19" stroke-width="1.5"/><path d="M1351 516h71" opacity=".19" stroke-width="1.5"/><path d="M212 533h16" opacity=".19" stroke-width="1.5"/><path d="M483 550h45" opacity=".19" stroke-width="1.5"/><path d="M754 567h74" opacity=".19" stroke-width="1.5"/><path d="M1025 584h19" opacity=".19" stroke-width="1.5"/><path d="M1296 601h48" opacity=".19" stroke-width="1.5"/><path d="M157 618h77" opacity=".19" stroke-width="1.5"/><path d="M428 635h22" opacity=".19" stroke-width="1.5"/><path d="M699 652h51" opacity=".19" stroke-width="1.5"/><path d="M970 669h80" opacity=".19" stroke-width="1.5"/><path d="M1241 686h25" opacity=".19" stroke-width="1.5"/><path d="M102 468h54" opacity=".19" stroke-width="1.5"/><path d="M373 485h83" opacity=".19" stroke-width="1.5"/><path d="M644 502h28" opacity=".19" stroke-width="1.5"/><path d="M915 519h57" opacity=".19" stroke-width="1.5"/><path d="M1186 536h86" opacity=".19" stroke-width="1.5"/><path d="M47 553h31" opacity=".19" stroke-width="1.5"/><path d="M318 570h60" opacity=".19" stroke-width="1.5"/><path d="M589 587h89" opacity=".19" stroke-width="1.5"/><path d="M860 604h34" opacity=".19" stroke-width="1.5"/><path d="M1131 621h63" opacity=".19" stroke-width="1.5"/><path d="M1402 638h92" opacity=".19" stroke-width="1.5"/><path d="M263 655h37" opacity=".19" stroke-width="1.5"/><path d="M534 672h66" opacity=".19" stroke-width="1.5"/><path d="M805 689h95" opacity=".19" stroke-width="1.5"/><path d="M1076 471h40" opacity=".19" stroke-width="1.5"/><path d="M1347 488h69" opacity=".19" stroke-width="1.5"/><path d="M208 505h14" opacity=".19" stroke-width="1.5"/><path d="M479 522h43" opacity=".19" stroke-width="1.5"/><path d="M750 539h72" opacity=".19" stroke-width="1.5"/><path d="M1021 556h17" opacity=".19" stroke-width="1.5"/><path d="M1292 573h46" opacity=".19" stroke-width="1.5"/><path d="M153 590h75" opacity=".19" stroke-width="1.5"/><path d="M424 607h20" opacity=".19" stroke-width="1.5"/><path d="M695 624h49" opacity=".19" stroke-width="1.5"/><path d="M966 641h78" opacity=".19" stroke-width="1.5"/><path d="M1237 658h23" opacity=".19" stroke-width="1.5"/><path d="M98 675h52" opacity=".19" stroke-width="1.5"/><path d="M369 692h81" opacity=".19" stroke-width="1.5"/><path d="M640 474h26" opacity=".19" stroke-width="1.5"/><path d="M911 491h55" opacity=".19" stroke-width="1.5"/><path d="M1182 508h84" opacity=".19" stroke-width="1.5"/><path d="M43 525h29" opacity=".19" stroke-width="1.5"/><path d="M314 542h58" opacity=".19" stroke-width="1.5"/>
-    </g>
-    <g transform="translate(1050 537)"><path d="M-48 0Q-10 6 49-4L26 10H-29Z M-2 0V-91H0V0Z"/>
-      <path d="M4-83L35-12L4-6ZM-6-65L-33-9L-6-8Z" fill="#f9e7c6" opacity=".85"/>
-    </g><g transform="translate(753 164) rotate(-8)"><path d="M-14-6Q-3-5 0 0Q6-9 16-8Q4-4 0 4Q-4-2-14-6Z"/></g><g transform="translate(791 148) scale(.72)"><path d="M-14-6Q-3-5 0 0Q6-9 16-8Q4-4 0 4Q-4-2-14-6Z"/></g></g>
-    <path fill="#fff" filter="url(#paper)" opacity=".12" d="M0 0H1440V720H0Z"/></svg></div>
+      <div class="dr-media"><img src="/assets/illustrations/istanbul.webp" srcset="/assets/illustrations/istanbul-800.webp 800w, /assets/illustrations/istanbul.webp 1774w" sizes="100vw" decoding="async" fetchpriority="high" alt="Паром и силуэт старого Стамбула, иллюстрация"></div>
       <div class="dr-cover-copy wrap">
         <h1>Стамбул</h1>
         <p>Исторические кварталы, чай у причала и два берега Босфора за одну поездку.</p>
@@ -81,7 +64,7 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
         <section class="dr-space wrap" aria-labelledby="dr-options">
           <div class="dr-intro"><h2 id="dr-options">Где остановиться</h2><p>Для знакомства с городом начните с района, по которому хочется гулять пешком. Для поездок на другой берег пригодится причал поблизости.</p></div>
           <div class="dr-list"><details class="dr-row dr-option">
-        <summary><span class="dr-name">Султанахмет</span><span class="dr-route"></span><span class="dr-toggle"><span>Подробнее</span></span></summary>
+        <summary><span class="dr-name">Султанахмет</span><span class="dr-route">У главных памятников</span><span class="dr-toggle"><span>Подробнее</span></span></summary>
         <div class="dr-detail">
           <p>Исторический центр. Рядом главные памятники, много кафе и сувенирных лавок, инфраструктура рассчитана на туристов. Для первой поездки ради истории это самое удобное место. Улица Акбыйык славится шумными хостелами, чуткому сну лучше выбрать другой квартал.</p>
           <div class="dr-actions">
@@ -91,7 +74,7 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
           </div>
         </div>
       </details><details class="dr-row dr-option">
-        <summary><span class="dr-name">Бейоглу</span><span class="dr-route"></span><span class="dr-toggle"><span>Подробнее</span></span></summary>
+        <summary><span class="dr-name">Бейоглу</span><span class="dr-route">Галата и Истикляль</span><span class="dr-toggle"><span>Подробнее</span></span></summary>
         <div class="dr-detail">
           <p>Таксим, Истикляль, Галата: жизнь здесь не затихает допоздна. Нишанташи — престижная часть района; недорогих отелей там почти нет, но можно селиться рядом с метро Османбей.</p>
           <div class="dr-actions">
@@ -101,7 +84,7 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
           </div>
         </div>
       </details><details class="dr-row dr-option">
-        <summary><span class="dr-name">Балат и Фенер</span><span class="dr-route"></span><span class="dr-toggle"><span>Подробнее</span></span></summary>
+        <summary><span class="dr-name">Балат и Фенер</span><span class="dr-route">Старые кварталы</span><span class="dr-toggle"><span>Подробнее</span></span></summary>
         <div class="dr-detail">
           <p>Старые кварталы с необычной для города застройкой; сюда приезжают смотреть, а не жить на неделю.</p>
           <div class="dr-actions">
@@ -111,7 +94,7 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
           </div>
         </div>
       </details><details class="dr-row dr-option">
-        <summary><span class="dr-name">Азиатская сторона</span><span class="dr-route"></span><span class="dr-toggle"><span>Подробнее</span></span></summary>
+        <summary><span class="dr-name">Азиатская сторона</span><span class="dr-route">У паромных причалов</span><span class="dr-toggle"><span>Подробнее</span></span></summary>
         <div class="dr-detail">
           <p>Кадыкёй: туристов заметно меньше, живая городская жизнь, удобно для тех, кто бывал в городе раньше.</p>
           <div class="dr-actions">
@@ -126,9 +109,40 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
             <a class="dr-action" href="/podbor-tura/?to=istanbul">Посмотреть туры <span aria-hidden="true">→</span></a>
           </div>
         </section>
+        <section class="dr-space plan wrap">
+          <div class="plan-intro"><span>Идея для путешествия</span>
+            <h2>Три дня на двух берегах</h2>
+            <p>Порядок дней можно менять. Попросите менеджера подобрать отели и переезды для вашего маршрута.</p>
+            <a class="dr-link" href="#request" data-dr-offer="Стамбул — Три дня на двух берегах">Обсудить маршрут →</a>
+          </div>
+          <ol class="dr-days"><li><span>День 1</span><div>
+            <h3>От площади к воде</h3><p>Утро проведите в Султанахмете. После обеда спуститесь через парк Гюльхане к Эминёню и остановитесь на чай с видом на причалы.</p>
+            
+          </div></li><li><span>День 2</span><div>
+            <h3>Улицы Галаты</h3><p>Начните с площади у Галатской башни. Отсюда спускайтесь по переулкам к Каракёю, чтобы вечером погулять вдоль воды.</p>
+            
+          </div></li><li><span>День 3</span><div>
+            <h3>Паром в Кадыкёй</h3><p>Переправьтесь на азиатский берег, загляните на рынок и дойдите до набережной Моды. Обратно отправляйтесь к закату.</p>
+            
+          </div></li></ol>
+        </section>
         <section class="dr-space dr-tip wrap">
           <h2>Как увидеть Босфор с воды</h2><p>Босфор делит Стамбул на две части, а пассажирские катера ходят через него до позднего вечера. Это удобный способ перебираться между берегами и увидеть город с воды.</p>
         </section>
+        <section class="wrap dr-space travel-faq"><h2>Перед поездкой</h2><details><summary>В каком районе лучше жить?</summary><p>Для первой поездки ради истории — в Султанахмете. Для вечерней жизни — в Бейоглу. Для спокойного города — в Кадыкёе.</p></details><details><summary>Можно ли совместить Стамбул и море?</summary><p>Да: несколько дней в городе и неделя в Анталье. Мы построим маршрут и подберём перелёты.</p></details></section>
+        <div class="wrap dr-space"><section class="coast-book">
+    <div class="book-top"><h2>Ещё направления</h2><a href="/tury-za-granicu/" class="more">Все направления ↗</a></div>
+    <div class="postcards" data-count="2"><a class="postcard" href="/tury-za-granicu/turciya/">
+    <div class="postcard-art"><img src="/assets/illustrations/turkey.webp" srcset="/assets/illustrations/turkey-800.webp 800w, /assets/illustrations/turkey.webp 1774w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Воздушные шары над долинами Каппадокии, иллюстрация"></div>
+    <div class="postcard-info"><h3>Турция</h3><span class="postcard-arrow" aria-hidden="true">↗</span></div>
+    <p>Паромы Стамбула и пляжи Антальи</p>
+  </a><a class="postcard" href="/tury-za-granicu/turciya/antalya/">
+    <div class="postcard-art"><img src="/assets/illustrations/antalya.webp" srcset="/assets/illustrations/antalya-800.webp 800w, /assets/illustrations/antalya.webp 1774w" sizes="(max-width: 700px) 100vw, 44vw" decoding="async" loading="lazy" alt="Лодки у каменных стен старой гавани, иллюстрация"></div>
+    <div class="postcard-info"><h3>Анталья</h3><span class="postcard-arrow" aria-hidden="true">↗</span></div>
+    <p>Улицы Калеичи и бухты у подножия гор</p>
+  </a></div>
+    <p class="art-note">Иллюстрации направлений</p>
+  </section></div>
         
     <section class="dr-request dr-space wrap" id="request" aria-labelledby="dr-request-title">
       <div class="dr-request-text">
@@ -166,13 +180,13 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
       <p class="site-footer__note">Для поездок за границу «Джами» подбирает туры как турагент. Туроператор указан в договоре.</p>
     </div>
   </div>
-  <nav class="site-footer__nav t-small" aria-label="Разделы"><a class="link" href="/tury-po-dagestanu/">Туры по Дагестану</a><a class="link" href="/tury-za-granicu/">Туры за границу</a><a class="link" href="/podbor-tura/">Поиск туров</a><a class="link" href="/korporativnye-tury/">Компаниям</a><a class="link" href="/partneram/">Партнёрам</a><a class="link" href="/sertifikat/">Сертификат</a><a class="link" href="/politika/">Политика обработки данных</a></nav>
+  <nav class="site-footer__nav t-small" aria-label="Разделы"><a class="link" href="/tury-po-dagestanu/">Туры по Дагестану</a><a class="link" href="/dagestan/galereya/">Фотографии Дагестана</a><a class="link" href="/blog/">Журнал</a><a class="link" href="/tury-za-granicu/">Туры за границу</a><a class="link" href="/podbor-tura/">Поиск туров</a><a class="link" href="/korporativnye-tury/">Компаниям</a><a class="link" href="/partneram/">Партнёрам</a><a class="link" href="/sertifikat/">Сертификат</a><a class="link" href="/politika/">Политика обработки данных</a></nav>
   <div class="menu__theme menu__theme--foot t-ui" role="radiogroup" aria-label="Тема"><button class="theme-opt" type="button" role="radio" aria-checked="true" data-theme-value="dusk">Сумерки</button><span class="menu__slash" aria-hidden="true">/</span><button class="theme-opt" type="button" role="radio" aria-checked="false" data-theme-value="day">День</button><span class="menu__slash" aria-hidden="true">/</span><button class="theme-opt" type="button" role="radio" aria-checked="false" data-theme-value="brand">Фирменная</button></div>
 </footer>
 
 <div class="mbar mbar--static">
   <a class="mbar__cta t-ui" href="tel:+79654873535" data-goal="cta_phone">Позвонить&nbsp;+7&nbsp;965&nbsp;487&#8209;35&#8209;35</a>
-  <a class="mbar__wa" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20(%2F)" target="_blank" rel="noopener" data-goal="cta_whatsapp" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 19.8l1.2-3.7a8.2 8.2 0 1 1 3 2.8z"/><path d="M9.3 8.3c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.7l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.5c.2-.2.5-.2.7-.1l1.5.6c.3.1.4.3.4.5v.4c0 .3 0 .7-.5 1-.7.4-1.9.5-3.6-.4a9.3 9.3 0 0 1-3.6-3.6c-.9-1.7-.8-2.9-.4-3.6z"/></svg></a>
+  <a class="mbar__wa" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB%D0%A1%D1%82%D0%B0%D0%BC%D0%B1%D1%83%D0%BB%C2%BB%20(%2Ftury-za-granicu%2Fturciya%2Fstambul%2F)" target="_blank" rel="noopener" data-goal="cta_whatsapp" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 19.8l1.2-3.7a8.2 8.2 0 1 1 3 2.8z"/><path d="M9.3 8.3c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.7l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.5c.2-.2.5-.2.7-.1l1.5.6c.3.1.4.3.4.5v.4c0 .3 0 .7-.5 1-.7.4-1.9.5-3.6-.4a9.3 9.3 0 0 1-3.6-3.6c-.9-1.7-.8-2.9-.4-3.6z"/></svg></a>
 </div>
 <script>window.DJAMI={endpoint:"",metrika:"",base:""};</script>
 <script src="/assets/site.js" defer></script>

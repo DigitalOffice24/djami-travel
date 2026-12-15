@@ -8,7 +8,7 @@ export function createMap(root,choose) {
   const list=root.querySelector('#map-list'), nav=root.querySelector('.atlas-nav');
   let w=0,h=0,x=0,y=0,k=1, selected=null, moved=false, gesture=false, frame=0;
   const fingers=new Map(), nodes=new Map();
-  
+
   const update=()=>{if(!frame) frame=requestAnimationFrame(paint);};
   function home(world=false) {
     const center=coord(world?{lon:0,lat:18}:{lon:w<570?79:66,lat:27});
