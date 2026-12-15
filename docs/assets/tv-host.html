@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Поиск туров — Джами</title>
+  <style>body { margin: 0; background: #f3eee7; color: #242327; font: 16px sans-serif; }</style>
+</head>
+<body>
+  <!-- A fresh document for each mount. No shared widget globals or simulated origin. -->
+  <div class="tv-search-form tv-moduleid-9982871" tv-formmodes="0" tv-runsearch="0"
+       tv-resultinwindow="0" tv-ismobile="2" tv-width="auto" tv-resultwidth="auto"
+       tv-theme="theme2" tv-type="6" tv-scroll="0" tv-regular="2"></div>
+  <script>
+    if (self !== top && new URL(document.referrer || 'about:blank').origin === location.origin) {
+      const form = document.querySelector('.tv-search-form');
+      const params = new URLSearchParams(location.search);
+      const rules = {
+        country: /^[1-9]\d{0,4}$/,
+        departure: /^[1-9]\d{0,4}$/,
+        flydates: /^(\d{2}\.\d{2}\.\d{4}),\1$/,
+        nights: /^([1-9]\d?),\1$/
+      };
+      for (const [key, rule] of Object.entries(rules)) {
+        const value = params.get(key);
+        if (value && rule.test(value)) form.setAttribute('tv-' + key, value);
+      }
+      const init = document.createElement('script');
+      init.src = 'https://tourvisor.ru/module/init.js';
+      init.onerror = () => { form.dataset.loadFailed = 'true'; };
+      document.body.append(init);
+    }
+  </script>
+</body>
+</html>
