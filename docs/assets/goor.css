@@ -1,0 +1,72 @@
+/* Атмосфера площадки у башни. Элементы управления остаются за пределами горизонта. */
+.page-inner .mbar{display:none}
+.page-inner .crumbs{margin-block:5px 12px}
+.g-tour{font:420 18px/1.42 var(--sans)}
+.sphere{isolation:isolate;position:relative;width:100%;height:clamp(430px,calc(100svh - 225px),1060px);overflow:hidden;background:#132829;color:#fff}
+.g-photo,.g-photo img,.g-overlay,.sphere canvas{position:absolute;inset:0;width:100%;height:100%}
+.g-photo img{object-fit:cover;object-position:29% center}
+.sphere canvas{display:block;cursor:grab;touch-action:none;outline-offset:-4px}
+.sphere canvas:active{cursor:grabbing}
+.g-overlay{pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3vw,56px) var(--field);background:linear-gradient(0deg,#01181fc9 0%,#01181f00 27%,transparent 80%,#01181f25)}
+.g-overlay>*{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.g-overlay .g-foot{align-items:end}
+.g-label,.g-buttons button,.g-nav button{border:1px solid #f3f1e664;background:#112726cc;color:white;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;border-radius:40px;backdrop-filter:blur(10px);font:530 16px/1.1 var(--sans);white-space:nowrap}
+.g-label{font-size:15px;padding:9px 16px;min-height:38px}
+.g-nav,.g-buttons{display:flex;align-items:center;gap:8px;pointer-events:auto}
+.sphere button{min-width:46px;padding:0}
+.sphere button:focus-visible{outline:3px solid #e6bd69;outline-offset:3px}
+.sphere button:hover{background:#102e2e}
+.sphere button:disabled{opacity:.55}
+.sphere [data-op=photo]{padding:0 17px}
+.sphere [data-op=full] svg+svg,.sphere.is-full [data-op=full] svg:first-child{display:none}
+.sphere.is-full [data-op=full] svg+svg{display:block}
+.g-caption h1{font:365 clamp(38px,5.7vw,92px)/1.02 var(--serif);letter-spacing:-.04em;color:white}
+.g-caption p{margin:0 0 8px;text-transform:uppercase;font:560 12px/1.4 var(--sans);letter-spacing:.15em}
+.g-hint{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:19px}
+.g-hint span{font-size:17px;max-width:60ch;color:var(--fg-2)}
+.g-notes{display:grid;grid-template-columns:5fr 6fr;align-items:center;gap:7vw;margin-block:clamp(30px,5vw,90px)}
+.g-notes h2{font:395 clamp(31px,3.4vw,54px)/1.05 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+.g-notes p{margin-block:1em;max-width:50ch}
+.g-notes a{text-underline-offset:5px;display:inline-block;padding-block:10px}
+.g-notes .g-source img{width:100%;height:auto;margin-bottom:10px}
+.g-source span{font-size:16px}
+.sphere.is-full{position:fixed;inset:0;height:100dvh;z-index:3000}
+.sphere.is-full .g-overlay{padding: max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:none}
+.sphere:is(.is-full,.original) .g-caption{display:none}
+.sphere.is-full .g-foot{justify-content:center}
+html:has(.sphere.is-full){overflow:hidden}
+.sphere.original .g-photo img{object-fit:contain}
+.sphere.original .g-overlay{background:none}
+@media(max-width:780px){
+ .sphere{height:clamp(406px,calc(100svh - 206px),820px)}
+ .g-overlay{padding:18px 16px 20px;background:linear-gradient(0deg,#01181fc9,transparent 34%,transparent)}
+ .g-overlay .g-foot{flex-direction:column;align-items:start;gap:18px}
+ .g-caption h1{font-size:clamp(37px,9.7vw,55px)}
+ .g-caption p{font-size:11px;margin-bottom:3px}
+ .g-hint,.g-notes{display:flex;align-items:start;flex-direction:column}
+ .g-hint{padding-block:14px}
+ .g-hint span{font-size:15px}
+ .g-hint a{width:100%;justify-content:center}
+ .g-nav{gap:8px;width:100%;justify-content:center}
+ .g-overlay .g-bar{gap:5px}
+ .g-label{font-size:13px;min-height:34px;padding:8px 11px}
+ .sphere [data-op=photo]{padding:0 12px;font-size:15px}
+ .sphere button{min-width:44px;min-height:44px}
+ .g-overlay .g-buttons{gap:6px}
+ .g-buttons svg{width:19px}
+ .sphere.is-full .g-overlay{padding-inline:12px}
+}
+@media(max-width:370px){
+ .g-overlay{padding-inline:10px}
+ .g-buttons button[data-op=photo] svg{display:none}
+ .g-nav{gap:6px}
+ .sphere.is-full .g-overlay{padding-inline:9px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .sphere{height:95svh}
+ .g-caption p{display:none}
+ .g-overlay{padding:12px 20px}
+ .g-overlay .g-foot{flex-direction:row;align-items:center}
+ .g-nav{width:auto}
+ .g-caption h1{font-size:34px}
+}

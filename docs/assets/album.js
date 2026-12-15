@@ -56,7 +56,7 @@
   };
   image.ontouchcancel=()=>{origin=null;};
   const start=document.getElementById('start-view');
-  root.querySelector('.album-title a').addEventListener('click',e=>{
+  root.querySelector('.album-title a[href="#goor"]').addEventListener('click',e=>{
     if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!start.closest('[hidden]'))start.click();
   });
   root.querySelector('[data-do=compare]').addEventListener('click',()=>{
