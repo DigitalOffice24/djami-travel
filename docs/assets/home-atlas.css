@@ -12,24 +12,11 @@
 .page-home :is(h1,h2){font:360 clamp(34px,3.4vw,62px)/1.04 var(--serif);letter-spacing:-.045em}
 .rail{width:min(100% - var(--pad)*2,1540px);margin-inline:auto}
 .ic{display:inline-block;vertical-align:middle;width:21px;height:21px;flex-shrink:0}
-.mast{position:relative;z-index:3;font:520 clamp(15px,1.22vw,19px)/1.2 var(--sans)}
-.mast .rail,.contacts{display:flex;align-items:center;gap:clamp(22px,2.6vw,60px)}
-.mast .rail{min-height:clamp(86px,7.8vw,124px)}
+.contacts{display:flex;align-items:center;gap:clamp(22px,2.6vw,60px)}
 .brand img{width:clamp(78px,6.3vw,100px);height:auto}
-.mast nav{display:flex;gap:clamp(20px,2.2vw,46px);margin-right:auto;align-items:center}
-.mast a:not(.brand){padding-block:13px;white-space:nowrap}
-.mast a:not(.brand):hover,.page-home a.plain:hover,.page-home .plain:hover,.map-link:hover{opacity:.77}
-.call{font-variant-numeric:lining-nums;white-space:nowrap}
-.request-top,.map-link,.plain,.action{display:inline-flex;align-items:center;gap:12px;justify-content:center;min-height:46px;font:550 17px/1.2 var(--sans)}
-.request-top{border:1px solid currentColor;min-height:46px;padding:10px 19px;font-size:inherit;white-space:nowrap;transition:background .2s,color .2s}
-.request-top .ic{width:17px;height:17px}
-.request-top:hover{color:var(--paper);background:var(--ink);border-color:var(--ink)}
-button[data-act=menu]{display:none}
-.v-coast .mast{position:absolute;width:100%;top:0;left:0;color:#fffaf2}
-.v-coast .mast .rail{border-bottom:1px solid rgb(255 255 255/.28)}
-.v-coast .request-top{border-color:rgb(255 255 255/.72)}
-.v-coast .request-top:hover{color:var(--ink);background:var(--paper)}
-.v-coast .brand img,.end .brand img{filter:brightness(0) invert(.97)}
+.page-home a.plain:hover,.page-home .plain:hover,.map-link:hover{opacity:.77}
+.map-link,.plain,.action{display:inline-flex;align-items:center;gap:12px;justify-content:center;min-height:46px;font:550 17px/1.2 var(--sans)}
+.end .brand img{filter:brightness(0) invert(.97)}
 .opening{position:relative;isolation:isolate;z-index:2}
 .intro{display:flex;flex-direction:column;position:relative}
 .headline h1{font:370 clamp(54px,6.9vw,126px)/1.02 var(--serif);letter-spacing:-.048em;margin-left:-.04em;text-wrap:balance}
@@ -93,7 +80,6 @@ button[data-act=menu]{display:none}
 button[data-act=clear],button[data-act=dismiss]{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:44px;height:44px;z-index:3}
 button[data-act=clear]:hover,button[data-act=dismiss]:hover{background:#1f313311}
 .v-studio,.v-search{--paper:#f8f6f2}
-.v-studio .mast .rail,.v-search .mast .rail{border-bottom:1px solid var(--soft)}
 .v-studio .headline,.v-search .headline{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin:clamp(32px,4.5vw,82px) 0 clamp(28px,3vw,56px)}
 .v-studio .headline h1,.v-search .headline h1{font-size:clamp(56px,6.7vw,112px)}
 .v-studio .headline p,.v-search .headline p{max-width:310px;text-wrap:balance;margin-bottom:5px;color:var(--quiet)}
@@ -146,8 +132,6 @@ button[data-act=clear]:hover,button[data-act=dismiss]:hover{background:#1f313311
 #inquiry .lead__grid{gap:15px}
 #inquiry .ff textarea{min-height:58px}
 #inquiry #to-messenger{display:inline-flex;align-items:center;gap:10px;margin-top:20px;border-bottom:1px solid}
-#mob-menu nav{display:grid;margin-block:30px}
-#mob-menu nav a{font:400 29px/1.3 var(--serif);padding-block:12px}
 #results{width:min(1320px,96vw);height:90dvh;padding:clamp(18px,2.8vw,46px)}
 .results-top{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:4;background:var(--paper);padding-bottom:12px}
 .results-top button[data-act=dismiss]{position:static;background:var(--paper);flex-shrink:0}
@@ -164,8 +148,6 @@ html:has(dialog[open]){overflow:hidden}
 .atlas{display:none;background:#a4bfbf;color:#1b3236;position:relative;overflow:hidden;isolation:isolate}
 .atlas.expanded,.v-atlas .atlas{display:block}
 .v-atlas .opening{isolation:auto}
-.v-atlas .mast{background:#172f35;color:#fffaf1}
-.v-atlas .mast .rail{border-bottom:1px solid #faf8ee30}
 .v-atlas .intro{position:relative;z-index:3;background:#172f35;color:#fffaf1;padding:clamp(30px,3vw,56px) var(--pad) 0;margin:0;width:100%}
 .v-atlas .headline{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:1540px;margin-inline:auto;width:100%}
 .v-atlas .headline h1{font-size:clamp(48px,4.45vw,86px)}
@@ -217,8 +199,6 @@ html:has(dialog[open]){overflow:hidden}
 .atlas.listing :is(.map-buttons,#map-details){display:none}
 @media(max-width:1120px){
  .page-home{--pad:4vw}
- .mast .rail{gap:24px}
- .mast nav{gap:18px}
  #finder .pick,.timing>button{padding:17px 15px}
  #finder .ic:not(.action .ic){display:none}
  .v-coast .headline{max-width:78%}
@@ -228,10 +208,6 @@ html:has(dialog[open]){overflow:hidden}
  .v-studio .pair{margin-inline:calc(-1 * var(--pad))}
 }
 @media(max-width:965px){
- .mast nav{display:none}
- .mast .call{margin-left:auto}
- button[data-act=menu]{display:grid;place-items:center;width:44px;height:44px;margin-right:-6px}
- button[data-act=menu] .ic{width:27px;height:27px}
  .index nav a{font-size:23px}
  .index nav{gap:0 18px;justify-content:flex-start}
  .opening .headline p{max-width:21em}
@@ -249,11 +225,7 @@ html:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:760px){
  .page-home{--pad:clamp(18px,4.9vw,34px)}
- .mast .rail{min-height:78px;gap:18px}
- .mast .brand{margin-right:auto}
- .mast .call{display:none}
  .brand img{width:69px}
- .mast .request-top{font-size:16px;padding:10px 14px;min-height:44px;gap:8px}
  .v-coast .intro{min-height:min(91svh,820px);gap:clamp(40px,9vh,94px);padding-block:155px 44px}
  .v-coast .headline{max-width:none}
  .v-coast .headline h1{font-size:clamp(46px,10.8vw,74px)}
@@ -326,16 +298,13 @@ html:has(dialog[open]){overflow:hidden}
  .v-coast .headline p{font-size:19px;line-height:1.25;max-width:none;text-wrap:balance}
  .small-break{display:block}
  .v-coast .headline h1{font-size:clamp(39px,11.85vw,54px)}
- .mast .rail{gap:10px}
  .map-row span{font-size:20px}
  .page-home .options{font-size:15px;gap:0 20px}
 }
 @media(max-width:369px){
- .mast .request-top{padding:8px 10px;font-size:15px}
  #finder .pick,.timing>button{padding-inline:10px}
- .mast .brand img{width:58px}
  #finder .find,.pick input{font-size:16px}
- .find .ic,.mast .request-top .ic{display:none}
+ .find .ic{display:none}
  .action.find{justify-content:center}
  .v-atlas .headline h1{font-size:31px}
  .choice-info{font-size:15px}

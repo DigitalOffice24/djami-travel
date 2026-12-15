@@ -6,12 +6,7 @@ html[data-theme=day] .page-inner{
 }
 .page-inner{--field:max(clamp(20px,5.55vw,110px),(100vw - 1420px)/2);font-variant-numeric:lining-nums}
 .page-inner [hidden]{display:none!important}
-.page-inner .site-header{background:var(--bg);padding-block:13px;height:auto;min-height:80px}
-.page-inner .site-header__logo img{height:58px}
-.page-inner .site-header :is(a,button),.page-inner .site-header__nav{font:530 clamp(15px,1.14vw,18px)/1.2 var(--sans);letter-spacing:0;text-transform:none}
-.page-inner .site-header__nav a[aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-color:#b1893e}
-.page-inner .site-header .btn{height:44px}
-[data-theme=day] .site-header__write,[data-theme=day] .dr .dr-action:not(.dr-cover *){background:#153c3c;color:white;border-color:#153c3c}
+[data-theme=day] .dr .dr-action:not(.dr-cover *){background:#153c3c;color:white;border-color:#153c3c}
 .page-inner .pg-h1,.album h1,.note h1{font:370 clamp(43px,5.55vw,92px)/1.04 var(--serif);letter-spacing:-.043em;text-transform:none;text-wrap:balance;overflow-wrap:anywhere}
 .page-inner .pg-head{margin-top:clamp(32px,4.8vw,80px)}
 .page-inner .pg-lead{font:420 clamp(19px,1.63vw,27px)/1.4 var(--sans);max-width:51ch}
@@ -88,16 +83,6 @@ html[data-theme=day] .page-inner{
   .postcard:hover .postcard-arrow{transform:translate(3px,-3px)}
   .note-list a:hover h2,.special-line:hover,.place-list a:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
 }
-@media(min-width:1200px){
-  .page-inner .site-header{display:flex;align-items:center;justify-content:space-between;gap:24px}
-  .page-inner .site-header__logo{order:-1}
-  .page-inner .site-header__nav{display:flex;gap:clamp(16px,1.7vw,35px);margin-right:auto}
-  .page-inner .site-header__menu{display:none}
-}
-@media(max-width:1199px){
-  .page-inner .site-header__nav{display:none}
-  .page-inner .site-header__menu{display:block}
-}
 @media(max-width:900px){
   .dr .plan{grid-template-columns:1fr;gap:1.3em}
   .coast-team{grid-template-columns:1fr}
@@ -114,8 +99,6 @@ html[data-theme=day] .page-inner{
   .postcard-info{margin-block:13px 5px}
   .postcard-info h3,.dr .postcard-info h3{font-size:30px}
   .book-top{gap:6px}
-  .page-inner .site-header__logo img{height:46px}
-  .page-inner .site-header{min-height:70px}
   .page-inner .pg-h1,.note h1,.album h1{font-size:clamp(34px,10.5vw,57px)}
   .team-scene>div,.personal,.album-banner>div{padding:24px 20px}
   .personal{padding-block:39px}

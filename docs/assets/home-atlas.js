@@ -216,7 +216,6 @@ mapDialog.addEventListener('close',()=>{
   putChoice(mode==='atlas');world.tab(false);world.resize();
 });
 Object.assign(actions,{
-  menu:()=>$('#mob-menu').showModal(),
   dismiss:b=>b.closest('dialog').close(),
   request,tours, map:expand,expand,'exit-map':()=>mapDialog.close(),
   calendar:()=>setCalendar(calendar.hidden), apply:()=>date.reportValidity()&&setCalendar(false),
@@ -228,11 +227,10 @@ Object.assign(actions,{
 });
 date?.addEventListener('input',dateText);
 document.addEventListener('click',e=>{
-  if(e.target.closest('#mob-menu a'))$('#mob-menu').close();
   if(!e.target.closest('.pick'))closeLists();
   if(!e.target.closest('.timing'))setCalendar(false);
   const b=e.target.closest('[data-act]');
-  if(!b)return;
+  if(!b||b.dataset.act==='menu')return;
   const act=b.dataset.act;if(actions[act])actions[act](b);else world.action(act);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){setCalendar(false);closeLists();}});

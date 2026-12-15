@@ -24,6 +24,7 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
 
 
 <link rel="stylesheet" href="/assets/coast.css">
+<link rel="stylesheet" href="/assets/header.css">
 
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://djami-travel.itechhub.ru/"},{"@type":"ListItem","position":2,"name":"Корпоративные поездки","item":"https://djami-travel.itechhub.ru/korporativnye-tury/"},{"@type":"ListItem","position":3,"name":"Корпоративный пакет на 5 дней","item":"https://djami-travel.itechhub.ru/korporativnye-tury/5-dney/"}]}</script>
@@ -32,24 +33,16 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
 <body class="page-inner">
 <a class="skip" href="#main">К содержанию</a>
 
-<header class="site-header">
-  <button class="site-header__menu t-ui" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
-  <nav class="site-header__nav t-ui" aria-label="Основное меню"><a href="/tury-po-dagestanu/">Дагестан</a><a href="/tury-za-granicu/">За границу</a><a href="/korporativnye-tury/" aria-current="true">Компаниям</a><a href="/podbor-tura/">Найти туры</a><a href="/o-kompanii/">О компании</a><a href="/kontakty/">Контакты</a></nav>
-  <a class="site-header__logo" href="/" aria-label="«Джами» — на главную"><img src="/assets/logo.svg" alt="" width="78" height="60"></a>
-  <div class="site-header__right">
-    <a class="site-header__phone t-ui" href="tel:+79654873535" data-goal="cta_phone">+7&nbsp;965&nbsp;487&#8209;35&#8209;35</a>
-    <a class="site-header__tel" href="tel:+79654873535" data-goal="cta_phone" aria-label="Позвонить"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4-2 1.5a11 11 0 0 0 5 5L15 12.5l4 1.5v4a2 2 0 0 1-2 2A14 14 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
-    <a class="btn btn--sm site-header__write" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%D0%BD%D0%B0%205%20%D0%B4%D0%BD%D0%B5%D0%B9%C2%BB%20(%2Fkorporativnye-tury%2F5-dney%2F)" target="_blank" rel="noopener" data-goal="cta_whatsapp">Написать</a>
-  </div>
-</header>
-
-<div class="menu" id="menu" aria-label="Меню" inert>
-  <nav class="menu__nav" aria-label="Разделы"><ul class="menu__list"><li><a href="/tury-po-dagestanu/">Дагестан</a></li><li><a href="/tury-za-granicu/">За&nbsp;границу</a></li><li><a href="/korporativnye-tury/">Компаниям</a></li><li><a href="/podbor-tura/">Найти&nbsp;туры</a></li><li><a href="/o-kompanii/">О&nbsp;компании</a></li><li><a href="/kontakty/">Контакты</a></li></ul></nav>
-  <div class="menu__contacts t-ui"><a class="link" href="tel:+79654873535" data-goal="cta_phone">+7&nbsp;965&nbsp;487&#8209;35&#8209;35</a><a class="link" href="mailto:hello@djami.ru" data-goal="cta_email">hello@djami.ru</a></div>
-  <div class="menu__theme  t-ui" role="radiogroup" aria-label="Тема"><button class="theme-opt" type="button" role="radio" aria-checked="true" data-theme-value="dusk">Сумерки</button><span class="menu__slash" aria-hidden="true">/</span><button class="theme-opt" type="button" role="radio" aria-checked="false" data-theme-value="day">День</button><span class="menu__slash" aria-hidden="true">/</span><button class="theme-opt" type="button" role="radio" aria-checked="false" data-theme-value="brand">Фирменная</button></div>
-  <img class="menu__logo" src="/assets/logo.svg" alt="«Джами», Djami Travel" width="105" height="80">
-</div>
-
+<header class="mast"><div class="rail">
+    <a class="brand" href="/" aria-label="Джами — главная"><img src="/assets/logo.svg" width="94" height="72" alt="Джами"></a><nav aria-label="Основное меню"><a href="/#directions">Направления</a><a href="/podbor-tura/">Найти туры</a><a href="/korporativnye-tury/" aria-current="true">Компаниям</a><a href="/o-kompanii/">О «Джами»</a><a href="/kontakty/">Контакты</a></nav>
+    <a class="call" href="tel:+79654873535" data-goal="cta_phone">+7 965 487-35-35</a>
+    <a class="request-top" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%D0%BD%D0%B0%205%20%D0%B4%D0%BD%D0%B5%D0%B9%C2%BB%20(%2Fkorporativnye-tury%2F5-dney%2F)" target="_blank" rel="noopener" data-goal="cta_whatsapp" title="Написать в WhatsApp">Оставить заявку <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button type="button" data-act="menu" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="mob-menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h22M1 16h22"/></svg></button>
+  </div></header>
+  <dialog id="mob-menu" aria-label="Меню">
+    <button type="button" data-close-nav aria-label="Закрыть меню"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <a class="brand" href="/" aria-label="Джами — главная"><img src="/assets/logo.svg" width="94" height="72" alt="Джами"></a><nav aria-label="Меню сайта"><a href="/#directions">Направления</a><a href="/podbor-tura/">Найти туры</a><a href="/korporativnye-tury/" aria-current="true">Компаниям</a><a href="/o-kompanii/">О «Джами»</a><a href="/kontakty/">Контакты</a></nav><a class="call" href="tel:+79654873535" data-goal="cta_phone">+7 965 487-35-35</a>
+  </dialog>
 <main id="main">
 <nav class="crumbs t-small wrap" aria-label="Хлебные крошки"><ol><li><a class="link" href="/">Главная</a></li><li><a class="link" href="/korporativnye-tury/">Корпоративные поездки</a></li><li aria-current="page">Корпоративный пакет на 5 дней</li></ol></nav>
 <header class="pg-head wrap"><h1 class="pg-h1">Корпоративный пакет на 5 дней</h1><p class="pg-lead t-lead">Пять дней: Сулакский каньон, гора Маяк, Салтинская теснина и Дербент.</p></header><section class="sec wrap"><p class="chain">Махачкала — Сулак — гора Маяк — Салта — Дербент</p><figure class="slot slot--photo slot--wide coast-wide"><img src="/assets/photos/sulak-sunset-1-1200.webp" srcset="/assets/photos/sulak-sunset-1-1200.webp 1200w, /assets/photos/sulak-sunset-1-2400.webp 2400w" sizes="90vw" decoding="async" fetchpriority="high" alt="Сулакский каньон на закате"><figcaption>Сулакский каньон на закате</figcaption></figure>
@@ -92,7 +85,7 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
   <a class="mbar__wa" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB%D0%9A%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B0%D0%BA%D0%B5%D1%82%20%D0%BD%D0%B0%205%20%D0%B4%D0%BD%D0%B5%D0%B9%C2%BB%20(%2Fkorporativnye-tury%2F5-dney%2F)" target="_blank" rel="noopener" data-goal="cta_whatsapp" aria-label="Написать в WhatsApp"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 19.8l1.2-3.7a8.2 8.2 0 1 1 3 2.8z"/><path d="M9.3 8.3c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.7l-.5.6c-.1.1-.1.3 0 .5.6 1 1.4 1.8 2.4 2.4.2.1.4.1.5 0l.6-.5c.2-.2.5-.2.7-.1l1.5.6c.3.1.4.3.4.5v.4c0 .3 0 .7-.5 1-.7.4-1.9.5-3.6-.4a9.3 9.3 0 0 1-3.6-3.6c-.9-1.7-.8-2.9-.4-3.6z"/></svg></a>
 </div>
 <script>window.DJAMI={endpoint:"",metrika:"",base:""};</script>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v=nav2" defer></script>
 
 <!-- Метрика: ID не задан (METRIKA_ID), счётчик не подключён -->
 </body>

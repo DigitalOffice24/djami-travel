@@ -21,9 +21,10 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
 <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/inner.css">
-<link rel="stylesheet" href="/assets/home-atlas.css">
+<link rel="stylesheet" href="/assets/home-atlas.css?v=nav2">
 
 <link rel="stylesheet" href="/assets/coast.css">
+<link rel="stylesheet" href="/assets/header.css">
 
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"Джами","legalName":"ООО «Агентство путешествий Джами»","url":"https://djami-travel.itechhub.ru/","telephone":"+79654873535","email":"hello@djami.ru","taxID":"0562033325","address":{"@type":"PostalAddress","streetAddress":"пр-т Расула Гамзатова, д. 4, кв. 1","addressLocality":"Махачкала","postalCode":"367010","addressCountry":"RU"},"sameAs":["https://www.instagram.com/djami_travel/"]}</script>
@@ -32,13 +33,16 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
 <a class="skip" href="#main">К содержанию</a>
 
 <header class="mast"><div class="rail">
-    <a class="brand" href="/" aria-label="Джами — главная"><img src="/assets/logo.svg" width="94" height="72" alt="Джами"></a><nav aria-label="Основное меню"><a href="#directions">Направления</a><a href="/korporativnye-tury/">Компаниям</a><a href="/o-kompanii/">О «Джами»</a><a href="/kontakty/">Контакты</a></nav>
-    <a class="call" href="tel:+79654873535">+7 965 487-35-35</a>
-    <button class="request-top" type="button" data-act="request">Оставить заявку <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
-    <button type="button" data-act="menu" aria-label="Открыть меню" title="Открыть меню"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h22M1 16h22"/></svg></button>
+    <a class="brand" href="/" aria-label="Джами — главная"><img src="/assets/logo.svg" width="94" height="72" alt="Джами"></a><nav aria-label="Основное меню"><a href="#directions">Направления</a><a href="/podbor-tura/">Найти туры</a><a href="/korporativnye-tury/">Компаниям</a><a href="/o-kompanii/">О «Джами»</a><a href="/kontakty/">Контакты</a></nav>
+    <a class="call" href="tel:+79654873535" data-goal="cta_phone">+7 965 487-35-35</a>
+    <button class="request-top" type="button" data-act="request" aria-haspopup="dialog">Оставить заявку <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+    <button type="button" data-act="menu" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="mob-menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h22M1 16h22"/></svg></button>
   </div></header>
-  <dialog id="mob-menu" class="sheet"><button type="button" data-act="dismiss" aria-label="Закрыть" title="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button><a class="brand" href="/" aria-label="Джами — главная"><img src="/assets/logo.svg" width="94" height="72" alt="Джами"></a><nav><a href="#directions">Направления</a><a href="/korporativnye-tury/">Компаниям</a><a href="/o-kompanii/">О «Джами»</a><a href="/kontakty/">Контакты</a><a href="/podbor-tura/">Найти туры</a></nav><a href="tel:+79654873535">+7 965 487-35-35</a></dialog>
-  <main id="main">
+  <dialog id="mob-menu" aria-label="Меню">
+    <button type="button" data-close-nav aria-label="Закрыть меню"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <a class="brand" href="/" aria-label="Джами — главная"><img src="/assets/logo.svg" width="94" height="72" alt="Джами"></a><nav aria-label="Меню сайта"><a href="#directions">Направления</a><a href="/podbor-tura/">Найти туры</a><a href="/korporativnye-tury/">Компаниям</a><a href="/o-kompanii/">О «Джами»</a><a href="/kontakty/">Контакты</a></nav><a class="call" href="tel:+79654873535" data-goal="cta_phone">+7 965 487-35-35</a>
+  </dialog>
+<main id="main">
     <section class="opening">
       <img class="panorama" fetchpriority="high" src="/assets/illustrations/world.webp" srcset="/assets/illustrations/world-800.webp 800w, /assets/illustrations/world.webp 1774w" sizes="(max-width:680px) 130vh, 100vw" alt=""><span class="credit">Иллюстрация</span>
       <div class="rail intro">
@@ -155,8 +159,8 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
     
   </dialog>
 <script>window.DJAMI={endpoint:"",metrika:"",base:""};</script>
-<script src="/assets/site.js" defer></script>
-<script type="module" src="/assets/home-atlas.js"></script>
+<script src="/assets/site.js?v=nav2" defer></script>
+<script type="module" src="/assets/home-atlas.js?v=nav2"></script>
 <!-- Метрика: ID не задан (METRIKA_ID), счётчик не подключён -->
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* «Джами» — общее для всех страниц: Метрика и цели, метки источника, отправка заявок (контракт lead-endpoint),
-   на внутренних страницах — меню, тема, лента дней. Главная (page-home) свои меню/тему/ленту берёт из home.js (образец D). Без зависимостей. */
+   общая навигация, на внутренних страницах — тема и лента дней. Без зависимостей. */
 (function () {
   var D = window.DJAMI || {}, doc = document, root = doc.documentElement;
   var home = doc.body.classList.contains('page-home');
@@ -127,20 +127,26 @@
     });
   });
 
+  var mb = doc.querySelector('.mast [data-act="menu"]'), menu = doc.getElementById('mob-menu');
+  if (mb && menu) {
+    mb.addEventListener('click', function () {
+      menu.showModal();
+      mb.setAttribute('aria-expanded', 'true');
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a,[data-close-nav]')) menu.close();
+      else if (e.target === menu) {
+        var r = menu.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) menu.close();
+      }
+    });
+    menu.addEventListener('close', function () { mb.setAttribute('aria-expanded', 'false'); });
+    var wide = window.matchMedia('(min-width: 1071px)');
+    wide.addEventListener('change', function () { if (wide.matches && menu.open) menu.close(); });
+    window.addEventListener('pageshow', function () { if (menu.open) menu.close(); });
+  }
   if (home) return;
 
-  /* --- внутренние страницы: меню, тема (как в образце D, три темы) --- */
-  var mb = doc.querySelector('.site-header__menu'), menu = doc.getElementById('menu'), open = false;
-  function setMenu(o, focusBtn) {
-    open = o; menu.classList.toggle('is-open', o); if (o) menu.removeAttribute('inert'); else menu.setAttribute('inert', '');
-    mb.setAttribute('aria-expanded', o ? 'true' : 'false'); mb.textContent = o ? 'Закрыть' : 'Меню'; root.classList.toggle('menu-open', o);
-    if (o) { var a = menu.querySelector('a'); if (a) a.focus({ preventScroll: true }); } else if (focusBtn) mb.focus({ preventScroll: true });
-  }
-  if (mb && menu) {
-    mb.addEventListener('click', function () { setMenu(!open, true); });
-    menu.addEventListener('click', function (e) { if (e.target.closest('.menu__list a')) setMenu(false, false); });
-    doc.addEventListener('keydown', function (e) { if (open && e.key === 'Escape') setMenu(false, true); });
-  }
   var themeBtns = [].slice.call(doc.querySelectorAll('.theme-opt'));
   function syncTheme() { var cur = root.getAttribute('data-theme') || 'dusk'; themeBtns.forEach(function (b) { var on = b.dataset.themeValue === cur; b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; }); }
   function setTheme(t) {

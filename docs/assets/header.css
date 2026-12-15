@@ -1,0 +1,52 @@
+/* Общая шапка «Побережья». Цвет определяется фоном под шапкой. */
+.mast,#mob-menu{--mast-paper:#f5f1ea;--mast-ink:#172e30;font:520 clamp(15px,1.22vw,19px)/1.2 var(--sans);letter-spacing:0;font-variant-numeric:lining-nums}
+.mast{--inset:clamp(24px,5.55vw,120px);position:relative;z-index:3;color:var(--fg)}
+.mast .rail{display:flex;align-items:center;width:min(100% - 2 * var(--inset),1540px);margin-inline:auto;min-height:clamp(86px,7.8vw,124px);gap:clamp(18px,2.45vw,52px);border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.mast a,#mob-menu a{color:inherit;text-decoration:none}
+.mast .brand,#mob-menu .brand{display:block;flex:none;width:clamp(78px,6.3vw,100px)}
+.mast .brand img,#mob-menu .brand img{width:100%;height:auto}
+.mast nav{display:flex;gap:clamp(17px,2vw,42px);margin-right:auto;align-items:center}
+.mast nav a,.mast .call{display:flex;align-items:center;min-height:44px;white-space:nowrap}
+.mast nav a:is(:hover,[aria-current]),#mob-menu nav a:is(:hover,[aria-current]),.mast .call:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.mast .request-top{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:10px 19px;border:1px solid currentColor;white-space:nowrap;font-weight:550;transition:background .2s,color .2s}
+.mast .request-top:hover{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+.mast .request-top .ic{width:17px;height:17px}
+.mast [data-act=menu]{display:none}
+.v-coast .mast{position:absolute;inset:0 0 auto;color:#fffaf2;background:linear-gradient(180deg,rgba(5,24,28,.44),rgba(5,24,28,.32) 62%,transparent)}
+.v-atlas .mast{background:#172f35;color:#fffaf2}
+:is(.v-coast,.v-atlas) .mast .rail{border-color:rgb(255 255 255/.3)}
+:is(.v-coast,.v-atlas) .mast .brand img{filter:brightness(0) invert(.97)}
+:is(.v-coast,.v-atlas) .mast .request-top{border-color:rgb(255 255 255/.72)}
+:is(.v-coast,.v-atlas) .mast .request-top:hover{color:var(--mast-ink);background:var(--mast-paper)}
+#mob-menu{width:min(490px,94vw);max-width:100%;max-height:93dvh;padding:clamp(22px,4vw,44px);margin:auto;border:0;background:var(--mast-paper);color:var(--mast-ink);overscroll-behavior:contain}
+#mob-menu::backdrop{background:#0e191ed1}
+html:has(#mob-menu[open]){overflow:hidden}
+#mob-menu [data-close-nav]{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:44px;height:44px}
+#mob-menu [data-close-nav] .ic{width:24px;height:24px}
+#mob-menu nav{display:grid;margin-block:24px}
+#mob-menu nav a{font:400 clamp(24px,6.9vw,30px)/1.25 var(--serif);padding-block:11px}
+#mob-menu .call{display:inline-flex;min-height:44px;align-items:center;font-size:18px}
+@media(max-width:1160px){
+ .mast{--inset:4vw}
+ .mast .rail{gap:19px}
+ .mast nav{gap:16px}
+}
+@media(max-width:1070px){
+ .mast nav{display:none}
+ .mast .call{margin-left:auto}
+ .mast [data-act=menu]{display:grid;place-items:center;width:44px;height:44px;flex:none;margin-right:-6px}
+ .mast [data-act=menu] .ic{width:27px;height:27px}
+}
+@media(max-width:760px){
+ .mast{--inset:clamp(18px,4.9vw,34px)}
+ .mast .rail{min-height:78px;gap:18px}
+ .mast .brand,#mob-menu .brand{width:69px;margin-right:auto}
+ .mast .call{display:none}
+ .mast .request-top{font-size:16px;padding:10px 14px;min-height:44px;gap:8px}
+}
+@media(max-width:455px){.mast .rail{gap:10px}}
+@media(max-width:369px){
+ .mast .request-top{padding:8px 10px;font-size:15px}
+ .mast .brand{width:58px}
+ .mast .request-top .ic{display:none}
+}
