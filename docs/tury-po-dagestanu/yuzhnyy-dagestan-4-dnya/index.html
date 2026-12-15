@@ -57,19 +57,19 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
  <div class="route__ribbon"><div class="days" tabindex="0" role="region" aria-label="Программа по дням: Южный ветер"><div class="day"><h4 class="day__title">День 1. Вечерний Дербент и экраноплан «Лунь»</h4><p class="day__text">Встреча в аэропорту (прилёт до обеда), выезд на юг, обед, экраноплан «Лунь», вечерняя прогулка по Дербенту.</p></div><div class="day"><h4 class="day__title">День 2. Нарын-Кала и Верхнее Филя</h4><p class="day__text">Крепость Нарын-Кала с гидом, около 3 часов. Верхнее Филя — почти покинутый аул, где остался один житель. Ночёвка в Ахты.</p></div><div class="day"><h4 class="day__title">День 3. Ахты и дорога в Куруш</h4><p class="day__text">Пешая экскурсия по Ахты с местным гидом, 2–3 часа. Серпантин в Куруш, домики с видом на Базардюзю, свободное время.</p></div><div class="day"><h4 class="day__title">День 4. Куруш и дорога в аэропорт</h4><p class="day__text">Конная прогулка, выезд в аэропорт. Вылет не ранее 20:00.</p></div></div><div class="days-bar" aria-hidden="true"><span class="days-bar__thumb"></span></div></div></section>
 <section class="sec wrap"><h2 class="h2">Входит</h2><ul class="route__incl-list"><li>транспорт</li><li>размещение 2-местное</li><li>гид-проводник</li><li>все завтраки и обеды</li><li>уазики при необходимости</li><li>гид в Дербенте</li><li>гид по Ахты</li><li>конная прогулка в Куруше</li><li>билеты и сборы</li></ul>
  <p class="t-small">Организатор тура: ООО «Агентство путешествий Джами», ИНН 0562033325, ОГРН 1020502625220, Махачкала. Туроператор по внутреннему туризму, реестровый номер РТО 023107.</p></section>
-<section class="sec wrap"><h2 class="h2">Получить программу и цену</h2><form class="lead" method="dialog" action="/" data-form="price" data-pdf="" novalidate>
-  
-  <p class="lead__note t-small">Демонстрация формы. Данные не отправляются. Для связи с менеджером используйте WhatsApp или телефон.</p>
-  <div class="lead__grid"><div class="ff"><label for="f19-name">Имя <span aria-hidden="true">*</span></label><input id="f19-name" name="name" type="text" required ></div><div class="ff"><label for="f19-phone">Телефон <span aria-hidden="true">*</span></label><input id="f19-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+7"></div><div class="ff ff--wide"><label for="f19-offer">Маршрут или направление</label><input id="f19-offer" name="offer" value="Южный ветер, 4 дн."></div><div class="ff ff--wide"><label for="f19-comment">Вопрос</label><textarea id="f19-comment" name="comment" rows="3"></textarea></div></div>
-  <div class="trap" aria-hidden="true"><label>Не заполняйте <input name="website" tabindex="-1" autocomplete="off"></label></div>
-  <input type="hidden" name="form_kind" value="price"><input type="hidden" name="page_url" value=""><input type="hidden" name="referrer" value="">
-  <input type="hidden" name="utm" value=""><input type="hidden" name="yclid" value=""><input type="hidden" name="ym_client_id" value="">
-  
-  <label class="chk"><input type="checkbox" name="consent_pd" required> <span>Даю согласие на обработку персональных данных (<a href="/politika/" target="_blank" rel="noopener">политика</a>). Менеджер позвонит или напишет по указанному номеру.</span></label>
-  <label class="chk"><input type="checkbox" name="consent_marketing"> <span>Согласен получать рассылки (необязательно)</span></label>
-  <div class="lead__row"><button class="btn btn--fill" type="submit">Проверить заявку</button> <span class="lead__ok" role="status" aria-live="polite"></span></div>
-  <p class="lead__err t-small" role="alert" hidden></p>
-</form><p><a class="btn btn--line" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%B5%D1%82%D0%B5%D1%80%C2%BB%20(%2Ftury-po-dagestanu%2Fyuzhnyy-dagestan-4-dnya%2F)" data-goal="cta_whatsapp" rel="noopener">Написать в WhatsApp</a></p></section>
+<section class="sec wrap"><h2 class="h2">Получить программу и цену</h2><div class="lead draft" data-draft="price">
+      <div class="lead__grid">
+        <div class="ff"><label for="f19-offer">Куда</label><input id="f19-offer" name="offer" type="text"  value="Южный ветер, 4 дн." maxlength="120" placeholder="Страна, город или маршрут"></div>
+        <div class="ff"><label for="f19-departure">Откуда</label><input id="f19-departure" name="departure" type="text"  maxlength="80" placeholder="Город вылета"></div>
+        <div class="ff"><label for="f19-dates">Когда</label><input id="f19-dates" name="dates" type="text"  maxlength="65" placeholder="Даты или месяц"></div>
+        <div class="ff"><label for="f19-people">Сколько гостей</label><input id="f19-people" name="people" type="text"  maxlength="60" placeholder="Взрослые и дети"></div>
+        <div class="ff ff--wide"><label for="f19-comment">Пожелания</label><textarea id="f19-comment" name="comment" rows="2" maxlength="600" placeholder="Что важно в поездке?"></textarea></div>
+      </div>
+      <div class="draft-next">
+        <a href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%B5%D1%82%D0%B5%D1%80%2C%204%20%D0%B4%D0%BD.%C2%BB%20(%2F)" target="_blank" rel="noopener noreferrer" data-goal="cta_whatsapp" class="btn btn--fill" data-compose>Продолжить в WhatsApp ↗</a>
+        <p>Откроется черновик. Проверьте его и отправьте менеджеру «Джами».</p>
+      </div>
+    </div></section>
 <section class="sec wrap"><h2 class="h2">Места в маршруте</h2><ul class="chips"><li><a href="/dagestan/derbent/">Дербент</a></li></ul></section>
 <section class="sec wrap" aria-labelledby="faq-h"><h2 id="faq-h" class="h2">Вопросы и ответы</h2><details class="faq"><summary>Что входит в стоимость?</summary><p>транспорт, размещение 2-местное, гид-проводник, все завтраки и обеды, уазики при необходимости, гид в Дербенте, гид по Ахты, конная прогулка в Куруше, билеты и сборы.</p></details><details class="faq"><summary>Сколько стоит и когда выезд?</summary><p>Стоимость и даты — у менеджера: цена зависит от числа гостей и сезона.</p></details></section>
 <p class="wrap t-small role">Поездку по Дагестану организует ООО «Агентство путешествий Джами» — туроператор по внутреннему туризму, реестровый номер РТО 023107. Программа — наша собственная.</p>
@@ -83,7 +83,7 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
       <a class="link site-footer__ig t-ui" href="https://www.instagram.com/djami_travel/" target="_blank" rel="noopener">Instagram @djami_travel</a></p>
     <div class="site-footer__legal t-small">
       <p>ООО «Агентство путешествий Джами»<br>ИНН&nbsp;0562033325, ОГРН&nbsp;1020502625220<br>Туроператор по&nbsp;внутреннему туризму, РТО&nbsp;023107<br>367010,&nbsp;г. Махачкала,&nbsp;пр-т Расула Гамзатова,&nbsp;д. 4,&nbsp;кв. 1</p>
-      <p class="site-footer__note">При поездках за границу «Джами»&nbsp;— турагент: туроператор указывается в договоре. На сайте для просмотра заявки из форм не отправляются.</p>
+      <p class="site-footer__note">Для поездок за границу «Джами» подбирает туры как турагент. Туроператор указан в договоре.</p>
     </div>
   </div>
   <nav class="site-footer__nav t-small" aria-label="Разделы"><a class="link" href="/tury-po-dagestanu/">Туры по Дагестану</a><a class="link" href="/tury-za-granicu/">Туры за границу</a><a class="link" href="/podbor-tura/">Поиск туров</a><a class="link" href="/korporativnye-tury/">Компаниям</a><a class="link" href="/partneram/">Партнёрам</a><a class="link" href="/sertifikat/">Сертификат</a><a class="link" href="/politika/">Политика обработки данных</a></nav>

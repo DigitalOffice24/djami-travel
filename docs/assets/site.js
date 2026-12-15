@@ -69,6 +69,26 @@
   var phraseForm = doc.querySelector('form.form');
   if (phraseForm) { var op = false; phraseForm.addEventListener('focusin', function () { if (!op) { op = true; goal('lead_form_open', { form: 'price' }); } }); }
 
+  // Only a click on the link opens a draft. No CRM call, lead event or automatic message.
+  doc.querySelectorAll('[data-draft]').forEach(function (panel) {
+    var link = panel.querySelector('[data-compose]');
+    var url = new URL(link.href);
+    function draft() {
+      var parts = [panel.dataset.draft === 'corporate'
+        ? 'Здравствуйте! Прошу рассчитать поездку для команды.'
+        : 'Здравствуйте! Помогите, пожалуйста, подобрать поездку.'];
+      panel.querySelectorAll('.ff').forEach(function (box) {
+        var text = box.querySelector('input,textarea').value.trim();
+        if (text) parts.push(box.querySelector('label').textContent.trim() + ' — ' + text);
+      });
+      url.searchParams.set('text',parts.join('\n'));
+      link.href=url.href;
+    }
+    panel.addEventListener('input',draft);
+    link.addEventListener('click',draft);
+    draft();
+  });
+
   /* --- формы внутренних страниц: корпоративная, гайд, «узнать цену» --- */
   [].forEach.call(doc.querySelectorAll('form.lead'), function (f) {
     var opened = false, kind = f.getAttribute('data-form');

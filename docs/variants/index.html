@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Варианты главной — Джами</title>
+<link rel="stylesheet" href="../assets/styles.css">
+<style>
+:root{color-scheme:light;background:#f7f4ee;color:#193439}
+body{background:#f7f4ee;color:#193439;font:440 18px/1.35 var(--sans);padding:clamp(16px,3vw,56px);min-height:100svh;letter-spacing:0}
+main{max-width:1740px;margin:auto}
+header,nav,h2{display:flex;align-items:center}
+header{gap:32px;border-bottom:1px solid #b7bab1;padding-bottom:22px}
+header img{width:74px}
+header h1{font:365 clamp(28px,3.8vw,58px)/1.1 var(--serif);letter-spacing:-.04em}
+nav{margin-left:auto;gap:3px;padding:3px;border:1px solid #9fa9a1}
+button{min-height:44px;padding:8px 19px;color:#193439;font:550 16px/1 var(--sans)}
+button[aria-pressed=true]{color:white;background:#17383b}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,2vw,46px);margin:30px auto}
+a{display:block;color:inherit;text-decoration:none;min-width:0}
+a:focus-visible,button:focus-visible{outline:3px solid #a27214;outline-offset:4px}
+h2{font:405 clamp(27px,2.4vw,42px)/1.2 var(--serif);letter-spacing:-.03em;gap:12px}
+h2 span{color:#946e25;font:500 14px var(--sans)}
+h2 i{margin-left:auto;font:400 24px var(--sans);transition:transform .16s}
+a:hover h2 i{transform:translate(2px,-3px)}
+a:hover h2{color:#80591e}
+p{font:415 clamp(16px,1.25vw,21px)/1.4 var(--sans);max-width:38ch;color:#465758;margin-top:6px;min-height:3em}
+.preview{pointer-events:none;position:relative;overflow:hidden;display:block;background:#e1ded3;aspect-ratio:1440/968;margin:19px auto 0;box-shadow:0 8px 24px #1628290e}
+iframe{border:0;display:block;width:1440px;height:968px;position:absolute;left:0;top:0;transform-origin:top left}
+.mobile .preview{aspect-ratio:390/844;max-width:clamp(260px,36svh,390px)}
+.mobile iframe{width:390px;height:844px}
+.mobile section{max-width:clamp(920px,120svh,1350px)}
+@media(max-width:970px){header{flex-wrap:wrap;gap:12px 20px}header img{width:58px}section{grid-template-columns:1fr;gap:42px;max-width:660px}.mobile section{max-width:420px}p{min-height:0;max-width:100%}.mobile .preview{max-width:100%}nav{margin-left:0}.preview{margin-top:14px}}
+@media(max-width:600px){nav{width:100%}button{flex:1}header{padding-bottom:14px}section{margin:24px auto}h2{font-size:30px}}
+</style></head><body>
+<main>
+<header><img src="../assets/logo.svg" alt="Джами"><h1>Варианты главной</h1>
+<nav aria-label="Размер экрана"><button type="button" aria-pressed="true" id="desktop">Компьютер</button><button type="button" aria-pressed="false" id="mobile">Телефон</button></nav>
+</header>
+<section aria-label="Открыть вариант">
+<a href="../"><h2><span>01</span> Побережье <i>↗</i></h2><p>Для тех, кто хочет сразу искать тур. Карта открывается по кнопке.</p><span class="preview"><iframe src="../" title="Побережье" tabindex="-1" inert></iframe></span></a>
+<a href="../atlas/"><h2><span>02</span> Атлас <i>↗</i></h2><p>Для тех, кто выбирает страну. Карта и список всегда под рукой.</p><span class="preview"><iframe src="../atlas/" title="Атлас" tabindex="-1" inert></iframe></span></a>
+<a href="../collection/"><h2><span>03</span> Коллекция <i>↗</i></h2><p>Для знакомства с маршрутами. Дагестан и Китай на первом плане.</p><span class="preview"><iframe src="../collection/" title="Коллекция" tabindex="-1" inert></iframe></span></a>
+</section>
+</main>
+<script>
+const frames=[...document.querySelectorAll('iframe')];
+function fit(){for(const f of frames) f.style.transform='scale('+(f.parentElement.getBoundingClientRect().width/f.offsetWidth)+')'}
+function mode(phone){
+  document.body.classList.toggle('mobile',phone);
+  document.querySelector('#mobile').setAttribute('aria-pressed',String(phone));
+  document.querySelector('#desktop').setAttribute('aria-pressed',String(!phone));
+  fit();
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>mode(b.id==='mobile');
+const observer=new ResizeObserver(fit);for(const f of frames)observer.observe(f.parentElement);
+mode(innerWidth<650||location.hash==='#phone');
+</script>
+</body></html>

@@ -41,21 +41,13 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
       <div class="rail intro">
         <div class="headline"><h1>Куда поедем?</h1><p>Подберём тур из любого города России<br class="small-break"> в любую страну.</p></div>
         <div class="toolbox">
-          <button type="button" class="map-link" data-act="map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></svg> Выбрать на карте</button>
-          <form id="finder" role="search" aria-label="Подбор тура" autocomplete="off" action="/podbor-tura/">
+          
+          <form id="finder" class="guide-finder" role="search" aria-label="Подбор тура" autocomplete="off" action="/podbor-tura/">
       <div class="pick">
-    <label for="origin"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m2 14 8-3-5-7 2-1 8 6 5-2q3-1 2 2l-6 4-1 8-2 1-2-7-5 2-1 3-2 1 0-4-2-2Z"/></svg><span>Откуда</span></label>
-    <input id="origin" type="search" maxlength="90" placeholder="Город вылета" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="origin-hits">
-    <div id="origin-hits" role="listbox" aria-label="Откуда" hidden></div></div>
-      <div class="pick">
-    <label for="destination"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0ZM15 10a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z"/></svg><span>Куда</span></label>
-    <input id="destination" type="search" maxlength="90" placeholder="Страна или город" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="destination-hits">
-    <div id="destination-hits" role="listbox" aria-label="Куда" hidden></div></div>
-      <div class="timing"><button type="button" data-act="calendar" aria-expanded="false" aria-controls="period"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v4m10-4v4M7 14h2m2 0h2m2 0h2M7 17h2m2 0h2"/></svg><span>Когда</span><strong id="when">Любые даты</strong></button>
-        <div id="period" hidden><label>Дата вылета<input id="from-date" type="date"></label>
-        <div class="stepper">Ночей <button type="button" data-act="less" aria-label="На ночь меньше" title="На ночь меньше"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/></svg></button><output id="night-count">7</output><button type="button" data-act="more" aria-label="На ночь больше" title="На ночь больше"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button></div>
-        <div><button type="button" data-act="anytime">Без дат</button><button type="button" data-act="apply">Готово</button></div></div>
-      </div>
+    <label for="destination"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0ZM15 10a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z"/></svg><span>Направления</span></label>
+    <input id="destination" type="search" maxlength="90" placeholder="Страна, город или курорт" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="destination-hits">
+    <div id="destination-hits" role="listbox" aria-label="Направления" hidden></div></div>
+      <button type="button" class="map-link" data-act="map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></svg> Выбрать на карте</button>
       <button class="action find" type="submit"><span>Найти туры</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20m-7-7 7 7-7 7"/></svg></button>
     </form><div class="search-hint" role="status" hidden></div>
           <div id="short-details"><aside class="choice" aria-live="polite" hidden>
@@ -107,29 +99,29 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
     <p>ООО «Агентство путешествий Джами» · ИНН 0562033325 · ОГРН 1020502625220 · 367010, г. Махачкала, пр-т Расула Гамзатова, д. 4, кв. 1</p>
     <p>Туры по Дагестану организует «Джами» (РТО 023107). За границей «Джами» работает как турагент. Туроператор указан в договоре.</p>
     <p>Данные карты и адаптированный каталог городов — <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> и <a href="https://www.geonames.org/export/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
-    <nav class="options" aria-label="Выбор главной"><a aria-current="page" href="/">Побережье</a><a  href="/atlas/">Атлас</a><a  href="/collection/">Коллекция</a></nav>
+    <nav class="options" aria-label="Выбор главной"><a aria-current="page" href="/">Побережье</a><a  href="/atlas/">Атлас</a><a  href="/collection/">Коллекция</a></nav><p><a href="/variants/">Сравнить варианты главной ↗</a></p>
   </div></footer>
   <dialog id="results" class="sheet">
     <div class="results-top"><h2 id="tour-heading">Поиск туров</h2><button type="button" data-act="dismiss" aria-label="Закрыть" title="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
     <div id="widget"></div>
     <div class="res-help"><span>Чтобы отправить заявку в «Джами», откройте подходящий тур и оставьте контакты.</span>
       <button class="plain" data-act="edit" type="button">Вернуться к направлениям</button></div>
-  </dialog><dialog id="inquiry" class="sheet">
-    <button type="button" data-act="dismiss" aria-label="Закрыть" title="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button><h2>Заявка на подбор</h2>
-    <form class="lead" method="dialog" action="/" data-form="price" data-pdf="" novalidate>
-  
-  <p class="lead__note t-small">Демонстрация формы. Данные не отправляются. Для связи с менеджером используйте WhatsApp или телефон.</p>
-  <div class="lead__grid"><div class="ff"><label for="f1-name">Имя <span aria-hidden="true">*</span></label><input id="f1-name" name="name" type="text" required ></div><div class="ff"><label for="f1-phone">Телефон <span aria-hidden="true">*</span></label><input id="f1-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+7"></div><div class="ff ff--wide"><label for="f1-offer">Маршрут или направление</label><input id="f1-offer" name="offer" value=""></div><div class="ff ff--wide"><label for="f1-comment">Вопрос</label><textarea id="f1-comment" name="comment" rows="3"></textarea></div></div>
-  <div class="trap" aria-hidden="true"><label>Не заполняйте <input name="website" tabindex="-1" autocomplete="off"></label></div>
-  <input type="hidden" name="form_kind" value="price"><input type="hidden" name="page_url" value=""><input type="hidden" name="referrer" value="">
-  <input type="hidden" name="utm" value=""><input type="hidden" name="yclid" value=""><input type="hidden" name="ym_client_id" value="">
-  
-  <label class="chk"><input type="checkbox" name="consent_pd" required> <span>Даю согласие на обработку персональных данных (<a href="/politika/" target="_blank" rel="noopener">политика</a>). Менеджер позвонит или напишет по указанному номеру.</span></label>
-  <label class="chk"><input type="checkbox" name="consent_marketing"> <span>Согласен получать рассылки (необязательно)</span></label>
-  <div class="lead__row"><button class="btn btn--fill" type="submit">Проверить заявку</button> <span class="lead__ok" role="status" aria-live="polite"></span></div>
-  <p class="lead__err t-small" role="alert" hidden></p>
-</form>
-    <a id="to-messenger" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB%D0%BF%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%20%D1%82%D1%83%D1%80%D0%B0%C2%BB%20(%2F)" target="_blank" rel="noopener">Написать в WhatsApp <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </dialog><dialog id="inquiry" class="sheet" aria-labelledby="inquiry-title">
+    <button type="button" data-act="dismiss" aria-label="Закрыть" title="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button><h2 id="inquiry-title">Подбор с менеджером</h2>
+    <div class="lead draft" data-draft="price">
+      <div class="lead__grid">
+        <div class="ff"><label for="f1-offer">Куда</label><input id="f1-offer" name="offer" type="text"  value="" maxlength="120" placeholder="Страна, город или маршрут"></div>
+        <div class="ff"><label for="f1-departure">Откуда</label><input id="f1-departure" name="departure" type="text"  maxlength="80" placeholder="Город вылета"></div>
+        <div class="ff"><label for="f1-dates">Когда</label><input id="f1-dates" name="dates" type="text"  maxlength="65" placeholder="Даты или месяц"></div>
+        <div class="ff"><label for="f1-people">Сколько гостей</label><input id="f1-people" name="people" type="text"  maxlength="60" placeholder="Взрослые и дети"></div>
+        <div class="ff ff--wide"><label for="f1-comment">Пожелания</label><textarea id="f1-comment" name="comment" rows="2" maxlength="600" placeholder="Что важно в поездке?"></textarea></div>
+      </div>
+      <div class="draft-next">
+        <a href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20(%2F)" target="_blank" rel="noopener noreferrer" data-goal="cta_whatsapp" class="btn btn--fill" data-compose>Продолжить в WhatsApp ↗</a>
+        <p>Откроется черновик. Проверьте его и отправьте менеджеру «Джами».</p>
+      </div>
+    </div>
+    
   </dialog>
 <script>window.DJAMI={endpoint:"",metrika:"",base:""};</script>
 <script src="/assets/site.js" defer></script>

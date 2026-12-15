@@ -157,6 +157,14 @@ html[data-theme="day"] .ph { background: #FBE9A6; color: #4a3600; outline-color:
 .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .btn.is-done { opacity: .6; }
 .btn { cursor: pointer; }
+.draft .ff { min-width:0 }
+.draft :is(input,textarea) { min-width:0; font:400 17px/1.3 var(--sans); box-shadow:inset 0 -1px var(--line); }
+.draft .ff textarea { min-height:70px }
+.draft-next { display:flex; align-items:center; flex-wrap:wrap; gap:14px 24px; margin-top:24px }
+.draft .draft-next a { display:inline-flex; justify-content:center; align-items:center; padding:15px 20px; min-height:52px; height:auto; color:#18292e; background:#e6bd69; font:600 17px/1.25 var(--sans); white-space:normal; text-align:center; }
+.draft .draft-next a:hover { background:#f3cc7b; color:#18292e }
+.draft .draft-next p { color:var(--fg-2); font:400 15px/1.4 var(--sans); max-width:36ch; margin:0 }
+@media(max-width:700px){.draft .lead__grid{gap:13px}.draft .draft-next a{width:100%}.draft-next{margin-top:18px}}
 
 /* поиск туров (Турвизор во фрейме) */
 .tv { margin-top: var(--s-7); }

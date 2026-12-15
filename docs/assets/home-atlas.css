@@ -315,8 +315,6 @@ html:has(dialog[open]){overflow:hidden}
  .contacts .brand{margin-bottom:10px}
  #results{margin:0;width:100%;height:100dvh;max-height:100dvh;padding:18px 14px 36px;max-width:none}
  #results h2{margin:0;font-size:33px}
- .res-actions{gap:0 18px}
- .res-actions .plain{font-size:16px}
  .sheet{padding:25px 19px}
  .sheet h2{font-size:30px}
  .sheet #to-messenger{font-size:17px}
@@ -343,4 +341,56 @@ html:has(dialog[open]){overflow:hidden}
  .choice-info{font-size:15px}
  .page-home .choice-links{gap:4px}
  .v-atlas .opening>.atlas{height:565px}
+}
+
+/* Каталог направлений остаётся отдельным от формы агентства до подтверждения домена. */
+#finder.guide-finder{grid-template-columns:minmax(0,1fr) auto auto;max-width:1120px}
+#finder.guide-finder .map-link{position:relative;inset:auto;align-self:stretch;justify-self:stretch;font-size:18px;min-height:54px;padding:12px clamp(26px,3vw,60px);margin:0}
+#finder.guide-finder .map-link .ic{display:inline-block;color:var(--brass);width:23px;height:23px}
+.v-coast .toolbox:has(.guide-finder),.v-atlas .toolbox:has(.guide-finder){max-width:1120px}
+.v-atlas #finder.guide-finder{grid-template-columns:minmax(0,1fr) auto}
+.v-atlas #finder.guide-finder .pick::after{display:none}
+.v-studio #finder.guide-finder,.v-search #finder.guide-finder{max-width:none}
+.v-studio .opening:has(.guide-finder)~.portfolio,.v-search .opening:has(.guide-finder)~.portfolio{margin-top:44px}
+#short-details [data-act=tours]{display:none}
+#short-details .choice .plain{min-height:44px;padding-inline:10px}
+#inquiry .draft{margin-top:28px}
+#results .dj-tv__notice{color:#495557!important;max-width:80ch}
+#results .dj-tv__viewport{background:#f5f6f8}
+#results .dj-tv__frame{height:clamp(490px,71dvh,960px)!important}
+#results h2{font-size:clamp(30px,2.6vw,46px);margin:0}
+#results .res-help{font-size:16px}
+#results .res-help span{max-width:62ch}
+@media(max-width:900px){
+ #finder.guide-finder .map-link{padding:12px 20px;font-size:16px;gap:8px}
+ #finder.guide-finder .pick input{font-size:16px}
+}
+@media(max-width:760px){
+ #finder.guide-finder{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #finder.guide-finder .pick{grid-column:1/-1;padding:14px 16px 15px 52px}
+ #finder.guide-finder .pick .ic{display:block;left:15px;width:23px;height:23px}
+ #finder.guide-finder .pick input{font-size:18px}
+ #finder.guide-finder .pick:after{display:none}
+ #finder.guide-finder .pick [role=listbox]{min-width:100%;width:100%}
+ #finder.guide-finder .map-link{padding:10px 8px;font-size:15px;gap:6px;margin:0;line-height:1.15}
+ #finder.guide-finder .map-link .ic{width:19px;flex-shrink:0}
+ #finder.guide-finder .find{font-size:17px;min-height:58px}
+ .v-atlas #finder.guide-finder .pick{grid-column:auto;padding-inline:15px 8px;border:0}
+ .v-atlas #finder.guide-finder .pick .ic{display:none}
+ .v-atlas #finder.guide-finder .pick input{font-size:16px}
+ .v-atlas #finder.guide-finder .pick [role=listbox]{width:calc(100vw - 2 * var(--pad))}
+ .v-atlas #finder.guide-finder .find{padding-inline:13px}
+ .v-atlas #finder.guide-finder .find .ic{display:none}
+ .v-studio .opening:has(.guide-finder)~.portfolio{margin-top:24px}
+ #inquiry .draft{margin-top:18px}
+ .page-home #results{padding:12px 10px 16px}
+ #results .results-top{padding:0 0 6px 6px}
+ #results .dj-tv__notice{font-size:15px!important;padding:0 6px}
+ #results .dj-tv__frame{height:calc(100dvh - 146px)!important}
+ #short-details .choice-links .plain{padding:0}
+}
+@media(max-width:369px){
+ #finder.guide-finder .map-link{font-size:14px}
+ #finder.guide-finder .map-link .ic{display:none}
+ #finder.guide-finder .pick input,#finder.guide-finder .find{font-size:16px}
 }

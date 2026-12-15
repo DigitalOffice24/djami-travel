@@ -105,22 +105,22 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
       <div class="dr-request-text">
         <h2 id="dr-request-title">Подобрать поездку</h2>
         <p>Напишите, откуда хотите вылететь, на какие даты и сколько человек поедет. Подберём варианты из вашего города.</p>
-        <a class="dr-link" href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%C2%BB%20(%2Ftury-za-granicu%2Fkitay%2F)" target="_blank" rel="noopener" data-goal="cta_whatsapp">Написать в WhatsApp <span aria-hidden="true">↗</span></a>
+        
         <p class="dr-role">«Джами» подбирает зарубежные туры как турагент. Туроператор указан в договоре.</p>
       </div>
-      <form class="lead" method="dialog" action="/" data-form="price" data-pdf="" novalidate>
-  
-  <p class="lead__note t-small">Демонстрация формы. Данные не отправляются. Для связи с менеджером используйте WhatsApp или телефон.</p>
-  <div class="lead__grid"><div class="ff"><label for="f6-name">Имя <span aria-hidden="true">*</span></label><input id="f6-name" name="name" type="text" required ></div><div class="ff"><label for="f6-phone">Телефон <span aria-hidden="true">*</span></label><input id="f6-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+7"></div><div class="ff ff--wide"><label for="f6-offer">Маршрут или направление</label><input id="f6-offer" name="offer" value="Китай"></div><div class="ff ff--wide"><label for="f6-comment">Вопрос</label><textarea id="f6-comment" name="comment" rows="3"></textarea></div></div>
-  <div class="trap" aria-hidden="true"><label>Не заполняйте <input name="website" tabindex="-1" autocomplete="off"></label></div>
-  <input type="hidden" name="form_kind" value="price"><input type="hidden" name="page_url" value=""><input type="hidden" name="referrer" value="">
-  <input type="hidden" name="utm" value=""><input type="hidden" name="yclid" value=""><input type="hidden" name="ym_client_id" value="">
-  
-  <label class="chk"><input type="checkbox" name="consent_pd" required> <span>Даю согласие на обработку персональных данных (<a href="/politika/" target="_blank" rel="noopener">политика</a>). Менеджер позвонит или напишет по указанному номеру.</span></label>
-  <label class="chk"><input type="checkbox" name="consent_marketing"> <span>Согласен получать рассылки (необязательно)</span></label>
-  <div class="lead__row"><button class="btn btn--fill" type="submit">Проверить заявку</button> <span class="lead__ok" role="status" aria-live="polite"></span></div>
-  <p class="lead__err t-small" role="alert" hidden></p>
-</form>
+      <div class="lead draft" data-draft="price">
+      <div class="lead__grid">
+        <div class="ff"><label for="f6-offer">Куда</label><input id="f6-offer" name="offer" type="text"  value="Китай" maxlength="120" placeholder="Страна, город или маршрут"></div>
+        <div class="ff"><label for="f6-departure">Откуда</label><input id="f6-departure" name="departure" type="text"  maxlength="80" placeholder="Город вылета"></div>
+        <div class="ff"><label for="f6-dates">Когда</label><input id="f6-dates" name="dates" type="text"  maxlength="65" placeholder="Даты или месяц"></div>
+        <div class="ff"><label for="f6-people">Сколько гостей</label><input id="f6-people" name="people" type="text"  maxlength="60" placeholder="Взрослые и дети"></div>
+        <div class="ff ff--wide"><label for="f6-comment">Пожелания</label><textarea id="f6-comment" name="comment" rows="2" maxlength="600" placeholder="Что важно в поездке?"></textarea></div>
+      </div>
+      <div class="draft-next">
+        <a href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB%D0%9A%D0%B8%D1%82%D0%B0%D0%B9%C2%BB%20(%2F)" target="_blank" rel="noopener noreferrer" data-goal="cta_whatsapp" class="btn btn--fill" data-compose>Продолжить в WhatsApp ↗</a>
+        <p>Откроется черновик. Проверьте его и отправьте менеджеру «Джами».</p>
+      </div>
+    </div>
     </section>
       </article>
 
@@ -134,7 +134,7 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
       <a class="link site-footer__ig t-ui" href="https://www.instagram.com/djami_travel/" target="_blank" rel="noopener">Instagram @djami_travel</a></p>
     <div class="site-footer__legal t-small">
       <p>ООО «Агентство путешествий Джами»<br>ИНН&nbsp;0562033325, ОГРН&nbsp;1020502625220<br>Туроператор по&nbsp;внутреннему туризму, РТО&nbsp;023107<br>367010,&nbsp;г. Махачкала,&nbsp;пр-т Расула Гамзатова,&nbsp;д. 4,&nbsp;кв. 1</p>
-      <p class="site-footer__note">При поездках за границу «Джами»&nbsp;— турагент: туроператор указывается в договоре. На сайте для просмотра заявки из форм не отправляются.</p>
+      <p class="site-footer__note">Для поездок за границу «Джами» подбирает туры как турагент. Туроператор указан в договоре.</p>
     </div>
   </div>
   <nav class="site-footer__nav t-small" aria-label="Разделы"><a class="link" href="/tury-po-dagestanu/">Туры по Дагестану</a><a class="link" href="/tury-za-granicu/">Туры за границу</a><a class="link" href="/podbor-tura/">Поиск туров</a><a class="link" href="/korporativnye-tury/">Компаниям</a><a class="link" href="/partneram/">Партнёрам</a><a class="link" href="/sertifikat/">Сертификат</a><a class="link" href="/politika/">Политика обработки данных</a></nav>

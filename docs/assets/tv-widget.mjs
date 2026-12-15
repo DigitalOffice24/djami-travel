@@ -61,7 +61,7 @@ export function mountTourvisor(host, selection = {}) {
   host.replaceChildren();
   if (!params) return () => {};
 
-  const { country, origin, name, onStatus } = selection;
+  const { country, name, onStatus } = selection;
   const code = String(country || '').toUpperCase();
   const regionName = /^[A-Z]{2}$/.test(code) ? new Intl.DisplayNames(['ru'], { type: 'region' }).of(code) : '';
   const countryName = countries[code]?.[1] || selection.countryName || regionName || name;
@@ -133,12 +133,15 @@ export function mountTourvisor(host, selection = {}) {
     link.style.cssText = 'display:inline-block;padding:12px 0;font-size:.95rem;line-height:1.4;color:inherit;text-decoration:underline;text-underline-offset:3px';
     box.append(link);
     // Cross-origin iframe load never proves a rendered form or selected country.
-    status('unavailable', 'tourpage', 'Открыта отдельная форма поиска. Выберите город вылета, страну и даты в ней. Параметры с карты сюда не переносятся.');
+    status('manual', 'tourpage', selection.name
+      ? 'Выберите город вылета и направление в форме Tourvisor. Выбор с карты не переносится.'
+      : 'Выберите город вылета, направление и даты. Заявку на выбранный тур получит «Джами».');
   }
 
-  // The agency settings request currently fails CORS on loopback. Skip a blank
-  // native container on local previews. A diagnostic test may opt in explicitly.
-  if (location.hostname !== 'djami-travel.itechhub.ru') {
+  // Agency-wide domain restriction. Only a confirmed matching domain may use native initialization.
+  // Keep the module dormant until the agency approves its domain and the form is verified there.
+  const nativeDomain = '';
+  if (!nativeDomain || location.hostname !== nativeDomain) {
     showAgency();
     return cleanup;
   }

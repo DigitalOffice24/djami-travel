@@ -53,19 +53,19 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
 <p class="price">Расчёт под вашу группу</p>
 <h2 class="h2">Программа</h2><div class="route__ribbon"><div class="days" tabindex="0" role="region" aria-label="Программа по дням: Осенний трип"><div class="day"><h4 class="day__title">День 1. Махачкала</h4><p class="day__text">Встреча в аэропорту, заселение, вечерняя прогулка: смотровая на город, набережная.</p></div><div class="day"><h4 class="day__title">День 2. Сулакский каньон</h4><p class="day__text">Катер по каньону, пещера Нохъо: зиплайн, тарзанка, подвесной мост. Обед в ресторане Аварал, ночёвка в домиках у Ирганайского водохранилища.</p></div><div class="day"><h4 class="day__title">День 3. Гора Маяк</h4><p class="day__text">Утром по желанию SUP. Гунибский район, уазик до конца дороги, пеший подъём на 2350 м — около 2 часов, пикник, ночёвка в горной турбазе.</p></div><div class="day"><h4 class="day__title">День 4. Южный Дагестан</h4><p class="day__text">Салтинская теснина, дорога на юг, обед южной кухни. Вечерний Дербент: улица счастливых людей, променад вдоль крепостной стены.</p></div><div class="day"><h4 class="day__title">День 5. Дербент</h4><p class="day__text">Нарын-Кала с местным гидом, около 3 часов. При наличии времени — винодельня с экскурсией и дегустацией, дорога в аэропорт.</p></div></div><div class="days-bar" aria-hidden="true"><span class="days-bar__thumb"></span></div></div>
 <h2 class="h2">Входит</h2><ul class="route__incl-list"><li>транспорт</li><li>размещение 2-местное</li><li>гид-проводник</li><li>все завтраки</li><li>все уазики по маршруту</li><li>катер по Сулакскому каньону</li><li>гид-экскурсовод в Дербенте</li><li>экскурсия по винодельне</li><li>билеты и сборы</li></ul>
-<h2 class="h2">Рассчитать</h2><form class="lead" method="dialog" action="/" data-form="corporate" data-pdf="" novalidate>
-  
-  <p class="lead__note t-small">Демонстрация формы. Данные не отправляются. Для связи с менеджером используйте WhatsApp или телефон.</p>
-  <div class="lead__grid"><div class="ff"><label for="f25-name">Имя <span aria-hidden="true">*</span></label><input id="f25-name" name="name" type="text" required ></div><div class="ff"><label for="f25-phone">Телефон <span aria-hidden="true">*</span></label><input id="f25-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+7"></div><div class="ff"><label for="f25-company">Компания</label><input id="f25-company" name="company" type="text"  ></div><div class="ff"><label for="f25-people">Сколько человек <span aria-hidden="true">*</span></label><input id="f25-people" name="people" type="number" required min="1" inputmode="numeric"></div><div class="ff"><label for="f25-package">Пакет <span aria-hidden="true">*</span></label><select id="f25-package" name="package" required><option >3 дня</option><option selected>5 дней</option><option >7 дней</option><option >Семинар и выезд</option><option >Другое / не знаю</option></select></div><div class="ff"><label for="f25-dates">Желаемые даты</label><input id="f25-dates" name="dates" type="text"  ></div><div class="ff ff--wide"><label for="f25-comment">Комментарий</label><textarea id="f25-comment" name="comment" rows="3"></textarea></div></div>
-  <div class="trap" aria-hidden="true"><label>Не заполняйте <input name="website" tabindex="-1" autocomplete="off"></label></div>
-  <input type="hidden" name="form_kind" value="corporate"><input type="hidden" name="page_url" value=""><input type="hidden" name="referrer" value="">
-  <input type="hidden" name="utm" value=""><input type="hidden" name="yclid" value=""><input type="hidden" name="ym_client_id" value="">
-  
-  <label class="chk"><input type="checkbox" name="consent_pd" required> <span>Даю согласие на обработку персональных данных (<a href="/politika/" target="_blank" rel="noopener">политика</a>). Менеджер позвонит или напишет по указанному номеру.</span></label>
-  <label class="chk"><input type="checkbox" name="consent_marketing"> <span>Согласен получать рассылки (необязательно)</span></label>
-  <div class="lead__row"><button class="btn btn--fill" type="submit">Проверить заявку</button> <span class="lead__ok" role="status" aria-live="polite"></span></div>
-  <p class="lead__err t-small" role="alert" hidden></p>
-</form></section>
+<h2 class="h2">Рассчитать</h2><div class="lead draft" data-draft="corporate">
+      <div class="lead__grid">
+        <div class="ff"><label for="f25-offer">Программа для команды</label><input id="f25-offer" name="offer" type="text"  value="5 дней" maxlength="120" placeholder="Страна, город или маршрут"></div>
+        <div class="ff"><label for="f25-departure">Откуда</label><input id="f25-departure" name="departure" type="text"  maxlength="80" placeholder="Город вылета"></div>
+        <div class="ff"><label for="f25-dates">Когда</label><input id="f25-dates" name="dates" type="text"  maxlength="65" placeholder="Даты или месяц"></div>
+        <div class="ff"><label for="f25-people">Сколько гостей</label><input id="f25-people" name="people" type="text"  maxlength="60" placeholder="Взрослые и дети"></div>
+        <div class="ff ff--wide"><label for="f25-comment">Пожелания</label><textarea id="f25-comment" name="comment" rows="2" maxlength="600" placeholder="Что важно в поездке?"></textarea></div>
+      </div>
+      <div class="draft-next">
+        <a href="https://wa.me/79654873535?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20djami.ru%20%D0%BF%D0%BE%20%D1%82%D0%B5%D0%BC%D0%B5%20%C2%AB5%20%D0%B4%D0%BD%D0%B5%D0%B9%C2%BB%20(%2F)" target="_blank" rel="noopener noreferrer" data-goal="cta_whatsapp" class="btn btn--fill" data-compose>Продолжить в WhatsApp ↗</a>
+        <p>Откроется черновик. Проверьте его и отправьте менеджеру «Джами».</p>
+      </div>
+    </div></section>
 <p class="wrap t-small role">Поездку по Дагестану организует ООО «Агентство путешествий Джами» — туроператор по внутреннему туризму, реестровый номер РТО 023107. Программа — наша собственная.</p>
 </main>
 
@@ -77,7 +77,7 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
       <a class="link site-footer__ig t-ui" href="https://www.instagram.com/djami_travel/" target="_blank" rel="noopener">Instagram @djami_travel</a></p>
     <div class="site-footer__legal t-small">
       <p>ООО «Агентство путешествий Джами»<br>ИНН&nbsp;0562033325, ОГРН&nbsp;1020502625220<br>Туроператор по&nbsp;внутреннему туризму, РТО&nbsp;023107<br>367010,&nbsp;г. Махачкала,&nbsp;пр-т Расула Гамзатова,&nbsp;д. 4,&nbsp;кв. 1</p>
-      <p class="site-footer__note">При поездках за границу «Джами»&nbsp;— турагент: туроператор указывается в договоре. На сайте для просмотра заявки из форм не отправляются.</p>
+      <p class="site-footer__note">Для поездок за границу «Джами» подбирает туры как турагент. Туроператор указан в договоре.</p>
     </div>
   </div>
   <nav class="site-footer__nav t-small" aria-label="Разделы"><a class="link" href="/tury-po-dagestanu/">Туры по Дагестану</a><a class="link" href="/tury-za-granicu/">Туры за границу</a><a class="link" href="/podbor-tura/">Поиск туров</a><a class="link" href="/korporativnye-tury/">Компаниям</a><a class="link" href="/partneram/">Партнёрам</a><a class="link" href="/sertifikat/">Сертификат</a><a class="link" href="/politika/">Политика обработки данных</a></nav>

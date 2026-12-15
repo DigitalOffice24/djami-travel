@@ -9,7 +9,8 @@ const mode=document.body.dataset.variant;
 const atlas=$('#atlas'), choice=$('.choice'), finder=$('#finder'), calendar=$('#period');
 const destination=$('#destination'), origin=$('#origin'), locator=$('#locator'), date=$('#from-date');
 const inquiry=$('#inquiry'), results=$('#results'), widget=$('#widget'), messenger=$('#to-messenger');
-const directLink=messenger.href, offer=$('#inquiry [name=offer]'), comment=$('#inquiry [name=comment]');
+const directLink=messenger?.href, offer=$('#inquiry [name=offer]'), comment=$('#inquiry [name=comment]');
+const guided=finder.classList.contains('guide-finder');
 const ui={place:null, nights:7, expanded:false, unmount:null};
 const actions={};
 const hint=$('.search-hint');
@@ -18,7 +19,7 @@ const world=createMap(atlas,select);
 const local=()=>isDagestanDestination(ui.place||{});
 const bText=txt=>$('.find span').textContent=txt;
 const now=new Date();
-date.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+if(date)date.min=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 const showDate=()=>date.value?new Date(date.value+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'';
 const nights=()=>ui.nights+' '+(ui.nights===1||ui.nights===21?'ночь':(ui.nights>=2&&ui.nights<=4)||(ui.nights>=22&&ui.nights<=24)?'ночи':'ночей');
 function dateText(){
@@ -26,6 +27,7 @@ function dateText(){
   $('#when').textContent=date.value?showDate()+' · '+nights():'Любые даты';
 }
 function setCalendar(open){
+  if(!calendar)return;
   calendar.hidden=!open;
   $('[data-act=calendar]').setAttribute('aria-expanded',String(open));dateText();
 }
@@ -65,7 +67,7 @@ function select(item,onMap=false){
     for(const id of groups[item.id]||[])target.append(link(named[id].path,named[id].name));
     if(item.path&&!groups[item.id])target.append(link(item.path,'О направлении'));
   }
-  $('[data-act=tours]').textContent=local()?'Смотреть маршруты':'Найти туры';
+  $('[data-act=tours]').textContent=local()?'Смотреть маршруты':guided?'Все туры':'Найти туры';
   putChoice(onMap||ui.expanded||mode==='atlas');
   if(onMap||ui.expanded||mode==='atlas'){world.tab(false);world.show(item);}
   if(!onMap&&!ui.expanded){
@@ -136,11 +138,19 @@ function suggestions(input){
     input.setAttribute('aria-activedescendant',list.children[active].id);list.children[active].scrollIntoView({block:'nearest'});
   });
 }
-for(const field of [origin,destination,locator])suggestions(field);
+for(const field of [origin,destination,locator].filter(Boolean))suggestions(field);
 const trip=()=>[origin.value.trim()?'Город вылета — '+origin.value.trim():'',date.value?showDate()+' · '+nights():''].filter(Boolean).join(' · ');
 function request(){
   const place=ui.place?.name||destination.value.trim();
-  if(offer.value!==place)offer.value=place;
+  if(place!==offer.dataset.place){
+    offer.value=place;
+    offer.dataset.place=place;
+    offer.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  if(guided){
+    if(!inquiry.open)inquiry.showModal();
+    return;
+  }
   if(!comment.value||comment.value===comment.dataset.generated){
     comment.value=trip();
     comment.dataset.generated=comment.value;
@@ -152,12 +162,12 @@ function request(){
 }
 function tours(){
   closeLists();setCalendar(false);
-  if(date.value&&!date.validity.valid){setCalendar(true);date.reportValidity();return;}
+  if(date?.value&&!date.validity.valid){setCalendar(true);date.reportValidity();return;}
   if(local()){
     clearWidget();
     const u=new URL(base+'/tury-po-dagestanu/',location.href);
-    if(date.value)u.searchParams.set('date',date.value);
-    if(origin.value.trim())u.searchParams.set('from',origin.value.trim());
+    if(date?.value)u.searchParams.set('date',date.value);
+    if(origin?.value.trim())u.searchParams.set('from',origin.value.trim());
     location.assign(u);return;
   }
   const place=ui.place||{};
@@ -166,7 +176,7 @@ function tours(){
   if(!results.open)results.showModal();
   results.scrollTop=0;
   ui.unmount=mountTourvisor(widget,{...place,countryName:countryName(place.country),
-    origin:origin.value.trim(),from:date.value,nights:date.value?ui.nights:null,
+    origin:origin?.value.trim(),from:date?.value,nights:date?.value?ui.nights:null,
     onStatus:({mode,state,countryMatched})=>{
       results.dataset.mode=mode;
       $('#tour-heading').textContent=state==='ready'&&countryMatched&&place.kind==='country'
@@ -216,7 +226,7 @@ Object.assign(actions,{
   clear:()=>{clearPlace();world.home();destination.value=locator.value='';},
   edit:()=>{results.close();if(mapDialog.open)mapDialog.close();requestAnimationFrame(()=>destination.focus());}
 });
-date.addEventListener('input',dateText);
+date?.addEventListener('input',dateText);
 document.addEventListener('click',e=>{
   if(!e.target.closest('.pick'))closeLists();
   if(!e.target.closest('.timing'))setCalendar(false);
