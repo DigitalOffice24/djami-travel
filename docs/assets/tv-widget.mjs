@@ -133,22 +133,19 @@ export function mountTourvisor(host, selection = {}) {
     link.style.cssText = 'display:inline-block;padding:12px 0;font-size:.95rem;line-height:1.4;color:inherit;text-decoration:underline;text-underline-offset:3px';
     box.append(link);
     // Cross-origin iframe load never proves a rendered form or selected country.
-    const departure = origin ? 'город вылета «' + origin + '»' : 'город вылета';
-    const destination = countryName ? 'страну «' + countryName + '»' : 'страну';
-    status('unavailable', 'tourpage', 'В форме Tourvisor выберите ' + departure + ', затем ' + destination
-      + '. Если страны нет в списке, снимите фильтр «Только чартер».');
+    status('unavailable', 'tourpage', 'Открыта отдельная форма поиска. Выберите город вылета, страну и даты в ней. Параметры с карты сюда не переносятся.');
   }
 
   // The agency settings request currently fails CORS on loopback. Skip a blank
   // native container on local previews. A diagnostic test may opt in explicitly.
-  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-  if (local && !selection.tryNative) {
+  if (location.hostname !== 'djami-travel.itechhub.ru') {
     showAgency();
     return cleanup;
   }
 
   const url = new URL('./tv-host.html', import.meta.url);
   url.search = params;
+  url.searchParams.set('module','9982908');
   const frame = frameFor(url.toString(), 'Поиск туров Tourvisor');
   // Keep the normal viewport during initialization, including on touch devices.
   frame.style.opacity = '0';

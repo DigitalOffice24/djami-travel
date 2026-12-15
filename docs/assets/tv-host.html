@@ -11,11 +11,12 @@
 </head>
 <body>
   <!-- A fresh document for each mount. No shared widget globals or simulated origin. -->
-  <div class="tv-search-form tv-moduleid-9982871" tv-formmodes="0" tv-runsearch="0"
+  <div class="tv-search-form tv-moduleid-9982908" tv-formmodes="0" tv-runsearch="0"
        tv-resultinwindow="0" tv-ismobile="2" tv-width="auto" tv-resultwidth="auto"
-       tv-theme="theme2" tv-type="6" tv-scroll="0" tv-regular="2"></div>
+       tv-scroll="0" tv-regular="2"></div>
   <script>
-    if (self !== top && new URL(document.referrer || 'about:blank').origin === location.origin) {
+    if (location.hostname === 'djami-travel.itechhub.ru' && self !== top &&
+        new URL(document.referrer || 'about:blank').origin === location.origin) {
       const form = document.querySelector('.tv-search-form');
       const params = new URLSearchParams(location.search);
       const rules = {

@@ -149,15 +149,12 @@ button[data-act=clear]:hover,button[data-act=dismiss]:hover{background:#1f313311
 #mob-menu nav{display:grid;margin-block:30px}
 #mob-menu nav a{font:400 29px/1.3 var(--serif);padding-block:12px}
 #results{width:min(1320px,96vw);height:90dvh;padding:clamp(18px,2.8vw,46px)}
-.results-top{display:flex;align-items:center;justify-content:space-between}
+.results-top{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:4;background:var(--paper);padding-bottom:12px}
 .results-top button[data-act=dismiss]{position:static;background:var(--paper);flex-shrink:0}
 #results h2{overflow-wrap:anywhere}
-.res-actions,.res-help{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
-.res-help{margin-block:20px}
-.res-actions{margin-bottom:16px}
+.res-help{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 22px;margin-block:16px}
 #widget{min-height:200px}
 #widget .dj-tv__notice{font-family:var(--sans)}
-.trip-summary{margin-top:8px}
 html:has(dialog[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){
  .page-home *, .page-home *::before, .page-home *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}

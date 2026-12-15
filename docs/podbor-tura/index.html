@@ -103,12 +103,9 @@ if(/[?&]still=1(&|$)/.test(location.search)||(window.matchMedia&&matchMedia('(pr
   </div></footer>
   <dialog id="results" class="sheet">
     <div class="results-top"><h2 id="tour-heading">Поиск туров</h2><button type="button" data-act="dismiss" aria-label="Закрыть" title="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
-    <p class="trip-summary"></p>
-    <div class="res-actions"><button class="plain" data-act="edit">Изменить направление</button>
-      <button class="plain" data-act="request">Оставить заявку</button></div>
-    <p class="tv-preview">Форма Tourvisor действующая. Заявки из неё поступают в агентство.</p>
     <div id="widget"></div>
-    <div class="res-help">Нет подходящего тура? <button class="plain" type="button" data-act="request">Заказать индивидуальный подбор</button></div>
+    <div class="res-help"><span>Чтобы отправить заявку в «Джами», откройте подходящий тур и оставьте контакты.</span>
+      <button class="plain" data-act="edit" type="button">Вернуться к направлениям</button></div>
   </dialog><dialog id="inquiry" class="sheet">
     <button type="button" data-act="dismiss" aria-label="Закрыть" title="Закрыть"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button><h2>Заявка на подбор</h2>
     <form class="lead" method="dialog" action="/" data-form="price" data-pdf="" novalidate>

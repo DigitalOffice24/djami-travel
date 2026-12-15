@@ -137,7 +137,7 @@ function suggestions(input){
   });
 }
 for(const field of [origin,destination,locator])suggestions(field);
-const trip=()=>[origin.value.trim()?'Вылет из города '+origin.value.trim():'',date.value?showDate()+' · '+nights():''].filter(Boolean).join(' · ');
+const trip=()=>[origin.value.trim()?'Город вылета — '+origin.value.trim():'',date.value?showDate()+' · '+nights():''].filter(Boolean).join(' · ');
 function request(){
   const place=ui.place?.name||destination.value.trim();
   if(offer.value!==place)offer.value=place;
@@ -162,12 +162,16 @@ function tours(){
   }
   const place=ui.place||{};
   clearWidget();
-  $('#tour-heading').textContent=place.name||'Поиск туров';
-  $('.trip-summary').textContent=trip();
+  $('#tour-heading').textContent='Поиск туров';
   if(!results.open)results.showModal();
   results.scrollTop=0;
   ui.unmount=mountTourvisor(widget,{...place,countryName:countryName(place.country),
-    origin:origin.value.trim(),from:date.value,nights:date.value?ui.nights:null});
+    origin:origin.value.trim(),from:date.value,nights:date.value?ui.nights:null,
+    onStatus:({mode,state,countryMatched})=>{
+      results.dataset.mode=mode;
+      $('#tour-heading').textContent=state==='ready'&&countryMatched&&place.kind==='country'
+        ?'Туры · '+place.name:'Поиск туров';
+    }});
 }
 results.addEventListener('close',clearWidget);
 for(const d of document.querySelectorAll('dialog')){
