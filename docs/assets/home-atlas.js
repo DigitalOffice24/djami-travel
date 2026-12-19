@@ -179,6 +179,7 @@ function tours(){
     origin:origin?.value.trim(),from:date?.value,nights:date?.value?ui.nights:null,
     onStatus:({mode,state,countryMatched})=>{
       results.dataset.mode=mode;
+      results.querySelector('.res-help span').hidden=state!=='ready';
       $('#tour-heading').textContent=state==='ready'&&countryMatched&&place.kind==='country'
         ?'Туры · '+place.name:'Поиск туров';
     }});
