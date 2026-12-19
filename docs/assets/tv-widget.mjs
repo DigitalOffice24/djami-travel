@@ -1,7 +1,5 @@
 import { isDagestanDestination } from './tourvisor-adapter.mjs';
 
-export const agencyPage = 'https://248672.tourpage.ru/';
-
 // Public tv-country and tv-departure attributes on tourvisor.ru/tours/.
 // Only values checked against Tourvisor itself are used. See docs/tv-proof.md.
 const countries = {
@@ -108,45 +106,19 @@ export function mountTourvisor(host, selection = {}) {
     return frame;
   }
 
-  function showAgency(afterFailure=false) {
-    if (stopped || box.dataset.mode==='tourpage') return;
-    if (afterFailure) nextNativeAttempt=Date.now()+120000;
+  function showUnavailable(afterFailure = false) {
+    if (stopped || box.dataset.mode === 'unavailable') return;
+    if (afterFailure) nextNativeAttempt = Date.now() + 120000;
     cancelNative();
-    const frame = frameFor(agencyPage, 'Поиск туров на странице агентства «Джами» в Tourvisor');
-    // TourPage switches layouts on touch capability, not on viewport width alone.
-    // In a narrow desktop browser let guests scroll the complete form horizontally.
-    const hint = element('p', 'dj-tv__scroll', 'Прокрутите форму вправо до кнопки поиска →');
-    hint.style.cssText = 'margin:0 0 10px;color:inherit;font-size:.94rem';
-    const desktop = navigator.maxTouchPoints === 0;
-    const width = () => {
-      const narrow = desktop && viewport.clientWidth < 960;
-      hint.hidden = !narrow;
-      frame.style.minWidth = narrow ? '960px' : '0px';
-      viewport.tabIndex = narrow ? 0 : -1;
-    };
+    viewport.replaceChildren();
     viewport.style.height = '';
-    viewport.before(hint);
-    viewport.replaceChildren(frame);
-    width();
-    observer = new ResizeObserver(width);
-    observer.observe(viewport);
-
-    const link = element('a', 'dj-tv__external', 'Открыть форму в отдельной вкладке ↗');
-    link.href = agencyPage;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.style.cssText = 'display:inline-block;padding:12px 0;font-size:.95rem;line-height:1.4;color:inherit;text-decoration:underline;text-underline-offset:3px';
-    box.append(link);
-    // Cross-origin iframe load never proves a rendered form or selected country.
-    status('manual', 'tourpage', selection.name
-      ? 'Выберите город вылета и страну в форме Tourvisor. Направление с сайта сюда не переносится.'
-      : 'Выберите город вылета, направление и даты в форме Tourvisor.');
+    status('unavailable', 'unavailable', 'Онлайн-поиск временно недоступен. Нажмите «Подбор с менеджером», чтобы подобрать поездку.');
   }
 
   // Only the requested iTechHub address may attempt native initialization. Tourvisor
   // enforces the binding. No credentials, alternate origins or proxying of the widget.
   if (location.protocol!=='https:' || location.hostname !== nativeDomain || Date.now()<nextNativeAttempt) {
-    showAgency();
+    showUnavailable();
     return cleanup;
   }
 
@@ -162,13 +134,13 @@ export function mountTourvisor(host, selection = {}) {
     if (stopped || frame.parentNode !== viewport) return;
     const doc = frame.contentDocument;
     const form = doc?.querySelector('.tv-search-form');
-    if (!form || form.dataset.loadFailed) return showAgency(true);
+    if (!form || form.dataset.loadFailed) return showUnavailable(true);
     const fields = [...form.querySelectorAll('input:not([type=hidden])')].filter(i=>i.getClientRects().length);
     const text = normalize([form.innerText, ...fields.map(i=>i.value)].join(' '));
     // tv-loaded alone is also set after a rejected settings request.
     if (!text || !/вылет|турист|найти|взросл|ночей/.test(text)) {
       if (!settled && form.classList.contains('tv-loaded') && !text && !form.childElementCount) {
-        settled=setTimeout(()=>{if(!stopped && !form.childElementCount)showAgency(true)},1200);
+        settled=setTimeout(()=>{if(!stopped && !form.childElementCount)showUnavailable(true)},1200);
       }
       return;
     }
@@ -186,13 +158,13 @@ export function mountTourvisor(host, selection = {}) {
   frame.addEventListener('load', () => {
     if (stopped || frame.parentNode !== viewport) return;
     const doc = frame.contentDocument;
-    if (!doc?.body) return showAgency(true);
+    if (!doc?.body) return showUnavailable(true);
     observer = new MutationObserver(inspect);
     observer.observe(doc.body, { childList: true, subtree: true, characterData: true, attributes: true });
     inspect();
   }, { once: true });
   status('loading', 'native', 'Открываем поиск Tourvisor…');
   viewport.replaceChildren(frame);
-  timeout = setTimeout(()=>showAgency(true), 9000);
+  timeout = setTimeout(()=>showUnavailable(true), 9000);
   return cleanup;
 }
