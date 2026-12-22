@@ -94,8 +94,8 @@ html[data-theme=day] .page-inner{
 }
 @media(max-width:750px){
   .postcards,.note-list{grid-template-columns:1fr;gap:36px}
-  .postcards[data-count] a.postcard{grid-column:auto}
-  .postcards[data-count] a.postcard .postcard-art,.note-list a:first-child img,.note>img{height:auto;aspect-ratio:1.58}
+  .postcards[data-count] > a.postcard:nth-child(n){grid-column:1/-1}
+  .postcards[data-count] > a.postcard:nth-child(n) .postcard-art,.note-list a:first-child img,.note>img{height:auto;aspect-ratio:1.58}
   .postcard-info{margin-block:13px 5px}
   .postcard-info h3,.dr .postcard-info h3{font-size:30px}
   .book-top{gap:6px}
