@@ -80,7 +80,7 @@ footer{padding:30px 0 60px;color:#8a7d6e;font-size:13px}
 <div class="wrap">
 <header class="top">
 <h1>Джами — выбор фото для сайта</h1>
-<p class="lead" id="lead">Отметьте кадры, которые нравятся, — по одному-два на направление. Нажмите «Отправить выбор» и пришлите ссылку нам. Платные кадры купим после вашего выбора.</p>
+<p class="lead" id="lead">Отметьте кадры, которые нравятся, — по одному-два на направление. Нажмите «Отправить выбор» — он сразу придёт к нам. Платные кадры купим после вашего выбора.</p>
 <div class="rbox"><strong>Про права</strong><ul><li>Платные кадры покупаем после вашего выбора — это самый чистый вариант.</li><li>Бесплатные можно ставить, но у части обязательна подпись автора, а площадка не отвечает за людей и здания в кадре.</li><li>При равном выборе берём платный.</li></ul></div>
 <p class="stat" id="stat"></p>
 </header>
@@ -96,10 +96,15 @@ footer{padding:30px 0 60px;color:#8a7d6e;font-size:13px}
 
 <div class="wrap">
 <div class="panel hidden" id="sendPanel">
-<strong>Ваша ссылка с выбором</strong>
+<strong>Отправить выбор нам</strong>
+<input type="text" id="sendName" maxlength="80" placeholder="Ваше имя (необязательно)" autocomplete="name">
+<div class="row"><button class="btn primary" id="sendGo" type="button">Отправить</button></div>
+<div class="row"><span id="sendStatus" role="status"></span></div>
+<details id="sendFallback"><summary>Если не получается — скопировать ссылку</summary>
 <input type="text" id="sendLink" readonly>
 <div class="row"><span id="sendMsg"></span></div>
 <div class="row"><button class="btn" id="copyLinkBtn" type="button">Скопировать ссылку</button><button class="btn hidden" id="shareBtn" type="button">Поделиться</button><button class="btn" id="closeSend" type="button">Закрыть</button></div>
+</details>
 </div>
 
 <div class="est hidden" id="estPanel"></div>
@@ -390,11 +395,26 @@ function toEdit(){
 
 /* ---------- отправка ---------- */
 function shareUrl(){return location.origin==='null'||location.protocol==='file:'?location.href.split('#')[0]+buildHash(false):location.origin+location.pathname+location.search+buildHash(false)}
+var SEND_URL='https://djami-foto-vybor.digitaloffice24.workers.dev/submit',sending=false;
+function setStatus(t,bad){var e=$('sendStatus');e.textContent=t;e.style.color=bad?'#a33':'#2d6a2d'}
 $('sendBtn').addEventListener('click',function(){
   if(!Object.keys(sel).length){alert('Сначала отметьте хотя бы один кадр.');return}
-  var url=shareUrl();$('sendLink').value=url;$('sendPanel').classList.remove('hidden');
-  copyText(url,$('sendMsg'),'Ссылка скопирована. Отправьте её нам.');
-  $('sendLink').select();$('sendPanel').scrollIntoView({block:'nearest'});
+  $('sendLink').value=shareUrl();$('sendMsg').textContent='';setStatus('');
+  $('sendPanel').classList.remove('hidden');$('sendName').focus();$('sendPanel').scrollIntoView({block:'nearest'});
+});
+$('sendGo').addEventListener('click',function(){
+  if(sending)return;
+  var codes=Object.keys(sel).filter(function(c){return byCode[c]});
+  if(!codes.length){setStatus('Сначала отметьте хотя бы один кадр.',true);return}
+  var items=codes.map(function(c){var i=byCode[c];return{code:c,dest:destName[i.dest]||i.dest,source:i.source,paid:!!i.paid,url:safeUrl(i.page_url)==='#'?'':i.page_url,note:sel[c]||''}});
+  var body={name:$('sendName').value.trim().slice(0,80),items:items,link:shareUrl()};
+  var btn=$('sendGo');sending=true;btn.disabled=true;setStatus('Отправляем…');
+  function bad(){sending=false;btn.disabled=false;setStatus('Не получилось отправить. Скопируйте ссылку ниже и перешлите её нам.',true);$('sendFallback').open=true;$('sendLink').value=shareUrl()}
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},20000);
+  fetch(SEND_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined})
+   .then(function(r){return r.json().then(function(j){return{r:r,j:j}})})
+   .then(function(x){clearTimeout(tm);if(x.r.ok&&x.j&&x.j.ok){sending=false;setStatus('Выбор отправлен, мы его получили. Спасибо!');btn.disabled=false}else bad()})
+   .catch(function(){clearTimeout(tm);bad()});
 });
 $('copyLinkBtn').addEventListener('click',function(){copyText($('sendLink').value,$('sendMsg'),'Ссылка скопирована. Отправьте её нам.')});
 $('closeSend').addEventListener('click',function(){$('sendPanel').classList.add('hidden')});
