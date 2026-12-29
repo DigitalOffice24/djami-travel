@@ -171,6 +171,9 @@ function updateCount(){var n=Object.keys(sel).length;$('count').textContent='В�
 /* ---------- каталог ---------- */
 function visible(i){
   if(filter==='yd'&&!i.yd)return false;
+  if(filter==='lori'&&i.plat!=='Лори')return false;
+  if(filter==='dp'&&i.plat!=='Depositphotos')return false;
+  if(filter==='istock'&&i.plat!=='iStock')return false;
   if(filter==='free'&&(i.paid||i.yd))return false;
   if(filter==='paid'&&!i.paid)return false;
   if(onlySel&&!(i.code in sel))return false;
@@ -251,9 +254,10 @@ function render(){
     if(!all.length){main.appendChild(el('div','empty','Подбор идёт, появится позже.'));return}
     if(!shown.length){main.appendChild(el('div','empty','Под выбранный фильтр кадров нет.'));return}
     var yd=shown.filter(function(i){return i.yd}),pd=shown.filter(function(i){return i.paid}),fr=shown.filter(function(i){return !i.paid&&!i.yd});
-    if(yd.length){var g0=el('div','grid');yd.forEach(function(i){g0.appendChild(card(i))});main.appendChild(g0);if(pd.length)main.appendChild(el('h3','sub','Стоковые площадки'))}
-    if(pd.length){var g=el('div','grid');pd.forEach(function(i){g.appendChild(card(i))});main.appendChild(g)}
-    if(fr.length){main.appendChild(el('h3','sub','Бесплатные — проверьте условия использования'));var g2=el('div','grid');fr.forEach(function(i){g2.appendChild(card(i))});main.appendChild(g2)}
+    if(yd.length){var g0=el('div','grid');yd.forEach(function(i){g0.appendChild(card(i))});main.appendChild(el('h3','sub','Яндекс Диск агентства · '+yd.length+' '+plural(yd.length)));main.appendChild(g0)}
+    function byPlat(list,note){var ORD=['Лори','Depositphotos','iStock'],gr={};list.forEach(function(i){(gr[i.plat]=gr[i.plat]||[]).push(i)});Object.keys(gr).sort(function(a,b){var x=ORD.indexOf(a),y=ORD.indexOf(b);return (x<0?99:x)-(y<0?99:y)||a.localeCompare(b)}).forEach(function(p){main.appendChild(el('h3','sub',p+note+' · '+gr[p].length+' '+plural(gr[p].length)));var g=el('div','grid');gr[p].forEach(function(i){g.appendChild(card(i))});main.appendChild(g)})}
+    byPlat(pd,' — платно');
+    byPlat(fr,' — бесплатно, проверьте условия использования');
   });
   if(onlySel&&!main.children.length)main.appendChild(el('div','empty','Пока ничего не выбрано в этом разделе.'));
   document.querySelectorAll('#fPrice .btn').forEach(function(b){b.classList.toggle('on',b.dataset.f===filter)});
@@ -426,7 +430,7 @@ $('editBtn').addEventListener('click',toEdit);
 $('copyTextBtn').addEventListener('click',function(){copyText(listText(viewSel),$('textMsg'),'Список скопирован.')});
 
 /* ---------- фильтры, лайтбокс ---------- */
-[['all','Все'],['free','Только бесплатные'],['paid','Только платные'],['yd','Только Яндекс Диск']].forEach(function(f){
+[['all','Все'],['free','Только бесплатные'],['paid','Только платные'],['lori','Только Лори'],['dp','Только Depositphotos'],['istock','Только iStock'],['yd','Только Яндекс Диск']].forEach(function(f){
   var b=el('button','btn',f[1]);b.type='button';b.dataset.f=f[0];b.addEventListener('click',function(){filter=f[0];render()});$('fPrice').appendChild(b)});
 $('fSel').addEventListener('click',function(){onlySel=!onlySel;render()});
 function openLb(u){var lb=$('lb');lb.querySelector('img').src=u;lb.classList.remove('hidden')}
